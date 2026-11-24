@@ -1,0 +1,157 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: core2019
+version: 1
+record_type: source_record
+identifiers:
+- field: filename
+  scheme: source_name
+  normalize: cif_suffix
+- field: filename
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: DOI_public
+  scheme: doi
+  scope: publication
+properties:
+- field: LCD
+  property: largest_cavity_diameter
+  unit: angstrom
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: PLD
+  property: pore_limiting_diameter
+  unit: angstrom
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: LFPD
+  property: free_path_cavity_diameter
+  unit: angstrom
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: ASA_m2_g
+  property: accessible_surface_area_gravimetric
+  unit: m^2/g
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: ASA_m2_cm3
+  property: accessible_surface_area_volumetric
+  unit: m^2/cm^3
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: NASA_m2_g
+  property: nonaccessible_surface_area_gravimetric
+  unit: m^2/g
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: NASA_m2_cm3
+  property: nonaccessible_surface_area_volumetric
+  unit: m^2/cm^3
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: AV_VF
+  property: accessible_volume_fraction
+  unit: '1'
+  minimum: 0
+  maximum: 1
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: AV_cm3_g
+  property: accessible_pore_volume_gravimetric
+  unit: cm^3/g
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition
+- field: NAV_cm3_g
+  property: nonaccessible_pore_volume_gravimetric
+  unit: cm^3/g
+  minimum: 0
+  when:
+    role: primary
+  context:
+    subject: source_structure_record
+    method: provider_reported_geometry
+  context_fields:
+    structure_name: filename
+    processing_label: Extension
+  include_table: true
+  unit_basis: source_field_definition

@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source (COUNT(DISTINCT ?r) AS ?entries) (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?r a m:SourceRecord;m:recordOf ?m;m:source ?source. ?m m:alias ?name. FILTER(?name IN ("mof-5","irmof-1"))} GROUP BY ?source

@@ -1,0 +1,369 @@
+[
+  {
+    "evidence_id": "ac4be9dd3c187eaf817e0fea37e09fb0682af73af392a36fc3fc16b3d0d726d8",
+    "relation": "same_heavy_atom_framework_hydrogen_variant",
+    "evidence": {
+      "name": "DB15-pcu_N139_E162_opt_repeat",
+      "sites": [
+        44,
+        44
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0,
+      "displacements_A_by_element": {
+        "Sm": 0.0,
+        "H": 0.13849536107967605,
+        "C": 4.440892098500626e-16,
+        "N": 1.2560739669470201e-15,
+        "O": 1.3322676295501878e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:77790babcd2448a4ca809abd",
+          "stage05_member_id": 155492,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB15-pcu_N139_E162_opt_repeat.cif",
+          "sha256": "41cd150ebae52fe9b36962e6f81d51c15e10d4e60b16cf72c374ec1004ed6293",
+          "native_key": "DB15-pcu_N139_E162_opt_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:f13699c68a8c0e2ff5f26a81b65dcec81df79245c02c87300e98d9f1a7b7a3d4"
+        },
+        {
+          "structure_id": "file:45b38a929cb946cbdc85ec44",
+          "stage05_member_id": 456438,
+          "source": "arc",
+          "artifact_id": 6,
+          "artifact_path": "raw/arc/all_structures_1.tar.gz",
+          "locator": "all_structures_1.tar.gz!all_structures_1/DB15-pcu_N139_E162_opt.cif",
+          "sha256": "722af1ef68b047323b89e4b6a67f9a8c66126c16157986db163f6589ca565bf7",
+          "native_key": "DB15-pcu_N139_E162_opt",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:68f3489659b6a212fd02e92286d32a1c1e59987171eda3dafc179ddd4ce03487"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "a8746e1a1bbd757c7a2af492eb62c1df80fa4ec2967297d1a97ded5f26641b16",
+    "relation": "same_observed_atomic_coordinates",
+    "evidence": {
+      "name": "DB0-m3_o42_o21_f0_fsc.sym.9_repeat",
+      "sites": [
+        58,
+        58
+      ],
+      "same_composition": true,
+      "volume_ratio": 0.9999998960846519,
+      "displacements_A_by_element": {
+        "Zn": 1.6011864169946884e-15,
+        "H": 1.88411095042053e-15,
+        "C": 3.2487068343022356e-15,
+        "N": 1.7763568394002505e-15,
+        "O": 3.1086244689504383e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:6e85fd1242d86b8b678f39cd",
+          "stage05_member_id": 560696,
+          "source": "arc",
+          "artifact_id": 7,
+          "artifact_path": "raw/arc/all_structures_2.tar.gz",
+          "locator": "all_structures_2.tar.gz!all_structures_2/DB0-m3_o42_o21_f0_fsc.sym.9.cif",
+          "sha256": "34e4bc98b5268720b5dbf2b00937f7f9d99d467b4a16919a622ad19d6a8349b6",
+          "native_key": "DB0-m3_o42_o21_f0_fsc.sym.9",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:4f36775fbb65a0480358df5435f66a0d7c477be748f76b63bb8d5f436281d8b1"
+        },
+        {
+          "structure_id": "file:9752477c8849698813202bf8",
+          "stage05_member_id": 24071,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB0-m3_o42_o21_f0_fsc.sym.9_repeat.cif",
+          "sha256": "190b706a47dc83e57cf3ef17a724340b0f4d499e689b1d65d18acdf6964ae398",
+          "native_key": "DB0-m3_o42_o21_f0_fsc.sym.9_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:c00828dbbfc681a6c3d2cbdb674a61416fb9e9230752d7e968e2b83ff7bfed13"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "63fa1cd1dc1c6755e3ee3a03d075e81f24fb723e820c2752fa7705510dd1bf5b",
+    "relation": "same_heavy_atom_framework_hydrogen_variant",
+    "evidence": {
+      "name": "DB15-pcu_N139_E175_opt_repeat",
+      "sites": [
+        47,
+        47
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0,
+      "displacements_A_by_element": {
+        "Sm": 0.0,
+        "H": 0.1483040860329395,
+        "C": 2.3914935841127266e-15,
+        "S": 2.5121479338940403e-15,
+        "N": 1.9860273225978185e-15,
+        "O": 1.831026719408895e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:66feab4b6d8eb297be6d007c",
+          "stage05_member_id": 150753,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB15-pcu_N139_E175_opt_repeat.cif",
+          "sha256": "0c3e8c1009bb15fb3c91dfed6ac6e94b3cb27e8c0aa6a50840093f8fbb6d715c",
+          "native_key": "DB15-pcu_N139_E175_opt_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:9fc682eb1eaa6fabdd08a2de2a39e686329ef8bac958bd0c04d381cecfa10426"
+        },
+        {
+          "structure_id": "file:30bb816dc12006bbe7b25f69",
+          "stage05_member_id": 297363,
+          "source": "arc",
+          "artifact_id": 6,
+          "artifact_path": "raw/arc/all_structures_1.tar.gz",
+          "locator": "all_structures_1.tar.gz!all_structures_1/DB15-pcu_N139_E175_opt.cif",
+          "sha256": "e7d68e431ded86eb95f7d871194c9ca9d3777ec48969cced736590d22564e3d2",
+          "native_key": "DB15-pcu_N139_E175_opt",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:26cbab3b8a88533ef8c892bd924109e2a1cdbf824252a58881f007cfedf7b26f"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "f6da7f1abf4d37c2795cb73e376e0b5f0caf0e57fa6bae130cf81542ad92f8a2",
+    "relation": "same_observed_atomic_coordinates",
+    "evidence": {
+      "name": "DB0-m3_o151_o23_f0_fsc.sym.47_repeat",
+      "sites": [
+        82,
+        82
+      ],
+      "same_composition": true,
+      "volume_ratio": 0.9999999903354809,
+      "displacements_A_by_element": {
+        "Zn": 3.1086244689504383e-15,
+        "H": 3.950272747723015e-15,
+        "C": 4.705040823708615e-15,
+        "N": 1.6011864169946884e-15,
+        "O": 3.3399081181809284e-15,
+        "F": 2.5121479338940403e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:002adcdbb3abd72b13120661",
+          "stage05_member_id": 18239,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB0-m3_o151_o23_f0_fsc.sym.47_repeat.cif",
+          "sha256": "cdde8b8a972e5a143fd8549a5d3bcc4ff5e411434ac9fac013ef627da7e0ea44",
+          "native_key": "DB0-m3_o151_o23_f0_fsc.sym.47_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:67df5f680cbfd1017b118f95e89344919d41e63e6e508f1012218b08acfd22e2"
+        },
+        {
+          "structure_id": "file:a97ddda9d5af70594a223016",
+          "stage05_member_id": 530157,
+          "source": "arc",
+          "artifact_id": 7,
+          "artifact_path": "raw/arc/all_structures_2.tar.gz",
+          "locator": "all_structures_2.tar.gz!all_structures_2/DB0-m3_o151_o23_f0_fsc.sym.47.cif",
+          "sha256": "3ffc962a41f673df49f2a25e237cc387d146c86021bab281fdf56428fe82ae55",
+          "native_key": "DB0-m3_o151_o23_f0_fsc.sym.47",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:e71d1be7fa34c0edbaa8c20a04f4f8b82f70516a38229c374f25918a57d397c9"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "2a487ba48c277e26b0025574a61ce41ec28f40ac279cfcb99cffb96d55f681bd",
+    "relation": "same_heavy_atom_framework_hydrogen_variant",
+    "evidence": {
+      "name": "DB15-pcu_N139_E13_opt_repeat",
+      "sites": [
+        41,
+        41
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0000000064645207,
+      "displacements_A_by_element": {
+        "Sm": 3.972054645195637e-15,
+        "H": 0.07341280062913129,
+        "C": 4.441239029644353e-15,
+        "O": 5.533323041707444e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:b5254ef84062692f0b52aa3f",
+          "stage05_member_id": 405020,
+          "source": "arc",
+          "artifact_id": 6,
+          "artifact_path": "raw/arc/all_structures_1.tar.gz",
+          "locator": "all_structures_1.tar.gz!all_structures_1/DB15-pcu_N139_E13_opt.cif",
+          "sha256": "2f950cc21c4d0dde1e6142adeb30d94f2e235e28992c2b239d649b9c94c32c92",
+          "native_key": "DB15-pcu_N139_E13_opt",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:9af7381249c6d351dfcaf07eb9bc026315e59a6bf26452d5a68163c712b28a49"
+        },
+        {
+          "structure_id": "file:5ef9ea301d8c0b87b84aa4d7",
+          "stage05_member_id": 209954,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB15-pcu_N139_E13_opt_repeat.cif",
+          "sha256": "380137b16d18e878ff6e60f9f05816408e8a12b23706f7f31774abdef7bb6305",
+          "native_key": "DB15-pcu_N139_E13_opt_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:1526808555d9856d043c80059969d9a5eafcf59f1ee37acaee5fa46c16e70b4d"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "f957104b730bac87310792bef9eaa50b978f943849360908c23216b00b4ccc9b",
+    "relation": "same_heavy_atom_framework_hydrogen_variant",
+    "evidence": {
+      "name": "DB15-pcu_N139_E72_opt_repeat",
+      "sites": [
+        56,
+        56
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0,
+      "displacements_A_by_element": {
+        "Sm": 1.831026719408895e-15,
+        "H": 0.48607298585567527,
+        "C": 3.580361673049448e-15,
+        "N": 4.440892098500626e-16,
+        "O": 2.7012892057857038e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:2483355d146194f575e3f19a",
+          "stage05_member_id": 197941,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB15-pcu_N139_E72_opt_repeat.cif",
+          "sha256": "61e00c3d3b5ae7bc3bdb7720ba0242894720c197693c88432ad78bdf12b90dc7",
+          "native_key": "DB15-pcu_N139_E72_opt_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:6b469a01674d9e42a934440d1ea68108c0411efda03a21990529da06ff19aef3"
+        },
+        {
+          "structure_id": "file:d29ebddb834caa692c7cbd10",
+          "stage05_member_id": 382959,
+          "source": "arc",
+          "artifact_id": 6,
+          "artifact_path": "raw/arc/all_structures_1.tar.gz",
+          "locator": "all_structures_1.tar.gz!all_structures_1/DB15-pcu_N139_E72_opt.cif",
+          "sha256": "07cf111bfd8bfa6ac0517a6e817b54e9eac774e241398166701a23190e71a051",
+          "native_key": "DB15-pcu_N139_E72_opt",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:724ebf540fce49140eed71f233af7018ed0f824a524be43a11df667ccea12682"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "3736288238b984f76bf97687a46f85b602555cee8ca948bc2b31a9c82a68cbe5",
+    "relation": "same_observed_atomic_coordinates",
+    "evidence": {
+      "name": "DB0-m2_o4_o25_f0_nbo_repeat",
+      "sites": [
+        134,
+        134
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0000000005043548,
+      "displacements_A_by_element": {
+        "C": 7.53644380168212e-15,
+        "Cu": 7.944109290391274e-15,
+        "H": 7.944109290391274e-15,
+        "O": 6.646518689688359e-15
+      },
+      "source_files": [
+        {
+          "structure_id": "file:e7aaee1cd261087a0216fd3a",
+          "stage05_member_id": 90078,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB0-m2_o4_o25_f0_nbo_repeat.cif",
+          "sha256": "1050e6fd83d11f2361198b5e96e72dacb0039072ba50757ebda6b15baef114ad",
+          "native_key": "DB0-m2_o4_o25_f0_nbo_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:d8be8a059be0862ced8483bef65dd9699d475e8be864967ef41713666f7be1bf"
+        },
+        {
+          "structure_id": "file:82bfe804e54778f232c5bf42",
+          "stage05_member_id": 642469,
+          "source": "arc",
+          "artifact_id": 7,
+          "artifact_path": "raw/arc/all_structures_2.tar.gz",
+          "locator": "all_structures_2.tar.gz!all_structures_2/DB0-m2_o4_o25_f0_nbo.cif",
+          "sha256": "9b115b92e1a9829c57f8b2e2579a7ee566c08c5290925634d4bae6fa2ed80ada",
+          "native_key": "DB0-m2_o4_o25_f0_nbo",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:25cc5ffca602e95e2ac9ffeaec94dab17204ae85c11893f5cb32c656b8dfba3a"
+        }
+      ]
+    }
+  },
+  {
+    "evidence_id": "74ef4304c8b05e1dccdcbda41db5609312487b5fe887ba0a46649e0bd690173c",
+    "relation": "same_observed_atomic_coordinates",
+    "evidence": {
+      "name": "DB0-m2_o19_o23_f0_nbo.sym.2_repeat",
+      "sites": [
+        118,
+        118
+      ],
+      "same_composition": true,
+      "volume_ratio": 1.0000000072462463,
+      "displacements_A_by_element": {
+        "C": 1.1269720748118957e-14,
+        "Cu": 9.565974336450906e-15,
+        "H": 9.057678187205881e-15,
+        "O": 1.0509068785146553e-14
+      },
+      "source_files": [
+        {
+          "structure_id": "file:6ead2fe087675c695c6d9a58",
+          "stage05_member_id": 150041,
+          "source": "arc",
+          "artifact_id": 2,
+          "artifact_path": "raw/arc/ARCMOF_20241004.tar.gz",
+          "locator": "ARCMOF_20241004.tar.gz!ARCMOF_20241004/DB0-m2_o19_o23_f0_nbo.sym.2_repeat.cif",
+          "sha256": "16065e202c4eaed97a7d64635ed3377169eda5fe7088c02a8173c01f430bc287",
+          "native_key": "DB0-m2_o19_o23_f0_nbo.sym.2_repeat",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:c03aae2841068065223eaa32807ebef7ca9a0ac8a10dfe53f934f721fe764701"
+        },
+        {
+          "structure_id": "file:ab1caeacc86f152cdef9d1f1",
+          "stage05_member_id": 680391,
+          "source": "arc",
+          "artifact_id": 7,
+          "artifact_path": "raw/arc/all_structures_2.tar.gz",
+          "locator": "all_structures_2.tar.gz!all_structures_2/DB0-m2_o19_o23_f0_nbo.sym.2.cif",
+          "sha256": "481d04aac455810b391b0940d1239bd29257aa870e06de9ef305c2ec363c291b",
+          "native_key": "DB0-m2_o19_o23_f0_nbo.sym.2",
+          "representation_status": "source_bytes_not_geometry_validated",
+          "representation_id": "cg8:6b4dee98934a7fa5675a6def70717ebd59047df259b618eaf730bed11ce06c43"
+        }
+      ]
+    }
+  }
+]

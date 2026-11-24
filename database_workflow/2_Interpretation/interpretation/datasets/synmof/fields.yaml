@@ -1,0 +1,30 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: synmof
+version: 1
+record_type: source_record
+identifiers:
+- field: filename
+  scheme: source_name
+  normalize: cif_suffix
+- field: file_name
+  scheme: source_name
+  normalize: cif_suffix
+- field: refcode
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: filename
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: file_name
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: doi
+  scheme: doi
+  scope: publication
+- field: DOI
+  scheme: doi
+  scope: publication
+- field: DOI_public
+  scheme: doi
+  scope: publication

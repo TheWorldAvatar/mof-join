@@ -1,0 +1,20 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: csd
+version: 2
+record_type: source_record
+identifiers:
+- field: refcode
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: refcode
+  scheme: source_name
+- field: chemical_name
+  scheme: material_name
+- field: synonyms
+  scheme: material_name
+- field: formula
+  scheme: formula_literal
+- field: publication.doi
+  scheme: doi
+  scope: publication

@@ -1,0 +1,56 @@
+{
+  "source": "08_global_integration/output/aggregation.sqlite",
+  "scope": "Omitted linked process rows plus supporting rows matched by unique exact filename to accepted ARC entries",
+  "process_rows": 1176230,
+  "rows": 3930970,
+  "tables": [
+    {
+      "table": "RACs.csv",
+      "linked": 472336,
+      "no_accepted_exact_key": 235
+    },
+    {
+      "table": "RDFs.csv",
+      "no_accepted_exact_key": 37392,
+      "linked": 242217
+    },
+    {
+      "table": "flig-clusters.csv",
+      "linked": 472336,
+      "no_accepted_exact_key": 235
+    },
+    {
+      "table": "func-clusters.csv",
+      "linked": 405422,
+      "no_accepted_exact_key": 211
+    },
+    {
+      "table": "func-diverse-set.csv",
+      "linked": 149948,
+      "no_accepted_exact_key": 51
+    },
+    {
+      "table": "geo-clusters.csv",
+      "linked": 520238,
+      "no_accepted_exact_key": 1078
+    },
+    {
+      "table": "mc-clusters.csv",
+      "linked": 472336,
+      "no_accepted_exact_key": 235
+    },
+    {
+      "table": "mc-diverse-set.csv",
+      "linked": 19907,
+      "no_accepted_exact_key": 93
+    }
+  ],
+  "content_sha256": {
+    "records": "f577a6ca0ca84bb0acd66dde039ef31cec3477de944fed3d5bd1040b19b20acf",
+    "record_links": "db37f3e48ccc9c697bbf7bfdb62d69c05e20218bcdb50210120f303982f19983"
+  },
+  "existing_process_ids_sha256": "ae7562fbe9577ecea811141cf8a486bf1559ae74cbb6b1d2b938724411deee53",
+  "bytes": 1236894023,
+  "sha256": "40821ce524ef842fa1e24c1b744a76d7985617499c92c98f260631c807b11b43",
+  "seconds": 507.3
+}

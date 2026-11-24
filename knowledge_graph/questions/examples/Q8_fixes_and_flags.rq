@@ -1,0 +1,19 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q8. What the text-mining fixes did, read back from the graph: steps and amounts with a note, by kind of note,
+# and procedures flagged as likely ligand syntheses or with a product name that cannot name a framework
+# (the release's own Park flags; the release already leaves out repeated rows).
+# 13 Nov: the kind of note is read with STRBEFORE/STRAFTER as in E09 (Ontop does not fill "$1" in REPLACE).
+SELECT ?what ?kind (COUNT(DISTINCT ?x) AS ?n) WHERE {
+  { ?x m:conditionNote ?note . BIND("step" AS ?what) BIND(STRBEFORE(STRAFTER(STR(?note), "("), ")") AS ?kind) }
+  UNION { ?x m:valueNote ?note . BIND("amount" AS ?what) BIND(STR(?note) AS ?kind) }
+  UNION { ?x m:likelyLigandSynthesis true . BIND("procedure" AS ?what) BIND("likely ligand synthesis" AS ?kind) }
+  UNION { ?x m:productNameUsable false . BIND("procedure" AS ?what) BIND("product name not usable" AS ?kind) }
+}
+GROUP BY ?what ?kind
+ORDER BY ?what DESC(?n)

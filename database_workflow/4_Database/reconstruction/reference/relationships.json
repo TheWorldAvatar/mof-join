@@ -1,0 +1,32 @@
+{
+  "kind": "manifest",
+  "format_version": 1,
+  "revision": "20261103-relationships-v1",
+  "campaigns": 2,
+  "structures": 15853,
+  "assertions": 16114,
+  "statuses": {
+    "unresolved": 1310,
+    "supported": 7895,
+    "candidate": 6906,
+    "conflict": 3
+  },
+  "new_material_pairs": 3672,
+  "new_pairs_by_type": {
+    "same_observed_element_coordinates": 54,
+    "provider_calculation_input_output": 2909,
+    "compatible_framework_and_geometry": 860,
+    "coordinate_subset_preparation_relation": 264,
+    "same_chemical_periodic_network": 104
+  },
+  "base_quality_revision": "20261030-quality-v1",
+  "automatic_merge": false,
+  "property_transfer": false,
+  "sha256": "0ed847a790ff546f198bb17ff263e8756dac92e5b9fb12178a4d18360fb97bdf",
+  "bytes": 9187300,
+  "content_digests": {
+    "campaigns": "416a5db52022fe234f5ca85577d1dfac74f3a331eaedad87ca10be840fe1015c",
+    "structure_bindings": "21fd9289118edfcd217bdcfcf2c2784d003654c9d9e735f19ffd1e3cc8818936",
+    "assertions": "a3a593f7362b8e2d358157b7447c245fe026e058daa611a7677e718741f0e46d"
+  }
+}

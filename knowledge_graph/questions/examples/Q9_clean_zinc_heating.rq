@@ -1,0 +1,22 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q9. Using the flags: Park syntheses with a zinc metal precursor and a usable product name (the release leaves out repeated rows),
+# with the average heating temperature (degrees Celsius) and time (hours) per solvent. Compare with Q6, which keeps all records.
+SELECT ?solvent (COUNT(DISTINCT ?p) AS ?procedures) (AVG(?t) - 273.15 AS ?avgC) (AVG(?h) AS ?avgHours) WHERE {
+  ?p m:source ?src ; m:productNameUsable true ; syn:hasChemicalInput ?mi , ?si ; syn:hasSynthesisStep ?s .
+  ?mi m:precursorRole ?mrole ; syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem/ocp:representsOccurenceOf/rdfs:label ?metalName .
+  ?si m:precursorRole ?srole ; syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem/ocp:representsOccurenceOf/rdfs:label ?solvent .
+  ?s a syn:HeatChill ; syn:hasTargetTemperature/om:hasValue/om:hasNumericalValue ?t .
+  OPTIONAL { ?s syn:hasStepDuration/om:hasValue/om:hasNumericalValue ?h }
+  FILTER(STR(?src) = "park" && STR(?mrole) = "metal precursor" && STR(?srole) = "solvent")
+  FILTER(REGEX(STR(?metalName), "^zn|zinc", "i"))
+}
+GROUP BY ?solvent
+HAVING (COUNT(DISTINCT ?p) >= 5)
+ORDER BY DESC(?procedures)
+LIMIT 15

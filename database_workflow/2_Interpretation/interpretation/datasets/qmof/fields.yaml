@@ -1,0 +1,23 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: qmof
+version: 1
+record_type: source_record
+identifiers:
+- field: qmof_id
+  scheme: qmof_id
+- field: name
+  scheme: source_name
+  normalize: cif_suffix
+- field: name
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: info.formula
+  scheme: formula_literal
+- field: info.formula_reduced
+  scheme: formula_literal
+- field: info.mofid.mofid
+  scheme: mofid
+- field: info.doi
+  scheme: doi
+  scope: publication

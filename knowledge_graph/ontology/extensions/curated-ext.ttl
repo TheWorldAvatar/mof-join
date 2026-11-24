@@ -1,0 +1,529 @@
+@prefix :      <https://www.theworldavatar.com/kg/ontomofs/> .
+@prefix mops:  <https://www.theworldavatar.com/kg/ontomops/> .
+@prefix om:    <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix syn:   <https://www.theworldavatar.com/kg/OntoSyn/> .
+@prefix bibo:  <http://purl.org/ontology/bibo/> .
+@prefix zeo:   <http://www.theworldavatar.com/kg/ontozeolite/> .
+@prefix ocr:   <http://www.theworldavatar.com/kg/ontocrystal/> .
+@prefix os:    <http://www.theworldavatar.com/ontology/ontospecies/OntoSpecies.owl#> .
+@prefix ocm:   <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#> .
+@prefix ocp:   <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#> .
+@prefix ocs:   <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#> .
+
+# Extension of Marcello's ontology (curated-1, local-stack branch curated-postgresql), DRAFT 9 Nov 2026.
+# Felix (9 Nov): start from Marcello's ontology, add OM and provenance (PROV-O, which The World Avatar's
+# OntoProvenance also builds on), and whatever else makes sense.
+#
+# It adds the parts below and changes nothing in curated-1 (no term renamed, no mapping changed):
+#   A. real definitions for the properties and links curated-1 leaves as "Explicit database field" or
+#      "Explicit database relationship" (skos:definition)
+#   B. OM: every value can be read as an om:Measure with a standard OM unit (one value node, as in curated-1;
+#      the fuller OM pattern with a separate om:Quantity per framework and property can be added later)
+#   C. PROV-O: values, records, structures and dataset versions are prov:Entity; datasets are linked by
+#      typed derivations ("takes its structures from", "uses a model trained on"), see datasets.ttl
+#   D. building units: Node and Linker as things of their own, shared across frameworks, and the building
+#      blocks a generator says it used (design), kept apart from those found by a decomposition
+#   E. (10 Nov audit) domains read from the mappings, for the 60 properties that only one class uses
+#   F. (10 Nov audit) definitions for the three curated-1 classes that had none or only a placeholder
+#   G. (10 Nov audit) where The World Avatar ontologies overlap: subclass/subproperty where the meaning is
+#      the same, skos:closeMatch (no inference) where the meaning is close but the pattern differs
+#   H. (10 Nov audit) the coordinate pointer: a checksum of the coordinate file; coordinates are never in the graph
+#   I. synthesis in OntoSyn form for Park and SynMOF (steps, chemical inputs, amounts), with text-mining fixes and flags
+#   J. topology claims with no usable net
+#   K. (19 Nov) papers: structure records and isotherm curves point to the same paper node as synthesis procedures
+# Every axiom is in OWL 2 QL (subclass, subproperty, domain, range), so Ontop uses it without a reasoner.
+
+# header-start (serve_ext.py leaves this statement out when it merges the two files)
+<https://www.theworldavatar.com/kg/ontomofs/curated-ext> a owl:Ontology ;
+    owl:imports <https://www.theworldavatar.com/kg/ontomofs/curated> ;
+    owl:versionInfo "draft 2026-11-10" ;
+    rdfs:comment "OM units, PROV-O provenance, building units and definitions on top of curated-1." .
+# header-end
+
+# Terms from other vocabularies, declared so that Ontop knows which are classes, object links and data values
+om:Measure a owl:Class . om:Unit a owl:Class .
+om:hasNumericalValue a owl:DatatypeProperty . om:hasUnit a owl:ObjectProperty .
+# OM terms used by the unit declarations in units_extra.ttl (13 Nov): how a compound unit is built from others.
+om:UnitDivision a owl:Class ; rdfs:subClassOf om:Unit ; rdfs:isDefinedBy om: .
+om:UnitMultiplication a owl:Class ; rdfs:subClassOf om:Unit ; rdfs:isDefinedBy om: .
+om:hasNumerator a owl:ObjectProperty ; rdfs:isDefinedBy om: . om:hasDenominator a owl:ObjectProperty ; rdfs:isDefinedBy om: .
+om:hasTerm1 a owl:ObjectProperty ; rdfs:isDefinedBy om: . om:hasTerm2 a owl:ObjectProperty ; rdfs:isDefinedBy om: .
+om:hasDimension a owl:ObjectProperty ; rdfs:isDefinedBy om: . om:symbol a owl:DatatypeProperty ; rdfs:isDefinedBy om: .
+om:PrefixedUnit a owl:Class ; rdfs:subClassOf om:Unit ; rdfs:isDefinedBy om: . om:hasPrefix a owl:ObjectProperty ; rdfs:isDefinedBy om: .
+prov:Entity a owl:Class . prov:Activity a owl:Class . prov:Plan a owl:Class . prov:Derivation a owl:Class .
+prov:wasDerivedFrom a owl:ObjectProperty . prov:specializationOf a owl:ObjectProperty .
+prov:qualifiedDerivation a owl:ObjectProperty . prov:entity a owl:ObjectProperty .
+prov:hadActivity a owl:ObjectProperty . prov:used a owl:ObjectProperty .
+
+skos:definition a owl:AnnotationProperty .
+dcat:Dataset a owl:Class .
+dcterms:title a owl:DatatypeProperty . dcterms:identifier a owl:DatatypeProperty . dcterms:description a owl:DatatypeProperty .
+
+########################################################################################## B. OM
+
+:Observation rdfs:subClassOf om:Measure .
+:value rdfs:subPropertyOf om:hasNumericalValue .
+# om:hasUnit is filled by the mapping (curated-ext.obda) from units_om.csv, with standard OM unit IRIs.
+# 13 Nov: curated-1 gives each property kind one canonical unit (as text, m:unitSymbol). canonicalUnit makes it a link
+# to the Unit, so the standard OM unit of a property is read from the property itself, without visiting its values.
+:canonicalUnit a owl:ObjectProperty ; rdfs:label "canonicalUnit" ; rdfs:domain :PropertyKind ; rdfs:range :Unit ;
+  skos:definition "The unit in which the release stores every value of this property (curated-1's canonical unit); its om:hasUnit-style standard unit is the Unit's omUnit." .
+# curated-1's own :unit link stays: it points to the unit text as stored.
+:omUnit a owl:ObjectProperty ;
+    rdfs:domain :Unit ; rdfs:range om:Unit ;
+    rdfs:label "omUnit" ;
+    skos:definition "The standard OM unit that a stored unit symbol stands for (units_om.csv). Missing when the symbol has no OM unit yet, which a check query lists." .
+# cm3/g is om:litrePerKilogram and mmol/g is om:molePerKilogram, with the same numbers. Units OM 2.0 lacks are
+# declared in units_extra.ttl (13 Nov).
+# 13 Nov: the release converts or respells each value's unit from the one the source gave, and keeps the source's in
+# raw_unit (mofs_qa.observations). sourceUnit links the value to that unit, so a query can compare the two through
+# their OM units: a different OM unit is a conversion, the same OM unit only a new spelling. Values the CSD recovery
+# added carry no separate source unit.
+:sourceUnit a owl:ObjectProperty ; rdfs:label "sourceUnit" ; rdfs:domain :Observation ; rdfs:range :Unit ;
+  skos:definition "The unit the source gave for this value, before the release converted or respelled it (raw_unit). Missing when the source gave none and the release assigned the unit." .
+
+########################################################################################## C. PROV-O
+
+:Observation rdfs:subClassOf prov:Entity .
+:SourceAssertion rdfs:subClassOf prov:Entity .
+:SourceRecord rdfs:subClassOf prov:Entity .
+:StructuralRepresentation rdfs:subClassOf prov:Entity .
+:Isotherm rdfs:subClassOf prov:Entity .
+:SynthesisProcedure rdfs:subClassOf prov:Entity .
+:SourceRelease rdfs:subClassOf prov:Entity .
+:Method rdfs:subClassOf prov:Plan .
+:reportedBy rdfs:subPropertyOf prov:wasDerivedFrom .
+:fromRelease rdfs:subPropertyOf prov:wasDerivedFrom .
+
+:Dataset a owl:Class ;
+    rdfs:subClassOf prov:Entity, dcat:Dataset ;
+    rdfs:label "Dataset" ;
+    skos:definition "One of the joined sources as a whole (the CSD, CoRE MOF 2019, ARC-MOF, ...). Its versions are SourceRelease nodes. The fixed facts about datasets are in datasets.ttl." .
+:fromDataset a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:range :Dataset ;
+    rdfs:label "fromDataset" ;
+    skos:definition "The dataset a record or a value comes from (filled by the mapping from the source column)." .
+:releaseOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:specializationOf ;
+    rdfs:domain :SourceRelease ; rdfs:range :Dataset ;
+    rdfs:label "releaseOf" ;
+    skos:definition "The dataset that this release is one version of." .
+
+# Typed derivations between datasets (qualified PROV derivations, plus a direct shortcut for queries)
+:StructureDerivation a owl:Class ;
+    rdfs:subClassOf prov:Derivation ;
+    rdfs:label "StructureDerivation" ;
+    skos:definition "A dataset took (some of) its structures from another dataset, changed or not." .
+:ModelDerivation a owl:Class ;
+    rdfs:subClassOf prov:Derivation ;
+    rdfs:label "ModelDerivation" ;
+    skos:definition "A dataset holds values predicted by a model that was trained on another dataset's values." .
+:takesStructuresFrom a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain :Dataset ; rdfs:range :Dataset ;
+    rdfs:label "takesStructuresFrom" ;
+    skos:definition "Direct link: this dataset took structures from that one." .
+:usesModelTrainedOn a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain :Dataset ; rdfs:range :Dataset ;
+    rdfs:label "usesModelTrainedOn" ;
+    skos:definition "Direct link: some values in this dataset come from a model trained on that dataset's values." .
+# Ontop does not follow chains of links (no property paths), so the chains are written out in datasets.ttl
+:structuresUpstream a owl:ObjectProperty ;
+    rdfs:domain :Dataset ; rdfs:range :Dataset ;
+    rdfs:label "structuresUpstream" ;
+    skos:definition "Every dataset this one took structures from, directly or through others (written out by make_datasets.py)." .
+:sharesStructuresWith a owl:ObjectProperty ;
+    rdfs:domain :Dataset ; rdfs:range :Dataset ;
+    rdfs:label "sharesStructuresWith" ;
+    skos:definition "The two datasets hold structures with a common origin, so values computed on them agree partly by construction (written out by make_datasets.py; symmetric)." .
+:valuesUpstream a owl:ObjectProperty ;
+    rdfs:domain :Dataset ; rdfs:range :Dataset ;
+    rdfs:label "valuesUpstream" ;
+    skos:definition "Every dataset whose values this one's predictions were trained on, directly or through others (written out by make_datasets.py)." .
+
+########################################################################################## D. building units
+
+:BuildingUnit a owl:Class ;
+    skos:closeMatch mops:ChemicalBuildingUnit ;
+    rdfs:label "BuildingUnit" ;
+    skos:definition "A node or a linker as a thing of its own, shared by every framework that contains it. Identified by its SMILES (canonical SMILES once the pipeline computes it) or, for a generator's building block, by the generator and its code." .
+:Node a owl:Class ; rdfs:subClassOf :BuildingUnit ; rdfs:label "Node" ;
+    skos:definition "Inorganic building unit: a metal or metal cluster." .
+:Linker a owl:Class ; rdfs:subClassOf :BuildingUnit ; rdfs:label "Linker" ;
+    skos:definition "Organic building unit that connects nodes." .
+:identifiesBuildingUnit a owl:ObjectProperty ;
+    rdfs:domain :ChemicalAssertion ; rdfs:range :BuildingUnit ;
+    rdfs:label "identifiesBuildingUnit" ;
+    skos:definition "The building unit that a node or linker SMILES from a decomposition names. Two frameworks that share a linker point to the same Linker." .
+:smiles a owl:DatatypeProperty ; rdfs:domain :BuildingUnit ; rdfs:range xsd:string ; rdfs:label "smiles" ;
+    skos:definition "SMILES of the building unit as stored (raw until a canonical form is computed)." .
+:DesignSpecification a owl:Class ;
+    rdfs:label "DesignSpecification" ;
+    skos:definition "What a generator says it built a hypothetical structure from: building-block codes and a net, read from the entry name. Kept apart from what a decomposition or CrystalNets finds in the structure." .
+:hasDesign a owl:ObjectProperty ; rdfs:domain :SourceRecord ; rdfs:range :DesignSpecification ; rdfs:label "hasDesign" ;
+    skos:definition "The design a generator recorded for this entry." .
+:designNet a owl:DatatypeProperty ; rdfs:domain :DesignSpecification ; rdfs:range xsd:string ; rdfs:label "designNet" ;
+    skos:definition "The net the generator used, as named by the generator (for Boyd-Woo, the last part of str_m5_o16_o16_sra)." .
+:designFunctionalGroups a owl:DatatypeProperty ; rdfs:domain :DesignSpecification ; rdfs:range xsd:string ; rdfs:label "designFunctionalGroups" ;
+    skos:definition "The functional groups of a functionalised variant, as the generator's own file gives them (the Boyd-Woo column functional_groups, for example NO2 or H-NO2). The text is kept as given." .
+:designBuildingUnit a owl:ObjectProperty ; rdfs:domain :DesignSpecification ; rdfs:range :BuildingUnit ; rdfs:label "designBuildingUnit" ;
+    skos:definition "A building block the generator used, identified by generator and code (for Boyd-Woo, m5 or o16)." .
+:generatorCode a owl:DatatypeProperty ; rdfs:domain :BuildingUnit ; rdfs:range xsd:string ; rdfs:label "generatorCode" ;
+    skos:definition "The generator's own code for a building block, such as o16 in Boyd-Woo." .
+
+########################################################################################## A. definitions
+
+# Drafted from the mapping and the SQL views; [check] = to confirm with Marcello.
+:assertionOrigin skos:definition "Whether a chemical assertion was reported by the source (provider_reported) or computed in the pipeline (computed)." .
+:assignmentScope skos:definition "How a record, value or link is tied to the framework: source_structure (to the source's own structure of it) or material_reference (only to the framework, for example by a name or a reference). Synthesis links can also be material_name_context (a name in the procedure text); topologies use source_entry_reference or source_variant_reference. Checked on the release 10 Nov." .
+:calculationKey skos:definition "Identifier of one simulation set-up in a source, used to keep scenarios apart. ARC-MOF: the provider's results file for one gas and process (9 keys, for example arc:simulation:post_comb_vsa-CO2.csv); Boyd-Woo: the provider's default settings (2 keys). Checked on the release 10 Nov." .
+:ccdcMaximumPoreDiameter skos:definition "Largest pore diameter stored by the CCDC for a CSD entry, in angstrom; not a Zeo++ value." .
+:chargeModel skos:definition "How partial charges were assigned for an adsorption simulation, such as DDEC fitted charges or MEPO-QEq." .
+:claimValue skos:definition "The identifier or text a source gives, such as a refcode or a SMILES string; see namespace for which." .
+:composition skos:definition "Mole fraction of this gas in the gas mixture at this adsorption point (1 for a pure gas), as the source gives it; only on per-gas points, never on the total (@total) point. Checked 12 Nov 2026 on release 20261029: MOFX-DB 0.2 to 1 on all 3,688,765 per-gas points; NIST 0 to 1 except 39 points in 4 isotherms (values 6 to 776, single-gas in 3 of the 4, equal to neither uptake nor pressure), which are source errors and should be read as unknown." .
+:contextRequirements skos:definition "Which conditions must be given for a value of this property to be compared, such as temperature and pressure for an uptake." .
+:curveId skos:definition "Number of the isotherm in the database." .
+:dimensionStatus skos:definition "Dimensionality of the bonded framework: 3D, 2D or 1D as computed by the pipeline; cutoff_sensitive_dimension when the answer depends on the bond cutoff; provider_dimension_2 or _3 when only the provider states it; unassessed, no_features or feature_error when it could not be computed. Checked on the release 10 Nov." .
+:doi skos:definition "DOI of the paper the curve or procedure was taken from." .
+:durationH skos:definition "Synthesis time, in hours." .
+:element skos:definition "A chemical element present in at least one kept structure of the framework (symbol)." .
+:evidenceKind skos:definition "What kind of evidence the value is, as the curated interface sets it from property and method: literature_observation (stability classes read from papers), prediction (from a model), derived (computed from other values of the same row), calculation (DFT or simulation), provider_calculated (values stored by the CCDC) or source_reported_or_calculated (all others, not resolved further)." .
+:externalId skos:definition "The source's own identifier of the isotherm (for NIST, the isotherm file name)." .
+:field skos:definition "Name of the field in the source record that the value or claim was read from." .
+:gas skos:definition "Adsorbed gas, normalised (CO2, N2, CH4, ...)." .
+:hydrogenPolicy skos:definition "How hydrogen atoms were handled: source_reported_atoms (the atoms as the source gives them), missing_H_not_generated (hydrogens missing in the source and not added), as_provided_ordered (as given, after choosing one ordered model). Checked on the release 10 Nov." .
+:identifier skos:definition "An identifier of the framework in some source (refcode, QMOF ID, entry name)." .
+:linkKind skos:definition "Type of a link. Used twice in curated-1: the route by which a curve was linked to a framework, and the type of a structure relationship (such as same_heavy_atom_coordinates). [should be split into two properties]" .
+:frameworkOrigin skos:definition "Whether the framework behind a set of coordinates was made in a lab (experimental) or generated (hypothetical), as the source says." .
+:method skos:definition "Method label as the source gives it (code, version, settings where known); see Method for the shared node." .
+:mixture skos:definition "True when the adsorption value comes from a gas mixture, false for a single gas." .
+:name skos:definition "A name a source gives the framework, as written (HKUST-1, MOF-5, ...)." .
+:namespace skos:definition "What kind of identifier a chemical assertion holds: csd_refcode, smiles:nodes, smiles:linkers, and others." .
+:nativeKey skos:definition "The source's own key for the record (refcode, file name, entry name)." .
+:observationId skos:definition "Number of the observation in the release. Empty for values recovered through the CSD API, which have no release observation; those are told apart by observationKey." .
+:observationKey skos:definition "Unique key of this value in the query interface (observationId, or recovered: plus a number)." .
+:originCategory skos:definition "experimental_evidence, hypothetical_evidence, mixed_evidence, modified_model or unresolved, from the two evidence flags." .
+:pointId skos:definition "Key of one adsorption point: isotherm, point number and component." .
+:poreVolume skos:definition "Gravimetric pore (void) volume of a geometry profile in cm3/g. Only values stored in cm^3/g enter a profile; when one profile has two different values, the profile has none." .
+:pressureRole skos:definition "Whether a pressure is a partial pressure, a total pressure, or not stated." .
+:pressureUnit skos:definition "Pressure unit of the curve as stored in the source." .
+:procedureId skos:definition "Number of the synthesis procedure (record number in the release)." .
+:productName skos:definition "Product name as written in the synthesis procedure." .
+:profileId skos:definition "Key of one geometry profile: source row and method." .
+:property skos:definition "Normalised property name, such as pld, bandgap, thermal_stability_observation." .
+:providerCollectionMember skos:definition "For ARC-MOF: true when the entry is one the ARC-MOF authors selected for their published property set (not a charge re-run); false when it is not; empty for 315,267 ARC-MOF entries. [check with Marcello: what an empty value means]" .
+:quality skos:definition "Quality of the kept coordinates: previous_ordered_model (an ordered model from earlier processing), ordered_observed_sites_H_incomplete (ordered, hydrogens incomplete), ordered_heavy_atoms_H_occupancy_uncertain (ordered heavy atoms, hydrogen occupancy uncertain). Checked on the release 10 Nov." .
+:rawPressure skos:definition "Pressure as given in the source, before conversion to pascal." .
+:rawUptake skos:definition "Uptake as given in the source, before conversion to mmol/g." .
+:rdkitSanitizes skos:definition "True when RDKit accepts the SMILES as a valid molecule." .
+:redistributionStatus skos:definition "Whether the release may be shared: open, open with attribution, or restricted (licensed, such as the CSD)." .
+:representationOrigin skos:definition "How the coordinates were obtained: deposited_crystal (as deposited), cleaned_model (solvent or disorder removed), computed_relaxed (relaxed by a calculation), unrelaxed_input (the input to a calculation), constructed_or_optimized or constructed_model (built by a generator), computed_or_processed, literature_or_processed, modified_model. Checked on the release 10 Nov." .
+:scenario skos:definition "Named adsorption scenario of a source (gas, conditions, process), such as ARC-MOF post-combustion or the Boyd-Woo default." .
+:semanticStatus skos:definition "Whether the meaning of the property (what it measures, which unit) has been checked against the source's paper." .
+:siteCount skos:definition "Number of atom sites in the coordinates." .
+:smilesParses skos:definition "True when the SMILES string can be parsed at all (before RDKit's chemistry checks)." .
+:snapshot skos:definition "Which version of the source this release is, with its date." .
+:solvents skos:definition "Solvents of the synthesis, as listed in the source." .
+:source skos:definition "Key of the source the record or value comes from (csd, core2019, core2025, qmof, arc, boyd, mofxdb, bio, mofsimplify, ws24, synmof, park, nist)." .
+:sourceRow skos:definition "Number of the source record the value was read from." .
+:spaceGroupNumber skos:definition "International Tables space-group number (1 to 230), as text." .
+:species skos:definition "Which component an adsorption point refers to: one gas, or @total for the whole mixture." .
+:status skos:definition "Processing state of the item, with its own values per class. Values: source_reported, unit_normalized, unit_inferred, inferred, derived, calculated, usable. Adsorption points: unit_normalized or unresolved_or_invalid. Curves: basis_unresolved or context_retained. Chemistry claims: computed_fragment, provider_unvalidated, provider_failure_marker and others that say why a claim is not identity evidence. Checked on the release 10 Nov." .
+:surfaceArea skos:definition "Gravimetric surface area of a geometry profile in m2/g. Only values stored in m^2/g enter a profile (so CSD values per cell do not); when one profile has two different values, the profile has none." .
+:temperatureK skos:definition "Temperature in kelvin (of the adsorption, the curve or the synthesis)." .
+:topology skos:definition "Net name (RCSR symbol where there is one), as the source or method gives it." .
+:uptakeBasis skos:definition "Whether an uptake is absolute or excess, and whether that is stated or inferred." .
+:uptakeUnit skos:definition "Uptake unit of the curve as stored in the source." .
+:value skos:definition "The number itself, in the unit given by unit (and om:hasUnit)." .
+:voidFraction skos:definition "Void fraction (0 to 1) of a geometry profile; only values stored with unit 1 enter. The probe radius is not stored." .
+:yieldPercent skos:definition "Synthesis yield in percent." .
+
+# Links whose curated-1 comment is "Explicit database relationship; no equivalence is inferred."
+:describesRepresentation skos:definition "The structure (coordinate set) this provenance statement is about." .
+:fragmentOfRepresentation skos:definition "The structure a computed fragment was cut from (the input of that MOFid run)." .
+:fromRelease skos:definition "The dataset version (release) the value was taken from." .
+:linkedCurve skos:definition "The isotherm that this piece of link evidence connects to a framework." .
+:linkedProcedure skos:definition "The synthesis procedure that this piece of link evidence connects to a framework." .
+:linksFrom skos:definition "The first structure in a relationship between two structures (for example same heavy-atom coordinates)." .
+:linksTo skos:definition "The second structure in a relationship between two structures." .
+:ofProperty skos:definition "The property definition (name, unit, review status) that this value is a value of." .
+:partOfDecomposition skos:definition "The decomposition this node or linker SMILES belongs to: one provider's split, or one MOFid run on one structure." .
+:pointOf skos:definition "The isotherm this adsorption point belongs to." .
+:recordOf skos:definition "The Framework this source entry was assigned to." .
+:reportedBy skos:definition "The source entry that reported this value or claim." .
+:representationOf skos:definition "The Framework this coordinate representation belongs to." .
+:unit skos:definition "The unit as stored, as text; om:hasUnit gives the standard OM unit." .
+:usedMethod skos:definition "The method label, per source, that the value was obtained with." .
+:usesRepresentation skos:definition "The structure a decomposition was run on (none for provider decompositions)." .
+
+########################################################################################## E. domains from the mappings
+
+# Added by the 10 Nov audit. curated-1 gives most properties no domain. Each property below is used by the
+# mappings on one class only, so its domain is that class: the graph answers exactly as before (Ontop infers
+# a type the mapping already gives), and WebVOWL draws each attribute on its class instead of on Thing.
+# Properties used on several classes (source, method, status, context, field, gas, temperatureK, ...) keep
+# no domain on purpose; see the audit for which of them are unclear.
+:assertionOrigin rdfs:domain :ChemicalAssertion .
+:basisEvidence rdfs:domain :Observation .
+:calculationKey rdfs:domain :Observation .
+:ccdcMaximumPoreDiameter rdfs:domain :GeometryProfile .
+:chargeModel rdfs:domain :Observation .
+:componentMoleFraction rdfs:domain :Observation .
+:composition rdfs:domain :AdsorptionPoint .
+:contextRequirements rdfs:domain :PropertyKind .
+:curveId rdfs:domain :Isotherm .
+:dimensionStatus rdfs:domain :StructuralRepresentation .
+:durationH rdfs:domain :SynthesisProcedure .
+:element rdfs:domain :Framework .
+:evidenceKind rdfs:domain :Observation .
+:experimentalEvidence rdfs:domain :Framework .
+:externalId rdfs:domain :Isotherm .
+:hydrogenPolicy rdfs:domain :StructuralRepresentation .
+:hypotheticalEvidence rdfs:domain :Framework .
+:identifier rdfs:domain :Framework .
+:interpretedContext rdfs:domain :Observation .
+:lcd rdfs:domain :GeometryProfile .
+:lfpd rdfs:domain :GeometryProfile .
+:frameworkOrigin rdfs:domain :RepresentationProvenance .
+:methodComplete rdfs:domain :TopologyAssignment .
+:mixture rdfs:domain :Observation .
+:name rdfs:domain :Framework .
+:namespace rdfs:domain :ChemicalAssertion .
+:observationId rdfs:domain :Observation .
+:observationKey rdfs:domain :Observation .
+:originCategory rdfs:domain :Framework .
+:pld rdfs:domain :GeometryProfile .
+:pointId rdfs:domain :AdsorptionPoint .
+:poreVolume rdfs:domain :GeometryProfile .
+:pressureRole rdfs:domain :Observation .
+:pressureUnit rdfs:domain :Isotherm .
+:procedureId rdfs:domain :SynthesisProcedure .
+:productName rdfs:domain :SynthesisProcedure .
+:profileId rdfs:domain :GeometryProfile .
+:providerCollectionMember rdfs:domain :SourceRecord .
+:quality rdfs:domain :StructuralRepresentation .
+:rawPressure rdfs:domain :AdsorptionPoint .
+:rawUptake rdfs:domain :AdsorptionPoint .
+:rdkitSanitizes rdfs:domain :ChemicalAssertion .
+:redistributionStatus rdfs:domain :SourceRelease .
+:representationOrigin rdfs:domain :RepresentationProvenance .
+:scenario rdfs:domain :Observation .
+:semanticStatus rdfs:domain :PropertyKind .
+:siteCount rdfs:domain :StructuralRepresentation .
+:smilesParses rdfs:domain :ChemicalAssertion .
+:snapshot rdfs:domain :SourceRelease .
+:solvents rdfs:domain :SynthesisProcedure .
+:spaceGroupNumber rdfs:domain :SourceRecord .
+:species rdfs:domain :AdsorptionPoint .
+:surfaceArea rdfs:domain :GeometryProfile .
+:topology rdfs:domain :TopologyAssignment .
+:totalPressurePa rdfs:domain :Observation .
+:uptakeMmolG rdfs:domain :AdsorptionPoint .
+:uptakeUnit rdfs:domain :Isotherm .
+:value rdfs:domain :Observation .
+:voidFraction rdfs:domain :GeometryProfile .
+:yieldPercent rdfs:domain :SynthesisProcedure .
+
+########################################################################################## F. class definitions
+
+# curated-1 declares these three classes with no comment (SourceAssertion, AssociationEvidence) or a short one.
+:FrameworkAssertion skos:definition "Anything said about a framework that points to it with aboutFramework. Because aboutFramework has this class as its domain, it also covers the Decomposition nodes and the two kinds of link evidence (curve and procedure links), not only the source assertions." .
+:SourceAssertion rdfs:label "SourceAssertion" ;
+    skos:definition "A statement made by one source record about a framework: an Observation, a GeometryProfile, a TopologyAssignment, a ChemicalAssertion or a CrystalMetadata. Each points to its framework (aboutFramework) and to the record that made it (reportedBy)." .
+:AssociationEvidence rdfs:label "AssociationEvidence" ;
+    skos:definition "Why an isotherm or a synthesis procedure is linked to a framework: one node per curve (or procedure), framework and route (or scope). The mapping gives these nodes no type of their own; they get this class from linkedCurve and linkedProcedure." .
+
+########################################################################################## G. The World Avatar overlaps
+
+# Checked on 10 Nov against the exports in github.com/TheWorldAvatar/ontology (OntoMOPs, OntoSyn, OntoCrystal,
+# OntoZeolite, OntoSpecies, OntoProvenance). Only the terms are named here; none of those files is imported,
+# so their own domains and ranges do not enter the graph.
+# Rule (Felix, 10 Nov): no link to another ontology is forced. A subclass or subproperty link is used only when it
+# helps answer a question or find something new in the data: OM (units, query Q2), PROV-O (provenance, query Q1)
+# and DCAT for datasets (Felix 10 Nov: kept).
+# Every other overlap is a skos:closeMatch, a note for readers that changes no answer.
+skos:closeMatch a owl:AnnotationProperty .
+
+# Related, not used for answers: the DOI as OntoProvenance and OntoCrystal store it, and OntoMOPs' building unit
+# (binding sites and geometry; ours is a SMILES string), declared with BuildingUnit above.
+# A synthesis procedure IS an OntoSyn ChemicalSynthesis (section I): its steps, inputs, yield and paper are stored
+# in OntoSyn form, so OntoSyn queries run on Park and SynMOF.
+:doi skos:closeMatch bibo:doi .
+
+# Close meaning, different pattern (TWA uses a quantity node with an OM value; here the number is direct).
+:pld skos:closeMatch zeo:SphereDiameter .
+:lcd skos:closeMatch zeo:SphereDiameter .
+:surfaceArea skos:closeMatch zeo:AccessibleAreaPerGram .
+:voidFraction skos:closeMatch zeo:AccessibleVolume .
+:spaceGroupNumber skos:closeMatch ocr:hasSymmetryNumber .
+:StructuralRepresentation skos:closeMatch ocr:CrystalInformation .
+:Linker skos:closeMatch os:Species .
+:redistributionStatus skos:closeMatch dcterms:license .
+# Not used on purpose: ocr:AtomicStructure, ocr:AtomSite and ocr:UnitCell (they hold atom positions and cell
+# vectors, which stay outside the graph), and the OntoMOPs assembly-model geometry.
+
+########################################################################################## H. coordinate pointer
+
+# Felix, 9 Nov: coordinates are always outside the database; per structure the database keeps a pointer
+# (file path or URI) and a SHA-256 checksum. curated-1 maps no coordinates. The checksum below is already a
+# column of the curated interface (mofs_qa.representations.source_sha256); the file path is added once the
+# coordinates are exported to files.
+:sourceSha256 a owl:DatatypeProperty ;
+    rdfs:domain :StructuralRepresentation ; rdfs:range xsd:string ;
+    rdfs:label "sourceSha256" ;
+    skos:definition "SHA-256 checksum of the coordinate file as received from the source. The coordinates themselves are never in the graph; the checksum lets a user check that a file loaded by the install script is the one the graph describes." .
+
+########################################################################################## I. Synthesis in OntoSyn form
+
+# Added 10 Nov (Felix: capture the synthesis records with OntoSyn where possible, for SynMOF and Park, with the
+# precursors). Terms as OntoSyn defines them (MOPTools OntoSyn_ontology.py, Rihm et al. 2025); tables built by
+# ontosyn.sql. The flat fields of a procedure (temperatureK, durationH, yieldPercent, solvents) stay as they were.
+#   procedure  -hasSynthesisStep->  step (HeatChill, Stir, Filter, Dry, ...; order, reported name)
+#              step -hasStepDuration-> om:Duration -om:hasValue-> om:Measure (hours)
+#              step -hasTargetTemperature (HeatChill) / hasStirringTemperature / ... -> om:Temperature (kelvin)
+#   procedure  -hasChemicalInput-> ChemicalInput -referencesMaterial-> Material -thermodynamicBehaviour-> SinglePhase
+#              -isComposedOfSubsystem-> PhaseComponent -representsOccurenceOf-> Species (reported name)
+#                                      PhaseComponent -hasProperty-> PhaseComponentConcentration -om:hasValue->
+#                                      ScalarValue (number and unit as reported, e.g. 0.52 millimole)
+#   procedure  -hasYield-> om:AmountOfSubstanceFraction (percent);  -retrievedFrom-> bibo:Document (bibo:doi)
+# Not taken from OntoSyn: ChemicalTransformation and ChemicalOutput (their product link isRepresentedBy only reaches a
+# metal-organic polyhedron); the product stays curated-1's associatedFramework with its assignment scope.
+
+:SynthesisProcedure rdfs:subClassOf syn:ChemicalSynthesis .
+syn:ChemicalSynthesis a owl:Class ; rdfs:label "ChemicalSynthesis" ; rdfs:isDefinedBy syn: .
+syn:SynthesisStep a owl:Class ; rdfs:label "SynthesisStep" ; rdfs:isDefinedBy syn: ;
+  skos:definition "One step of a reported procedure, in the reported order. Its label is the step name the provider reported (for example heat, cool, wash); steps with no OntoSyn counterpart (prepare, remove, diffuse, ground, unnamed) stay plain SynthesisStep." .
+syn:HeatChill a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "HeatChill" ; rdfs:isDefinedBy syn: ;
+  skos:definition "A heating or cooling step (reported heat or cool). SynMOF procedures, and Park procedures with no step list, have one HeatChill step holding the reported reaction temperature and time." .
+syn:Stir a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Stir" ; rdfs:isDefinedBy syn: ;
+  skos:definition "A stirring step; reported wait and store steps are Stir steps with isWait true, as in OntoSyn." .
+syn:Filter a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Filter" ; rdfs:isDefinedBy syn: ;
+  skos:definition "A filtering or washing step (reported filter or wash)." .
+syn:Dry a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Dry" ; rdfs:isDefinedBy syn: ;
+  skos:definition "A drying step (reported dry or dehydrate)." .
+syn:Dissolve a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Dissolve" ; rdfs:isDefinedBy syn: .
+syn:Evaporate a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Evaporate" ; rdfs:isDefinedBy syn: .
+syn:Crystallize a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Crystallize" ; rdfs:isDefinedBy syn: .
+syn:Sonicate a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Sonicate" ; rdfs:isDefinedBy syn: .
+syn:Separate a owl:Class ; rdfs:subClassOf syn:SynthesisStep ; rdfs:label "Separate" ; rdfs:isDefinedBy syn: ;
+  skos:definition "A separation step (reported purify)." .
+syn:ChemicalInput a owl:Class ; rdfs:label "ChemicalInput" ; rdfs:isDefinedBy syn: ;
+  skos:definition "One precursor or solvent as the procedure reports it, with its role (precursorRole) and amounts." .
+ocm:Material a owl:Class ; rdfs:label "Material (OntoCAPE)" ; rdfs:isDefinedBy ocm: .
+ocp:SinglePhase a owl:Class ; rdfs:label "SinglePhase" ; rdfs:isDefinedBy ocp: .
+ocp:PhaseComponent a owl:Class ; rdfs:label "PhaseComponent" ; rdfs:isDefinedBy ocp: .
+ocp:PhaseComponentConcentration a owl:Class ; rdfs:label "PhaseComponentConcentration" ; rdfs:isDefinedBy ocp: ;
+  skos:definition "An amount of an input as reported (moles, mass, volume or concentration); OntoSyn stores all of them in this class." .
+ocs:ScalarValue a owl:Class ; rdfs:label "ScalarValue" ; rdfs:isDefinedBy ocs: .
+os:Species a owl:Class ; rdfs:label "Species" ; rdfs:isDefinedBy os: ;
+  skos:definition "A chemical by its reported name, lower-cased and shared by every procedure that uses that name. No further name matching: DMF and N,N-dimethylformamide stay two species." .
+bibo:Document a owl:Class ; rdfs:label "Document" ; rdfs:isDefinedBy bibo: .
+om:Duration a owl:Class ; rdfs:isDefinedBy om: .
+om:Temperature a owl:Class ; rdfs:isDefinedBy om: .
+om:Pressure a owl:Class ; rdfs:isDefinedBy om: .
+om:AmountOfSubstanceFraction a owl:Class ; rdfs:isDefinedBy om: .
+om:hasValue a owl:ObjectProperty ; rdfs:isDefinedBy om: .
+
+syn:hasSynthesisStep a owl:ObjectProperty ; rdfs:domain syn:ChemicalSynthesis ; rdfs:range syn:SynthesisStep ; rdfs:isDefinedBy syn: .
+syn:hasChemicalInput a owl:ObjectProperty ; rdfs:domain syn:ChemicalSynthesis ; rdfs:range syn:ChemicalInput ; rdfs:isDefinedBy syn: .
+syn:hasYield a owl:ObjectProperty ; rdfs:domain syn:ChemicalSynthesis ; rdfs:range om:AmountOfSubstanceFraction ; rdfs:isDefinedBy syn: .
+syn:retrievedFrom a owl:ObjectProperty ; rdfs:domain syn:ChemicalSynthesis ; rdfs:range bibo:Document ; rdfs:isDefinedBy syn: .
+syn:hasStepDuration a owl:ObjectProperty ; rdfs:domain syn:SynthesisStep ; rdfs:range om:Duration ; rdfs:isDefinedBy syn: .
+syn:hasOrder a owl:DatatypeProperty ; rdfs:domain syn:SynthesisStep ; rdfs:range xsd:integer ; rdfs:isDefinedBy syn: .
+syn:isWait a owl:DatatypeProperty ; rdfs:domain syn:Stir ; rdfs:range xsd:boolean ; rdfs:isDefinedBy syn: .
+syn:referencesMaterial a owl:ObjectProperty ; rdfs:domain syn:ChemicalInput ; rdfs:range ocm:Material ; rdfs:isDefinedBy syn: .
+ocm:thermodynamicBehaviour a owl:ObjectProperty ; rdfs:range ocp:SinglePhase ; rdfs:isDefinedBy ocm: .
+ocs:isComposedOfSubsystem a owl:ObjectProperty ; rdfs:isDefinedBy ocs: .
+ocp:representsOccurenceOf a owl:ObjectProperty ; rdfs:domain ocp:PhaseComponent ; rdfs:range os:Species ; rdfs:isDefinedBy ocp: .
+ocs:hasProperty a owl:ObjectProperty ; rdfs:isDefinedBy ocs: .
+ocs:hasUnitOfMeasure a owl:ObjectProperty ; rdfs:isDefinedBy ocs: .
+bibo:doi a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:isDefinedBy bibo: .
+
+# Step temperature and pressure. OntoSyn names them per step type; stepTemperature and stepPressure collect them so
+# that one query finds the temperature of any step (and holds the value for step types OntoSyn gives none, such as
+# a washing step at a reported temperature).
+:stepTemperature a owl:ObjectProperty ; rdfs:label "stepTemperature" ; rdfs:domain syn:SynthesisStep ; rdfs:range om:Temperature ;
+  skos:definition "The temperature reported for a step, converted to kelvin (the first one when a step reports several)." .
+:stepPressure a owl:ObjectProperty ; rdfs:label "stepPressure" ; rdfs:domain syn:SynthesisStep ; rdfs:range om:Pressure ;
+  skos:definition "The pressure reported for a step, converted to pascal." .
+syn:hasTargetTemperature a owl:ObjectProperty ; rdfs:subPropertyOf :stepTemperature ; rdfs:domain syn:HeatChill ; rdfs:isDefinedBy syn: .
+syn:hasStirringTemperature a owl:ObjectProperty ; rdfs:subPropertyOf :stepTemperature ; rdfs:domain syn:Stir ; rdfs:isDefinedBy syn: .
+syn:hasDryingTemperature a owl:ObjectProperty ; rdfs:subPropertyOf :stepTemperature ; rdfs:domain syn:Dry ; rdfs:isDefinedBy syn: .
+syn:hasEvaporationTemperature a owl:ObjectProperty ; rdfs:subPropertyOf :stepTemperature ; rdfs:domain syn:Evaporate ; rdfs:isDefinedBy syn: .
+syn:hasCrystallizationTargetTemperature a owl:ObjectProperty ; rdfs:subPropertyOf :stepTemperature ; rdfs:domain syn:Crystallize ; rdfs:isDefinedBy syn: .
+syn:hasDryingPressure a owl:ObjectProperty ; rdfs:subPropertyOf :stepPressure ; rdfs:domain syn:Dry ; rdfs:isDefinedBy syn: .
+syn:hasEvaporationPressure a owl:ObjectProperty ; rdfs:subPropertyOf :stepPressure ; rdfs:domain syn:Evaporate ; rdfs:isDefinedBy syn: .
+
+:stepOrigin a owl:DatatypeProperty ; rdfs:label "stepOrigin" ; rdfs:domain syn:SynthesisStep ; rdfs:range xsd:string ;
+  skos:definition "'reported step list' (Park's step list) or 'reaction condition' (one heating step made from the procedure's reported temperature and time)." .
+:precursorRole a owl:DatatypeProperty ; rdfs:label "precursorRole" ; rdfs:domain syn:ChemicalInput ; rdfs:range xsd:string ;
+  skos:definition "The role the provider gave the input. Park: metal precursor, organic precursor or solvent (its three text-mined lists). SynMOF: solvent, additive, counterion or other chemical (its solvent, additive, counterions and other columns). Taken as reported, not checked here." .
+:reportedFormula a owl:DatatypeProperty ; rdfs:label "reportedFormula" ; rdfs:domain syn:ChemicalInput ; rdfs:range xsd:string ;
+  skos:definition "The formula the provider gave for this input, as text." .
+:reportedSmiles a owl:DatatypeProperty ; rdfs:label "reportedSmiles" ; rdfs:domain syn:ChemicalInput ; rdfs:range xsd:string ;
+  skos:definition "The SMILES the provider gave for this input (Park organic precursors only), as text." .
+:reportedUnit a owl:DatatypeProperty ; rdfs:label "reportedUnit" ; rdfs:domain ocs:ScalarValue ; rdfs:range xsd:string ;
+  skos:definition "The amount unit as the provider wrote it (cleaned of its exponent marks); the OM unit is hasUnitOfMeasure where one is known." .
+
+# Text-mining fixes and flags (ontosyn.sql, 10 Nov 2026). Values that were rewritten keep the reported text and a note,
+# so a user can see every change and undo it.
+:conditionNote a owl:DatatypeProperty ; rdfs:label "conditionNote" ; rdfs:domain syn:SynthesisStep ; rdfs:range xsd:string ;
+  skos:definition "What was done to a reported step condition, with the reported text: number word read, range midpoint, fraction, power of ten restored, or a temperature dropped or flagged (a 'K' value of 20 or less is likely a heating or cooling rate; 20 to 150 K other than liquid nitrogen has a doubtful unit; above 500 °C is calcination or pyrolysis, kept)." .
+:valueNote a owl:DatatypeProperty ; rdfs:label "valueNote" ; rdfs:domain ocs:ScalarValue ; rdfs:range xsd:string ;
+  skos:definition "What was done to a reported amount: number word, range midpoint, fraction, power of ten restored (for example '10-3' read as 0.001), or two amounts written together in the unit text and split." .
+:reportedValue a owl:DatatypeProperty ; rdfs:label "reportedValue" ; rdfs:domain ocs:ScalarValue ; rdfs:range xsd:string ;
+  skos:definition "The amount as the provider wrote it, before any fix." .
+:likelyLigandSynthesis a owl:DatatypeProperty ; rdfs:label "likelyLigandSynthesis" ; rdfs:domain :SynthesisProcedure ; rdfs:range xsd:boolean ;
+  skos:definition "True for a Park procedure whose metal precursors hold no metal (the release's flag no_metal_detected_in_metal_precursors): most likely the synthesis of an organic linker, not of a framework." .
+:productNameUsable a owl:DatatypeProperty ; rdfs:label "productNameUsable" ; rdfs:domain :SynthesisProcedure ; rdfs:range xsd:boolean ;
+  skos:definition "False when the release flags a Park product name as not a global identifier (name_not_a_global_identifier): too short or too long, no letter, a generic word ('compound', 'complex', 'MOF', 'references') or a spreadsheet date ('01-Mar'). Such a name cannot link the procedure to a framework." .
+:synmofDisorder a owl:DatatypeProperty ; rdfs:label "synmofDisorder" ; rdfs:domain :SynthesisProcedure ; rdfs:range xsd:string ;
+  skos:definition "SynMOF's DISORDER field for the structure the procedure made, as reported." .
+
+# SynMOF framework metals: each SynMOF record names up to five metals of the product with their oxidation states.
+:ProductMetal a owl:Class ; rdfs:label "ProductMetal" ;
+  skos:definition "One metal of the framework a SynMOF procedure made, with its oxidation state as SynMOF reports it." .
+:hasProductMetal a owl:ObjectProperty ; rdfs:label "hasProductMetal" ; rdfs:domain :SynthesisProcedure ; rdfs:range :ProductMetal ;
+  skos:definition "Links a SynMOF procedure to a metal of its product." .
+:elementSymbol a owl:DatatypeProperty ; rdfs:label "elementSymbol" ; rdfs:domain :ProductMetal ; rdfs:range xsd:string ;
+  skos:definition "The chemical element symbol, for example 'Zn'." .
+:oxidationState a owl:DatatypeProperty ; rdfs:label "oxidationState" ; rdfs:domain :ProductMetal ; rdfs:range xsd:integer ;
+  skos:definition "The oxidation state SynMOF gives for the metal." .
+:metalOrder a owl:DatatypeProperty ; rdfs:label "metalOrder" ; rdfs:domain :ProductMetal ; rdfs:range xsd:integer ;
+  skos:definition "Position of the metal in SynMOF's list (metal_ele1 to metal_ele5)." .
+
+# SynMOF names most chemicals by PubChem compound number; the number identifies the chemical exactly.
+:pubchemCID a owl:DatatypeProperty ; rdfs:label "pubchemCID" ; rdfs:domain os:Species ; rdfs:range xsd:integer ;
+  skos:definition "The PubChem compound number (CID) the provider gave for the chemical (SynMOF solvents, additives and other chemicals). The species also links to its PubChem page with rdfs:seeAlso." .
+
+########################################################################################## J. topology claims with no net
+# 13 Nov: curated-1 maps a topology claim only when it is usable (Marcello's is_answerable: the status has no "failure"
+# and the net is not empty, none, null, unknown, error, na, n/a or "*"). On release 20261029 the claims left out are
+# 9,156 MOFid results in MOF-X DB (ERROR, UNKNOWN, or a net that MOF-X DB marks as failed). They are mapped here as a
+# class of their own, beside TopologyAssignment and not under it, so curated-1's questions keep their answers and a
+# question can ask how often each method gave a net.
+:FailedTopologyAssignment a owl:Class ; rdfs:label "FailedTopologyAssignment" ; rdfs:subClassOf :SourceAssertion ;
+  skos:definition "A topology claim of a source record for which the method gave no usable net: the source marks it as failed, or gives a placeholder instead of a net. The source, method and status are kept; reportedTopology holds the text the source gave." .
+:reportedTopology a owl:DatatypeProperty ; rdfs:label "reportedTopology" ; rdfs:domain :FailedTopologyAssignment ; rdfs:range xsd:string ;
+  skos:definition "The text a source gave in place of a usable net (for example ERROR or UNKNOWN), or the net it marked as failed." .
+
+########################################################################################## K. papers
+# A structure record, an isotherm curve and a synthesis procedure that cite the same DOI point to one paper node
+# (extensions.sql part K). Procedures keep OntoSyn's retrievedFrom, which is declared a case of reportedIn, so
+# one pattern (?x :reportedIn ?paper) finds all three.
+:reportedIn a owl:ObjectProperty ; rdfs:label "reportedIn" ; rdfs:range bibo:Document ;
+  skos:definition "The paper a source record, isotherm curve or synthesis procedure cites, by DOI. Records that share a paper come from the same work; this does not make them one framework." .
+syn:retrievedFrom rdfs:subPropertyOf :reportedIn .
+:publicationYear a owl:DatatypeProperty ; rdfs:label "publicationYear" ; rdfs:domain bibo:Document ; rdfs:range xsd:integer ;
+  skos:definition "Year of the paper, as the CSD, CoRE MOF 2025 or NIST gives it with the DOI (the earliest if they differ)." .
+:givesProperty a owl:DatatypeProperty ; rdfs:label "givesProperty" ; rdfs:domain :ModelDerivation ; rdfs:range xsd:string ;
+  skos:definition "A property (the property name the release's values carry) whose values the dataset gives from this model." .

@@ -1,0 +1,203 @@
+# Edit paths, versions and adapters here. Paths are relative to root.
+# locked verifies the current TSV hashes; record accepts a new snapshot and records its hashes.
+# Never relabel changed data as the old version. Disable a source with enabled: false.
+# Optional per-source interpretation: {mapping: path/to/fields.yaml, enrichment: false}.
+# Without these settings, use the supplied field definitions and enrichment rules.
+schema_version: 1
+root: ..
+lock_file: 1_Extraction/source_checksums.tsv
+datasets:
+- id: arc
+  name: ARC-MOF
+  version: not stated; Zenodo 16802743
+  provider_record: Zenodo 16802743
+  adapter: arc
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/arc/ARC-MOF_Dim.csv
+  - starting_datasets/arc/ARCMOF_20241004.tar.gz
+  - starting_datasets/arc/ML_test_set.tar.gz
+  - starting_datasets/arc/RACs.csv
+  - starting_datasets/arc/RDFs.csv
+  - starting_datasets/arc/all_structures_1.tar.gz
+  - starting_datasets/arc/all_structures_2.tar.gz
+  - starting_datasets/arc/all_topology_lists.csv
+  - starting_datasets/arc/flig-clusters.csv
+  - starting_datasets/arc/func-clusters.csv
+  - starting_datasets/arc/func-diverse-set.csv
+  - starting_datasets/arc/geo-clusters.csv
+  - starting_datasets/arc/geometric_properties.csv
+  - starting_datasets/arc/landfill-CH4.csv
+  - starting_datasets/arc/landfill-CO2.csv
+  - starting_datasets/arc/mc-clusters.csv
+  - starting_datasets/arc/mc-diverse-set.csv
+  - starting_datasets/arc/methane.csv
+  - starting_datasets/arc/methane_purification-CH4.csv
+  - starting_datasets/arc/methane_purification-CO2.csv
+  - starting_datasets/arc/overall_process.csv
+  - starting_datasets/arc/post_comb_vsa-CO2.csv
+  - starting_datasets/arc/post_comb_vsa-N2.csv
+  - starting_datasets/arc/pre_comb_4040-CO2.csv
+  - starting_datasets/arc/pre_comb_4040-H2.csv
+- id: bio
+  name: Biocompatibility / safe-MOFs
+  version: not stated; Zenodo 13771559
+  provider_record: Zenodo 13771559
+  adapter: bio
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/bio/data.zip
+  - starting_datasets/bio/info.txt
+  - starting_datasets/bio/models.zip
+  - starting_datasets/bio/notebook.zip
+  - starting_datasets/bio/safe-MOFs.zip
+  - starting_datasets/bio/src.zip
+- id: boyd
+  name: Boyd-Woo
+  version: not stated; Materials Cloud nsp7v-2dk91
+  provider_record: Materials Cloud nsp7v-2dk91
+  adapter: boyd
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/boyd/MOF_database.tar.gz
+  - starting_datasets/boyd/experimental_structures.zip
+  - starting_datasets/boyd/files_description.md
+  - starting_datasets/boyd/screening_data.tar.gz
+- id: core2019
+  name: CoRE MOF 2019
+  version: 2.0.1
+  provider_record: Zenodo 14184621
+  adapter: core2019
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/core2019/ASR-full_unmodified.csv
+  - starting_datasets/core2019/ASR_20241119.csv
+  - starting_datasets/core2019/ASR_internal_20241119.csv
+  - starting_datasets/core2019/CoREMOF2019_public_v2_20241119.zip
+  - starting_datasets/core2019/FSR-full_unmodified.csv
+  - starting_datasets/core2019/FSR_20241119.csv
+  - starting_datasets/core2019/NCR_detail.xlsx
+  - starting_datasets/core2019/NCR_internal_detail.xlsx
+  - starting_datasets/core2019/topologies_individual_with_domains.tsv
+- id: core2025
+  name: CoRE MOF 2025
+  version: SI 1.0; inherited CSD-modified_20250227 unverified
+  provider_record: Zenodo 15621349; inherited CSD-modified archive
+  adapter: core2025
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/core2025/csd_modified/Core-MOF-2025-CSD-modified (1).zip
+  - starting_datasets/core2025/si/8806-recommended-screening-list.txt
+  - starting_datasets/core2025/si/CR_meta_data_SI.json
+  - starting_datasets/core2025/si/CoREMOFDBSI_0613.zip
+  - starting_datasets/core2025/si/NCR_meta_data_SI.json
+  - starting_datasets/core2025/si/error_flag_by_Chen-Manz_MOFChecker_MOSAEC.txt
+  - starting_datasets/core2025/si/readme.txt
+  components:
+    si:
+      version: '1.0'
+      provider_record: Zenodo 15621349
+    csd_modified:
+      version: unverified; archive label CSD-modified_20250227
+      provider_record: inherited original-work archive
+- id: csd
+  name: CSD MOF subset
+  version: CSD 601; CIF export 2026-09-30; stored pores API 3.8.0 export 2026-11-04
+  provider_record: Licensed CSD MOF subset export
+  adapter: csd
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/csd/entries-*.zip
+  - starting_datasets/csd/stored_pores_CSD601.jsonl
+- id: mofsimplify
+  name: MOFSimplify
+  version: 1.2.0
+  provider_record: Zenodo 5737968
+  adapter: mofsimplify
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/mofsimplify/SciData.zip
+- id: mofxdb
+  name: MOFX-DB
+  version: dc8a0295db
+  provider_record: MOFX-DB
+  adapter: mofxdb
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/mofxdb/CoREMOF 2014-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/CoREMOF 2019-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/CoREMOF-Ar.zip
+  - starting_datasets/mofxdb/CoREMOF-N2.zip
+  - starting_datasets/mofxdb/IZA-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/PCOD syn-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/Textural_Properties_CSV.zip
+  - starting_datasets/mofxdb/Tobacco-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/Tobacco_Hydrogen.zip
+  - starting_datasets/mofxdb/Tobacco_methane.zip
+  - starting_datasets/mofxdb/Zeolite_Hydrogen.zip
+  - starting_datasets/mofxdb/hMOF-mofdb-version:dc8a0295db.zip
+  - starting_datasets/mofxdb/hMOFs-CO2.zip
+  - starting_datasets/mofxdb/hMOFs-N2.zip
+  - starting_datasets/mofxdb/hMOFs-XeKr.zip
+  - starting_datasets/mofxdb/hMOFs-hydrogen.zip
+  - starting_datasets/mofxdb/hMOFs-methane.zip
+  - starting_datasets/mofxdb/tobacco_XeKr.zip
+- id: nist
+  name: NIST adsorption database
+  version: 9e1ee472967d66ec7845e23c5d5b986eca5ff020
+  provider_record: NIST ISODB repository
+  adapter: nist
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/nist/nist-9e1ee472967d66ec7845e23c5d5b986eca5ff020.zip
+- id: park
+  name: Park synthesis conditions
+  version: '3'
+  provider_record: Figshare 16902652
+  adapter: park
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/park/MOF_synthesis_condition.json
+- id: qmof
+  name: QMOF
+  version: '18'
+  provider_record: Figshare 13147324
+  adapter: qmof
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/qmof/logo.jpg
+  - starting_datasets/qmof/qmof_database.zip
+  - starting_datasets/qmof/qmof_thermo_database.zip
+- id: synmof
+  name: SynMOF
+  version: b5bd5071f4b48dbaddc8c7a830a8c8417f5b5832
+  provider_record: SynMOF repository
+  adapter: synmof
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/synmof/synmof-b5bd5071f4b48dbaddc8c7a830a8c8417f5b5832.zip
+- id: ws24
+  name: WS24
+  version: not stated; Zenodo 12110918
+  provider_record: Zenodo 12110918
+  adapter: ws24
+  enabled: true
+  verify: locked
+  files:
+  - starting_datasets/ws24/README
+  - starting_datasets/ws24/data_sets.zip
+  - starting_datasets/ws24/features.zip
+  - starting_datasets/ws24/genetic_algorithm.zip
+  - starting_datasets/ws24/models.zip

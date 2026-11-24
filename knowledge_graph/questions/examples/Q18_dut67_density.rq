@@ -1,0 +1,10 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q18 (question CQ15). What is the average density of DUT-67? Per source and method, with the range.
+SELECT ?source ?method (COUNT(DISTINCT ?o) AS ?values) (AVG(?v) AS ?mean_g_cm3) (MIN(?v) AS ?min_g_cm3)
+       (MAX(?v) AS ?max_g_cm3) WHERE {
+  ?m m:alias "dut-67" .
+  ?o a m:Observation ; m:aboutFramework ?m ; m:source ?source ; m:method ?method ; m:property "crystal_density" ;
+     m:unitSymbol "g/cm^3" ; m:value ?v .
+}
+GROUP BY ?source ?method
+ORDER BY ?source ?method

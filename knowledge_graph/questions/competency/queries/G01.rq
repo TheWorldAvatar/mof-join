@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?method (COUNT(?v) AS ?n) (AVG(?v) AS ?mean) ((AVG(?v*?v)-AVG(?v)*AVG(?v)) AS ?variance) WHERE {?g a m:GeometryProfile;m:aboutFramework ?m;m:source ?source;m:method ?method;m:pld ?v. ?m m:alias "uio-66". FILTER(?v>=0)} GROUP BY ?source ?method

@@ -1,0 +1,21 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q22 (questions More 2 and More 3). For the frameworks with stability values and those with adsorption values, how
+# many have a metal node and a linker from a decomposition (smiles:nodes, smiles:linkers)? Asked as counts, since the
+# full lists run to hundreds of thousands of rows. The row with no unit counts the frameworks with neither.
+SELECT ?data ?unit (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {
+  { SELECT DISTINCT ?data ?m WHERE {
+      VALUES (?prop ?data) {
+        ("water_stability_ordinal" "stability") ("water_stability_probability_prediction" "stability")
+        ("thermal_stability_observation" "stability") ("thermal_stability_prediction" "stability")
+        ("solvent_stability_observation" "stability") ("solvent_stability_prediction" "stability")
+        ("adsorption_uptake" "adsorption")
+      }
+      ?o a m:Observation ; m:aboutFramework ?m ; m:property ?prop .
+  } }
+  OPTIONAL { SELECT DISTINCT ?m ?unit WHERE {
+      VALUES (?ns ?unit) { ("smiles:nodes" "metal node") ("smiles:linkers" "linker") }
+      ?c a m:ChemicalAssertion ; m:aboutFramework ?m ; m:namespace ?ns .
+  } }
+}
+GROUP BY ?data ?unit
+ORDER BY ?data ?unit

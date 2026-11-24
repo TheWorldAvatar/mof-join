@@ -1,0 +1,35 @@
+# Private connections and local runtime files.
+.env
+.env.*
+!.env.example
+*.properties
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Source data and generated output.
+results/
+*.cif
+*.csv
+*.json
+*.tsv
+*.log
+*.dump
+*.sqlite
+*.parquet
+*.zip
+*.tar.gz
+*.pdf
+*.png
+*.tiff
+
+# Reviewed specifications and small public reference tables.
+!ontology/base/lenses.json
+!questions/competency/contracts.tsv
+!questions/extension/contracts.tsv
+!ontology/reference/units_om.csv
+!ontology/reference/datasets.csv
+!ontology/reference/pubchem_cids.csv

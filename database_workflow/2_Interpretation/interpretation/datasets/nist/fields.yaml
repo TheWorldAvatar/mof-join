@@ -1,0 +1,21 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: nist
+version: 1
+record_type: source_record
+identifiers:
+- field: adsorbent.hashkey
+  scheme: nist_adsorbent
+- field: adsorbent.name
+  scheme: material_name
+- field: DOI
+  scheme: doi
+  scope: publication
+- field: name
+  scheme: material_name
+  when:
+    locator_suffix: ::Adsorbents
+- field: hashkey
+  scheme: nist_adsorbent
+  when:
+    locator_suffix: ::Adsorbents

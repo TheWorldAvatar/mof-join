@@ -1,0 +1,13 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Count observations through their explicit release links before joining metadata.
+# Each subject/release pair is a single RDF triple. Count it directly;
+# constructing DISTINCT observation URI strings is unnecessary here.
+SELECT ?release_source ?snapshot ?redistribution (SUM(?n) AS ?n_values) WHERE {
+  { SELECT ?r (COUNT(*) AS ?n) WHERE {
+      ?o m:fromRelease ?r .
+    } GROUP BY ?r }
+  ?r a m:SourceRelease ; m:source ?release_source .
+  OPTIONAL { ?r m:snapshot ?snapshot }
+  OPTIONAL { ?r m:redistributionStatus ?redistribution }
+}
+GROUP BY ?release_source ?snapshot ?redistribution

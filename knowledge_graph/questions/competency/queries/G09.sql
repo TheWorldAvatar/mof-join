@@ -1,0 +1,1 @@
+SELECT source,method,count(DISTINCT framework_id) frameworks,count(*) observations FROM mofs_qa.observations WHERE property='thermal_stability_observation' AND unit='K' AND value>673.15 GROUP BY source,method

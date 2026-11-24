@@ -1,0 +1,15 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q4. Heating (HeatChill) steps per dataset: how many, how many with a temperature, and the lowest, average and highest temperature
+# in degrees Celsius. Reads only OntoSyn and OM terms, so it would run unchanged on TWA's
+# OntoSyn MOP syntheses. SynMOF steps (and Park procedures with no step list) are the reported reaction
+# condition (stepOrigin "reaction condition").
+SELECT ?source ?origin (COUNT(?s) AS ?steps) (COUNT(?t) AS ?withTemperature)
+       (MIN(?t) - 273.15 AS ?minC) (AVG(?t) - 273.15 AS ?avgC) (MAX(?t) - 273.15 AS ?maxC) WHERE {
+  ?p a syn:ChemicalSynthesis ; m:source ?source ; syn:hasSynthesisStep ?s .
+  ?s a syn:HeatChill ; m:stepOrigin ?origin .
+  OPTIONAL { ?s syn:hasTargetTemperature/om:hasValue/om:hasNumericalValue ?t }
+}
+GROUP BY ?source ?origin
+ORDER BY ?source ?origin

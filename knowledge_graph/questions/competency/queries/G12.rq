@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (COUNT(DISTINCT ?c) AS ?curves) (COUNT(DISTINCT ?doi) AS ?papers) WHERE {?m m:alias "dut-67". ?c a m:Isotherm;m:associatedFramework ?m;m:source "nist";m:gas ?gas. FILTER(?gas="CO2") OPTIONAL {?c m:doi ?doi}}

@@ -1,0 +1,13 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E10. Coordinate pointer (extension part H): how many structures carry the checksum of their structure file,
+# and how many distinct checksums there are (fewer means some files are identical). Coordinates are never in the graph.
+SELECT (COUNT(DISTINCT ?r) AS ?structures) (COUNT(DISTINCT ?h) AS ?distinct_checksums) WHERE {
+  ?r a m:StructuralRepresentation ; m:sourceSha256 ?h .
+}

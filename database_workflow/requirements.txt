@@ -1,0 +1,3 @@
+# Python dependencies; PostgreSQL and native geometry tools install separately.
+-r 1_Extraction/adapters/requirements.txt
+-r 3_Analysis_and_Linking/geometry/requirements.txt

@@ -1,0 +1,19 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q3. Which linkers occur both in frameworks with experimental evidence and in frameworks with hypothetical
+# evidence? Counted per decomposition method, because a linker is what one method cut out of one structure:
+# MOFid fragments are comparable across sources; provider SMILES only within one provider's release.
+# Linkers are matched on the exact SMILES text (no canonical form), so this undercounts sharing.
+# A framework with both kinds of evidence counts on both sides.
+SELECT ?method ?smiles ?experimental ?hypothetical WHERE {
+  { SELECT ?linker ?method (COUNT(DISTINCT ?m) AS ?experimental) WHERE {
+      ?c m:identifiesBuildingUnit ?linker ; m:method ?method ; m:aboutFramework ?m .
+      ?linker a m:Linker . ?m m:experimentalEvidence true .
+    } GROUP BY ?linker ?method }
+  { SELECT ?linker ?method (COUNT(DISTINCT ?m) AS ?hypothetical) WHERE {
+      ?c m:identifiesBuildingUnit ?linker ; m:method ?method ; m:aboutFramework ?m .
+      ?linker a m:Linker . ?m m:hypotheticalEvidence true .
+    } GROUP BY ?linker ?method }
+  ?linker m:smiles ?smiles .
+}
+ORDER BY DESC(?hypothetical) DESC(?experimental)
+LIMIT 25

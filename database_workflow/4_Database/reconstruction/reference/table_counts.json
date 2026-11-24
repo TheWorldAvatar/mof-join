@@ -1,0 +1,184 @@
+{
+  "tables": {
+    "build_steps": {
+      "rows": 5,
+      "frozen_input_copy_sha256": "dc18c843b10d37c94db9e102b4731b2d9e83481163a1d822a2c87ad805666556"
+    },
+    "metadata": {
+      "rows": 5,
+      "frozen_input_copy_sha256": "a7abf020246cbfee40ddada1341459b330c1e1d17825dc7f5ce35c4f01bd94f9"
+    },
+    "representations": {
+      "rows": 1030214,
+      "frozen_input_copy_sha256": "b3ffbd7f15f0ef48503bfe54ad09f93dac33e21a4abc37b95ebc5755776cbff6"
+    },
+    "excluded_representations": {
+      "rows": 68502,
+      "frozen_input_copy_sha256": "17c23508f856fa17c9eab0fe01d38dc20b65b706930c9481cc0f80912e1427cc"
+    },
+    "mofs": {
+      "rows": 947640,
+      "frozen_input_copy_sha256": "e90ea338c8fbdb99153e2d94d888285f383bf5193e090a2d2411ce31c67661bf"
+    },
+    "representation_provenance": {
+      "rows": 1388491,
+      "frozen_input_copy_sha256": "d0d9de5cbb620f88cea1789337b3c5e97c2b5badc657c514c909fb9c29914639"
+    },
+    "identifiers": {
+      "rows": 1048924,
+      "frozen_input_copy_sha256": "713653ff612b22ff7f4a31cfa1d2958c0fad664fabbc0f3150b8223397864b8a"
+    },
+    "names": {
+      "rows": 3482,
+      "frozen_input_copy_sha256": "e77a0a3265aad7a4eee458594039975abba2c06d546671fc16ae4b3a75fa0716"
+    },
+    "excluded_materials": {
+      "rows": 57979,
+      "frozen_input_copy_sha256": "94ca02d71c46f1df4479affbf3469633cf96f8c0d04a65001cb2083ea61ad77a"
+    },
+    "entry_links": {
+      "rows": 1682864,
+      "frozen_input_copy_sha256": "43674505c0101363400a611f3ae43cab43f69d79ab52325121f287b0721b0fd5"
+    },
+    "entries": {
+      "rows": 1471546,
+      "frozen_input_copy_sha256": "dcd048757b2c913d243b45ff49450db0a5b7a1185e3614bd7646b5f85666d8bd"
+    },
+    "accepted_entries": {
+      "rows": 1471418,
+      "frozen_input_copy_sha256": "d72c84d8d03d8a391612941365cd90feb0bc271f8ff022cc1c050e837973d34e"
+    },
+    "structure_files": {
+      "rows": 1315091,
+      "frozen_input_copy_sha256": "b53df856436d3669098e269fb12caafef13f12ddb8b8a5f68a77d8e66eed45a7"
+    },
+    "source_releases": {
+      "rows": 14,
+      "frozen_input_copy_sha256": "291da69e47c880ac04829a589e1744c0cd60d95eb1a5aed35d4eb577def65422"
+    },
+    "source_tables": {
+      "rows": 814,
+      "frozen_input_copy_sha256": "b9971220b91e9b566372f4b92f67a7cd6f32b72296c8b84a5018a1e7b4bf08d8"
+    },
+    "source_table_releases": {
+      "rows": 814,
+      "frozen_input_copy_sha256": "b6696f73242855330564dee37d2489fbdc1c4688f42e6cdb3af9434fc069cdcd"
+    },
+    "property_definitions": {
+      "rows": 55,
+      "frozen_input_copy_sha256": "ad55e0f1cfdb0f002c6696ec9c1cc619859ec702a1f1a920acf9795fca37cce8",
+      "frozen_input_rows": 51,
+      "repair": "20261030-quality-v1"
+    },
+    "method_definitions": {
+      "rows": 33,
+      "frozen_input_copy_sha256": "252bd52287ad66f756e0d439e82638cfc94b9480d21b2cf0f4155f46d26240de",
+      "frozen_input_rows": 32,
+      "repair": "20261030-quality-v1"
+    },
+    "source_policies": {
+      "rows": 12,
+      "frozen_input_copy_sha256": "98b269e103be653b22feb83048e043cfcc5a3988676ce27fa896005665cfafef"
+    },
+    "rules": {
+      "rows": 8,
+      "frozen_input_copy_sha256": "c2bbceabd5c89d11721514e9b898778d011297cc92e2b3447faf244c6b6b9a48"
+    },
+    "observations": {
+      "rows": 19665094,
+      "frozen_input_copy_sha256": "50db8c78c7baf0aa0287a7e0c7eec26154edc2e0087dbf95ee871904b913122d"
+    },
+    "observation_exclusions": {
+      "rows": 123,
+      "frozen_input_copy_sha256": "072c45b7ee5b56d0ccbbdf1e0ebaceaecbb114dc3ba229e444544a6c0f4b2777"
+    },
+    "chemistry_assertions": {
+      "rows": 1840099,
+      "frozen_input_copy_sha256": "fb0049a0b67770951aebeb353d25112c5e2c26d86a1007400745754c1107a7d8"
+    },
+    "material_labels": {
+      "rows": 543078,
+      "frozen_input_copy_sha256": "c8303521ebdc9c24d16fedb9f08273c0efe8f17b05128d224870779ebccf243b"
+    },
+    "curve_links": {
+      "rows": 988466,
+      "frozen_input_copy_sha256": "09c99cc40804c5e9afb25a2b451454174802d6cdef4d89612fde3ee334d086ac"
+    },
+    "isotherms": {
+      "rows": 957332,
+      "frozen_input_copy_sha256": "5966d8d8c3cbe18021e1a45203258fa2400b5cd60bb322460afe161ffc073b53"
+    },
+    "adsorption_points": {
+      "rows": 7194964,
+      "frozen_input_copy_sha256": "bc94ddd2e423e1c9f5cb188f12d149bf37d49b0b36ff9b81545d6ffc9dd1e16d"
+    },
+    "procedure_links": {
+      "rows": 3584,
+      "frozen_input_copy_sha256": "f70100c66c9fffcff71926d657b3ab427903cc57bf267d92a18cfd6514501a78"
+    },
+    "procedures": {
+      "rows": 3582,
+      "frozen_input_copy_sha256": "ae9e7ec8b64b614baf9ac8d9597294db69d47277063b5631b40105e857d5be03"
+    },
+    "records": {
+      "rows": 10087949,
+      "frozen_input_copy_sha256": "a338e88f3fc70acc10decd688b618fe87656d02ab966828d2f4a3f151a936826",
+      "frozen_input_rows": 6156979,
+      "repair": "20261030-quality-v1"
+    },
+    "record_links": {
+      "rows": 10070982,
+      "frozen_input_copy_sha256": "bbece2739f2747235fe5383b2bfcd3c74e09290648bbe5e6bbd7e48d69a9bd0b",
+      "frozen_input_rows": 6140012,
+      "repair": "20261030-quality-v1"
+    },
+    "structural_relationships": {
+      "rows": 1256,
+      "frozen_input_copy_sha256": "5c18eeea8bae94d76893845d21a0b70bed7f6399fca05288dc6c2a1c3bb14cff"
+    },
+    "prior_structural_relationships": {
+      "rows": 193203,
+      "frozen_input_copy_sha256": "10ff7e4edd3cbd58811beb010809adc01c94911c71b17a2ad62b5f06a761a1a6"
+    },
+    "element_presence": {
+      "rows": 5349911,
+      "frozen_input_copy_sha256": "ee177b2e4dd78bd7c80fb3b52f77cc2367a7dcc1a31bc921b427311f81c8d31e"
+    },
+    "compat_entries": {
+      "rows": 1471418,
+      "frozen_input_copy_sha256": "efe6166d26e7a418286e718892ea44a27578ef39fb191418a9b7039178e5e526"
+    },
+    "compat_text": {
+      "rows": 5187116,
+      "frozen_input_copy_sha256": "0bedad7d4dbd52fc95f0af5b47ee08088eb1208e44bb206cdfbaa014ba8844c1"
+    },
+    "compat_numeric": {
+      "rows": 5850025,
+      "frozen_input_copy_sha256": "7d4b5e762aba0ba165cc1f576cd6be3ab8bf0e797b56e7f3a5f4f23813281f47"
+    },
+    "compat_material_metals": {
+      "rows": 973622,
+      "frozen_input_copy_sha256": "9e0f624b885c3711f674c84d534efad52695a71724af04b5ace7af52dc522b72"
+    },
+    "compat_curves": {
+      "rows": 957332,
+      "frozen_input_copy_sha256": "21f4fe0b83e348f1ef9c2e10e79d4a307198233bcfcf4e9d0a642e0e862a85ba"
+    },
+    "core2025_import_audit": {
+      "rows": 29532,
+      "frozen_input_copy_sha256": "91971f6de52649bf176535a858275434749679a56ad94563e6118bbb4e94424d"
+    },
+    "core2025_field_issues": {
+      "rows": 25134,
+      "frozen_input_copy_sha256": "df766ba64e1e7b1e93d93cf4986bbc589f34a26ca0b39e2ac3cc3aa1240b9061"
+    }
+  },
+  "seconds": 286.4843633460114,
+  "source_data": {
+    "rows": 10024,
+    "input_sha256": "9505b899aa9eca41af7d986ab4cef420367d0b782dc6af5a610f0a8a485800f2",
+    "content_sha256": "8ecdbc3b1b8f8c4d2528a97663e8a863faf3b12cb1e3b16ab2e582aeff01fbf2",
+    "content_digest_sql": "SELECT encode(sha256(convert_to(string_agg(row_no::text||E'\\t'||filename||E'\\t'||ring_cutoff||E'\\t'||topology||E'\\t'||catenated_copies||E'\\t'||reported_refcode||E'\\n','' ORDER BY row_no),'UTF8')),'hex') FROM mofs_source_data.core2019_topology"
+  },
+  "hash_scope": "frozen_input_copy_sha256 describes the original base SQL COPY blocks, before the metadata repair. rows describes the repaired database; validation uses counts, invariants and reference queries."
+}

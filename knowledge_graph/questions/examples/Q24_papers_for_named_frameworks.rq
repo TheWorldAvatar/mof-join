@@ -1,0 +1,20 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX bibo: <http://purl.org/ontology/bibo/>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+# Q24 (questions CQ13, L16 and N32). Which papers do the data hold for MIL-101, ZIF-8 and MOF-5, and which is the
+# earliest? Papers reached through the structure records, isotherm curves and synthesis procedures of each framework
+# with that name (extension part K), with the year the CSD, CoRE MOF 2025 or NIST gives. The first row of each name
+# with a year is the earliest paper the data hold; the data hold DOIs, not author names. Curves are picked by their
+# curve id and procedures by the paper they were retrieved from, not by class: the classes also take in every
+# adsorption point, link and flag row that implies one, which ran this query past the 300 s limit.
+SELECT ?name ?year ?doi (GROUP_CONCAT(DISTINCT ?kind; separator=", ") AS ?cited_by) WHERE {
+  VALUES ?name { "mil-101" "mil-101(cr)" "zif-8" "mof-5" "irmof-1" }
+  ?f m:alias ?name .
+  { ?x m:recordOf ?f ; m:reportedIn ?paper . BIND("structure record" AS ?kind) }
+  UNION { ?x m:curveId ?curve ; m:associatedFramework ?f ; m:reportedIn ?paper . BIND("isotherm" AS ?kind) }
+  UNION { ?x m:associatedFramework ?f ; syn:retrievedFrom ?paper . BIND("synthesis procedure" AS ?kind) }
+  ?paper bibo:doi ?doi .
+  OPTIONAL { ?paper m:publicationYear ?year }
+}
+GROUP BY ?name ?year ?doi
+ORDER BY ?name DESC(BOUND(?year)) ?year ?doi

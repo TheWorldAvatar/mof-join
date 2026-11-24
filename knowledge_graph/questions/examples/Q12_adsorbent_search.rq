@@ -1,0 +1,28 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q12 (question A1, the worked search of the questions section). How many experimental frameworks are stable in
+# water (WS24 class 3 or 4, as G08), stable above 400 °C (measured decomposition temperature above 673.15 K, as G09),
+# take up at least 2 mmol/g of CO2 from a CO2/N2 mixture (the scenarios of G16), and have pores open to CO2 (the same
+# record gives a pore limiting diameter of at least 3.3 Å, the kinetic diameter of CO2)? Counts after each condition.
+SELECT ?step (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {
+  ?m m:experimentalEvidence true .
+  ?w a m:Observation ; m:aboutFramework ?m ; m:property "water_stability_ordinal" ; m:unitSymbol "ordinal_class" ; m:value ?wv .
+  FILTER(?wv IN (3, 4))
+  { BIND("1. stable in water" AS ?step) }
+  UNION
+  { ?t a m:Observation ; m:aboutFramework ?m ; m:property "thermal_stability_observation" ; m:unitSymbol "K" ; m:value ?tv .
+    FILTER(?tv > 673.15)
+    BIND("2. and stable above 400 °C" AS ?step) }
+  UNION
+  { ?t a m:Observation ; m:aboutFramework ?m ; m:property "thermal_stability_observation" ; m:unitSymbol "K" ; m:value ?tv .
+    ?a a m:Observation ; m:aboutFramework ?m ; m:scenario ?s ; m:unitSymbol "mmol/g" ; m:value ?av .
+    FILTER(?tv > 673.15 && ?s IN ("boyd_CO2_N2_provider_mixture", "arc_CO2_N2_post_comb_vsa_adsorption") && ?av >= 2)
+    BIND("3. and at least 2 mmol/g of CO2 from a CO2/N2 mixture" AS ?step) }
+  UNION
+  { ?t a m:Observation ; m:aboutFramework ?m ; m:property "thermal_stability_observation" ; m:unitSymbol "K" ; m:value ?tv .
+    ?a a m:Observation ; m:aboutFramework ?m ; m:scenario ?s ; m:unitSymbol "mmol/g" ; m:value ?av ; m:reportedBy ?r .
+    ?g a m:GeometryProfile ; m:reportedBy ?r ; m:pld ?pld .
+    FILTER(?tv > 673.15 && ?s IN ("boyd_CO2_N2_provider_mixture", "arc_CO2_N2_post_comb_vsa_adsorption") && ?av >= 2 && ?pld >= 3.3)
+    BIND("4. and pores open to CO2" AS ?step) }
+}
+GROUP BY ?step
+ORDER BY ?step

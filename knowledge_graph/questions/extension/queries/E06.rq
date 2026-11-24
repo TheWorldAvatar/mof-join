@@ -1,0 +1,16 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E06. Synthesis in OntoSyn form (extension part I): per dataset and input role, how many procedures, chemical
+# inputs and distinct chemicals. SynMOF's roles and PubChem-numbered chemicals appear here.
+SELECT ?source ?role (COUNT(DISTINCT ?p) AS ?procedures) (COUNT(DISTINCT ?i) AS ?inputs) (COUNT(DISTINCT ?sp) AS ?species) WHERE {
+  ?p a syn:ChemicalSynthesis ; m:source ?source ; syn:hasChemicalInput ?i .
+  ?i m:precursorRole ?role ;
+     syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem/ocp:representsOccurenceOf ?sp .
+}
+GROUP BY ?source ?role

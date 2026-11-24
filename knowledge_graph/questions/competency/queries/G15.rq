@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (COUNT(DISTINCT ?p) AS ?procedures) (COUNT(DISTINCT ?doi) AS ?papers) WHERE {?p a m:SynthesisProcedure;m:source "park";m:temperatureK ?t;m:solvents ?s. OPTIONAL {?p m:doi ?doi} FILTER(?t>=293.15 && ?t<=373.15 && REGEX(LCASE(?s),"(^|[^a-z0-9])(water|h2o)([^a-z0-9]|$)") && !REGEX(LCASE(?s),"(^|[^a-z])(dmf|def|dma|dmac|nmp)([^a-z]|$)|formamide|acetamide|pyrrolidone"))}

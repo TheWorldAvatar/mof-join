@@ -1,0 +1,1 @@
+SELECT t.source,t.method_key method,count(DISTINCT t.framework_id) frameworks FROM mofs_qa.topologies t JOIN mofs_qa.frameworks m USING(framework_id) WHERE m.experimental_evidence AND t.topology='pcu' GROUP BY t.source,t.method_key

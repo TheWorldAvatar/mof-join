@@ -1,0 +1,1 @@
+SELECT source,count(DISTINCT entity_id) entries,count(DISTINCT framework_id) frameworks FROM mofs_qa.entries WHERE framework_id IN (SELECT framework_id FROM mofs_qa.names WHERE alias IN ('mof-5','irmof-1')) GROUP BY source

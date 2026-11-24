@@ -1,0 +1,24 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q20 (question CQ17). What is the most common solvent in MOF synthesis other than DMF or DMA? Solvents of the
+# SynMOF and Park procedures by number of procedures. SynMOF names its chemicals by PubChem number, so DMF (PubChem
+# 6228) and DMA (N,N-dimethylacetamide, PubChem 31374) are left out by number. Park gives names as written and they
+# are not linked to PubChem, so its DMF and DMA spellings are left out by name and other spellings of one solvent
+# stay apart.
+SELECT ?source ?solvent (COUNT(DISTINCT ?p) AS ?procedures) WHERE {
+  ?p m:source ?src ; syn:hasChemicalInput ?i .
+  ?i m:precursorRole ?role ; syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem/ocp:representsOccurenceOf ?sp .
+  ?sp rdfs:label ?solvent .
+  OPTIONAL { ?sp m:pubchemCID ?cid }
+  BIND(STR(?src) AS ?source)
+  FILTER(STR(?role) = "solvent" && ?source IN ("synmof", "park"))
+  FILTER(!BOUND(?cid) || (?cid != 6228 && ?cid != 31374))
+  FILTER(!REGEX(STR(?solvent), "^(dmf|dma|dmac|dimethylformamide|dimethylacetamide|n,n-dimethylformamide|n,n-dimethylacetamide|n,n'-dimethylformamide|n,n-dimethyl formamide|n,n-dimethyl acetamide)$", "i"))
+}
+GROUP BY ?source ?solvent
+ORDER BY DESC(?procedures)
+LIMIT 20

@@ -1,0 +1,62 @@
+[
+  {
+    "mapping": [
+      "Di",
+      "Df",
+      "Dif"
+    ],
+    "median_max_error_A": 0.39109000000000194,
+    "mean_max_error_A": 0.4464510937499999,
+    "all3_within_0_1A": 6
+  },
+  {
+    "mapping": [
+      "Di",
+      "Dif",
+      "Df"
+    ],
+    "median_max_error_A": 2.57465,
+    "mean_max_error_A": 4.327173125,
+    "all3_within_0_1A": 0
+  },
+  {
+    "mapping": [
+      "Df",
+      "Di",
+      "Dif"
+    ],
+    "median_max_error_A": 2.7948549999999996,
+    "mean_max_error_A": 4.4266484375,
+    "all3_within_0_1A": 0
+  },
+  {
+    "mapping": [
+      "Df",
+      "Dif",
+      "Di"
+    ],
+    "median_max_error_A": 2.6835449999999996,
+    "mean_max_error_A": 4.3570071875,
+    "all3_within_0_1A": 0
+  },
+  {
+    "mapping": [
+      "Dif",
+      "Di",
+      "Df"
+    ],
+    "median_max_error_A": 2.7948549999999996,
+    "mean_max_error_A": 4.4266484375,
+    "all3_within_0_1A": 0
+  },
+  {
+    "mapping": [
+      "Dif",
+      "Df",
+      "Di"
+    ],
+    "median_max_error_A": 0.39126500000000153,
+    "mean_max_error_A": 0.5218704687499999,
+    "all3_within_0_1A": 5
+  }
+]

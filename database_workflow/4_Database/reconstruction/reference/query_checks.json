@@ -1,0 +1,27 @@
+[
+  {
+    "name": "accepted_source_coverage",
+    "sql": "SELECT e.source,count(*) entries,count(distinct a.mof_id) materials FROM mofs.accepted_entries a JOIN mofs.entries e USING(entity_id) GROUP BY e.source ORDER BY e.source",
+    "scope": "Sample/reference query; not an exhaustive value equality proof"
+  },
+  {
+    "name": "FIQCEN_densities",
+    "sql": "SELECT o.observation_id,o.mof_id,e.source,o.value,o.unit,o.method,o.representation_id FROM mofs.observations o JOIN mofs.identifiers i ON i.mof_id=o.mof_id JOIN mofs.entries e ON e.entity_id=o.entity_id WHERE i.key='CSD:FIQCEN' AND o.property='crystal_density' ORDER BY o.observation_id",
+    "scope": "Sample/reference query; not an exhaustive value equality proof"
+  },
+  {
+    "name": "CoRE_coordinate_payload_samples",
+    "sql": "SELECT representation_id,length(coordinate_payload) payload_bytes,md5(coordinate_payload) payload_md5,composition_json FROM mofs.representations WHERE representation_id LIKE 'core25:%' ORDER BY representation_id LIMIT 32",
+    "scope": "Sample/reference query; not an exhaustive value equality proof"
+  },
+  {
+    "name": "material_id_samples",
+    "sql": "SELECT * FROM mofs.mofs ORDER BY mof_id LIMIT 32",
+    "scope": "Sample/reference query; not an exhaustive value equality proof"
+  },
+  {
+    "name": "last_observation_samples",
+    "sql": "SELECT observation_id,mof_id,entity_id,representation_id,property,value,unit,method,assignment_scope FROM mofs.observations ORDER BY observation_id DESC LIMIT 32",
+    "scope": "Sample/reference query; not an exhaustive value equality proof"
+  }
+]

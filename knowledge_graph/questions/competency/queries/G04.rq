@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT DISTINCT ?source ?method ?topology WHERE {?m m:alias "zif-8". ?t a m:TopologyAssignment;m:aboutFramework ?m;m:source ?source;m:method ?method;m:topology ?topology}

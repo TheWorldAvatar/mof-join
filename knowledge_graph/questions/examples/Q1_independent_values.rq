@@ -1,0 +1,24 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q1. When two datasets give a value of the same property for the same framework, are the two values
+# independent of each other? Uses the dataset links in datasets.ttl (PROV-O derivations, chains written out).
+#   sharedStructures = yes: both take structures from a common origin, so values computed on them agree
+#                           partly by construction (this is what matters for pore sizes)
+#   modelLink = yes:        one dataset's predictions come from a model trained on the other's data. This
+#                           matters only for the values that model produced; datasets.ttl says which
+#                           (for CoRE MOF 2025 and QMOF: partial charges for adsorption, not pore sizes)
+# The property is set in the VALUES line; pore-limiting diameter as the example.
+SELECT ?property ?dataset1 ?dataset2 ?sharedStructures ?modelLink (COUNT(DISTINCT ?framework) AS ?frameworks) WHERE {
+  VALUES ?property { "pore_limiting_diameter" }
+  ?o1 m:property ?property ; m:aboutFramework ?framework ; m:fromDataset ?d1 .
+  ?o2 m:property ?property ; m:aboutFramework ?framework ; m:fromDataset ?d2 .
+  FILTER(STR(?d1) < STR(?d2))
+  OPTIONAL { ?d1 m:valuesUpstream ?d2 . BIND("yes" AS ?trained12) }
+  OPTIONAL { ?d2 m:valuesUpstream ?d1 . BIND("yes" AS ?trained21) }
+  OPTIONAL { ?d1 m:sharesStructuresWith ?d2 . BIND("yes" AS ?shared) }
+  BIND(STRAFTER(STR(?d1), "/dataset/") AS ?dataset1)
+  BIND(STRAFTER(STR(?d2), "/dataset/") AS ?dataset2)
+  BIND(IF(BOUND(?shared), "yes", "no") AS ?sharedStructures)
+  BIND(IF(BOUND(?trained12) || BOUND(?trained21), "yes", "no") AS ?modelLink)
+}
+GROUP BY ?property ?dataset1 ?dataset2 ?sharedStructures ?modelLink
+ORDER BY ?property DESC(?frameworks)

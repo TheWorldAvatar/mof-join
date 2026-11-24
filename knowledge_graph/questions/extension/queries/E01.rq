@@ -1,0 +1,16 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E01. OM units (extension part B): for each property, its canonical unit in curated-1 (property_definitions) and that
+# unit's standard OM unit. 13 Nov: asked of the property, through the new link m:canonicalUnit, instead of counting
+# over millions of values, which took 66 s; E02 checks the units of the values themselves.
+SELECT ?property ?canonical_unit ?om_unit WHERE {
+  ?p a m:PropertyKind ; m:property ?property .
+  OPTIONAL { ?p m:unitSymbol ?canonical_unit }
+  OPTIONAL { ?p m:canonicalUnit ?u . ?u m:omUnit ?omu . BIND(STR(?omu) AS ?om_unit) }
+}

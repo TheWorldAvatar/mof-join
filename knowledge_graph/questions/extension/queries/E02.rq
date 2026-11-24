@@ -1,0 +1,24 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E02. OM units (extension part B): the values whose unit the release changed from the one the source gave
+# (raw_unit, linked by m:sourceUnit), per dataset and property, with the OM unit of each. A different OM unit is a
+# conversion; the same OM unit is only a new spelling. 13 Nov: replaces "properties stored in more than one OM unit",
+# which is 0 on release 20261029 because the release stores each property in one unit.
+# The count is made per source unit first and the unit text is looked up after, so the unit table is read once.
+SELECT ?source ?property ?source_unit ?stored_unit ?source_om_unit ?stored_om_unit ?n_values WHERE {
+  { SELECT ?source ?property ?su ?stored_unit ?uo (COUNT(?o) AS ?n_values) WHERE {
+      ?o m:sourceUnit ?su ; m:source ?source ; m:property ?property ; m:unitSymbol ?stored_unit .
+      OPTIONAL { ?o om:hasUnit ?uo }
+    } GROUP BY ?source ?property ?su ?stored_unit ?uo }
+  ?su m:unitSymbol ?source_unit .
+  FILTER(?source_unit != ?stored_unit)
+  OPTIONAL { ?su m:omUnit ?so }
+  BIND(STR(?so) AS ?source_om_unit)
+  BIND(STR(?uo) AS ?stored_om_unit)
+}

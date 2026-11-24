@@ -1,0 +1,21 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q7. SynMOF: for each framework metal, the solvents used to make it, with the number of procedures and the
+# average mole ratio of that solvent in the mixture. Counts only, no structure names.
+SELECT ?metal ?solvent (COUNT(DISTINCT ?p) AS ?procedures) (AVG(?ratio) AS ?avgMoleRatio) WHERE {
+  ?p m:source ?src ; m:hasProductMetal/m:elementSymbol ?metal ; syn:hasChemicalInput ?i .
+  ?i m:precursorRole ?role ;
+     syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem ?c .
+  ?c ocp:representsOccurenceOf/rdfs:label ?solvent .
+  OPTIONAL { ?c ocs:hasProperty/om:hasValue/om:hasNumericalValue ?ratio }
+  FILTER(STR(?src) = "synmof" && STR(?role) = "solvent")
+}
+GROUP BY ?metal ?solvent
+HAVING (COUNT(DISTINCT ?p) >= 10)
+ORDER BY ?metal DESC(?procedures)
+LIMIT 40

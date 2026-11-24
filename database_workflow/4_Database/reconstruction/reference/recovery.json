@@ -1,0 +1,20 @@
+{
+  "revision": "20261029",
+  "manifest_sha256": "98fa51a2253174ef5ba08044c6c447995033803493345f8edd50441e314caf2d",
+  "counts": {
+    "material_ids": 947640,
+    "representations": 1030214,
+    "previous_accepted_scalar_observations": 19550099,
+    "added_scalar_observations": 370915,
+    "materials_with_recovered_pores": 69486,
+    "accepted_fragment_assertions": 3546971,
+    "retained_sanitization_failures": 177951,
+    "representations_without_saved_attempt": 25222
+  },
+  "chemistry_gain": {
+    "materials_with_both_roles_now": 901531,
+    "materials_with_both_roles_before": 17308,
+    "materials_gaining_both_from_neither": 884217,
+    "materials_newly_complete_both_roles": 884223
+  }
+}

@@ -1,0 +1,18 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E11. Topology (extension part J): topology claims per dataset and method, with a usable net and without.
+# curated-1 maps the usable claims as TopologyAssignment; the extension maps the rest as FailedTopologyAssignment.
+# Both hold the sources' own claims and the MOFid runs on the retained structures (methods MOFid:<commit>:single-node
+# and MOFid:<commit>:all-node; MOFid gives an all-node net only where it differs from the single-node net).
+SELECT ?source ?method (SUM(?usable) AS ?with_net) (SUM(?failed) AS ?without_net) WHERE {
+  { ?t a m:TopologyAssignment ; m:source ?source ; m:method ?method . BIND(1 AS ?usable) BIND(0 AS ?failed) }
+  UNION
+  { ?t a m:FailedTopologyAssignment ; m:source ?source ; m:method ?method . BIND(0 AS ?usable) BIND(1 AS ?failed) }
+}
+GROUP BY ?source ?method

@@ -1,0 +1,15 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: bio
+version: 1
+record_type: source_record
+identifiers:
+- field: Refcode
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: refcode
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: Canonical SMILES
+  scheme: component_smiles
+  scope: component

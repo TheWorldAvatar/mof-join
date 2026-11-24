@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT DISTINCT ?id ?source ?temperature_k ?solvents ?method WHERE {?m m:alias "zif-8". ?p a m:SynthesisProcedure;m:associatedFramework ?m;m:procedureId ?id;m:source ?source. OPTIONAL {?p m:temperatureK ?temperature_k} OPTIONAL {?p m:solvents ?solvents} OPTIONAL {?p m:method ?method}}

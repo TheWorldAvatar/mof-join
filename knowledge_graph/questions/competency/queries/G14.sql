@@ -1,0 +1,1 @@
+SELECT DISTINCT p.record_id id,p.source,p.temperature_k,p.solvents,p.synthesis_method method FROM mofs_qa.procedures p JOIN mofs_qa.procedure_links l ON l.procedure_id=p.record_id WHERE l.framework_id IN (SELECT framework_id FROM mofs_qa.names WHERE alias='zif-8')

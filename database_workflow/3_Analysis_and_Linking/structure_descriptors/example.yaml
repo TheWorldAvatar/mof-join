@@ -1,0 +1,26 @@
+schema_version: 1
+workers: 8                       # Native-process cap, within --workers
+
+# Paths may be absolute or relative to this file. External tools are not bundled.
+# Start with a small global limit; --workers controls parallel structures.
+fragments:
+  mode: compute                  # off, compute or reuse
+  executable: /path/to/mofid/bin/sbu
+  revision: 36873683083c7bc62c1da2062df2833adc35b48a
+  dependency_files:
+    - /path/to/mofid/openbabel/build/lib/libopenbabel.so.7
+  max_structures: 1000            # Maximum fresh calculations, not records read
+  max_sites: 1500
+  timeout_seconds: 60
+  # cache: /previous/run/features.jsonl.gz
+
+crystalnets:
+  mode: compute
+  executable: /path/to/julia/bin/julia
+  project: /path/to/crystalnets/environment  # Project.toml AND Manifest.toml
+  depot: /path/to/julia_depot
+  max_structures: 1000
+  max_sites: 1500
+  timeout_seconds: 60
+  startup_seconds: 300            # Imports and first calculation (compilation)
+  # cache: /previous/run/features.jsonl.gz

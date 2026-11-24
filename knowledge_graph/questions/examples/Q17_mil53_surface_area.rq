@@ -1,0 +1,13 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q17 (question CQ14). What is the accessible surface area of MIL-53? Values per name, source and method. The name
+# covers several metals and pore forms (MIL-53(Al), MIL-53(Cr), ...), so each spelling is shown.
+SELECT ?name ?source ?method ?property (COUNT(DISTINCT ?m) AS ?frameworks) (COUNT(DISTINCT ?o) AS ?values)
+       (MIN(?v) AS ?min_m2_g) (AVG(?v) AS ?mean_m2_g) (MAX(?v) AS ?max_m2_g) WHERE {
+  ?m m:alias ?name .
+  FILTER(?name = "mil-53" || STRSTARTS(?name, "mil-53("))
+  ?o a m:Observation ; m:aboutFramework ?m ; m:source ?source ; m:method ?method ; m:property ?property ;
+     m:unitSymbol "m^2/g" ; m:value ?v .
+  FILTER(?property IN ("accessible_surface_area_gravimetric", "surface_area_gravimetric"))
+}
+GROUP BY ?name ?source ?method ?property
+ORDER BY ?name ?source ?method

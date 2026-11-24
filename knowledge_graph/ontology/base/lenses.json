@@ -1,0 +1,419 @@
+{
+  "relations": [
+    {
+      "name": [
+        "lenses",
+        "qa_frameworks"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "frameworks"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_frameworks_key",
+            "determinants": [
+              "framework_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "framework_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_entries"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "entries"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_entries_key",
+            "determinants": [
+              "entity_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "entity_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_representations"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "representations"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_representations_key",
+            "determinants": [
+              "representation_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "representation_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_decompositions"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "decompositions"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_decompositions_key",
+            "determinants": [
+              "decomposition_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "decomposition_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_base_observations"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "base_observations"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_base_observations_key",
+            "determinants": [
+              "observation_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "observation_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_recovered_observations"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "recovered_observations"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_recovered_observations_key",
+            "determinants": [
+              "observation_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "observation_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_adsorption"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "adsorption"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_adsorption_key",
+            "determinants": [
+              "observation_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "observation_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_topologies"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "topologies"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_topologies_key",
+            "determinants": [
+              "claim_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_framework_summary"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "framework_summary"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_framework_summary_key",
+            "determinants": [
+              "framework_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "framework_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_source_releases"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "source_releases"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_source_releases_key",
+            "determinants": [
+              "release_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "release_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_observation_releases"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "observation_releases"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_observation_releases_key",
+            "determinants": [
+              "observation_id",
+              "release_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "observation_id",
+          "release_id"
+        ]
+      },
+      "foreignKeys": {
+        "added": [
+          {
+            "name": "qa_observation_releases_source_releases",
+            "from": [
+              "release_id"
+            ],
+            "to": {
+              "relation": [
+                "lenses",
+                "qa_source_releases"
+              ],
+              "columns": [
+                "release_id"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_points"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "points"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_points_key",
+            "determinants": [
+              "point_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "point_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_chemistry"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "chemistry"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_chemistry_key",
+            "determinants": [
+              "claim_id"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "claim_id"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_names"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "names"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_names_key",
+            "determinants": [
+              "framework_id",
+              "alias"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "framework_id",
+          "alias"
+        ]
+      }
+    },
+    {
+      "name": [
+        "lenses",
+        "qa_elements"
+      ],
+      "type": "BasicLens",
+      "baseRelation": [
+        "mofs_qa",
+        "elements"
+      ],
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "qa_elements_key",
+            "determinants": [
+              "framework_id",
+              "element"
+            ]
+          }
+        ]
+      },
+      "nonNullConstraints": {
+        "added": [
+          "framework_id",
+          "element"
+        ]
+      }
+    }
+  ]
+}

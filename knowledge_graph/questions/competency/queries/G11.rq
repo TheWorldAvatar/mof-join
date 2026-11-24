@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (MAX(?v) AS ?maximum_mmol_g) WHERE {?o a m:Observation;m:scenario "boyd_CO2_015bar_298K_default";m:unitSymbol "mmol/g";m:value ?v}

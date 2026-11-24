@@ -1,0 +1,29 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q27. Metal analogues of MIL-53 (isostructural frameworks): frameworks with MIL-53's net and linker, counted per
+# metal node; MIL-47 is the vanadium member. MIL-53 is M(OH)(bdc), which MOFid places on the rna net (single-node),
+# so the linker is terephthalate, written as MOFid writes it: [O-]C(=O)c1ccc(cc1)C(=O)[O-]. Net, node and linker
+# come from the MOFid run on the structure. MIL-53 stands in for MOF-74, whose net MOFid cannot name.
+# "Isostructural" is asked here, not stored, and only as far as net and linker go: space group and atom positions
+# are not compared, and a framework with a further linker also counts. Only nodes that contain a metal are listed:
+# MOFid also lists the bridging oxygen or hydroxide of the chain as a node of its own. Net and linker are named
+# rather than read from MIL-53's records so that the database can size the family and read each table once. The SQL
+# form is beside it.
+SELECT ?net ?linker ?node (COUNT(?m) AS ?frameworks) (SUM(IF(?experimental, 1, 0)) AS ?with_experimental_evidence) WHERE {
+  { SELECT DISTINCT ?nodeUnit ?m WHERE {
+      ?c1 m:identifiesBuildingUnit <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/12dc9577a31f70c6588e50f5c7f13308> ;
+          m:method ?method ; m:aboutFramework ?m .
+      FILTER(STRSTARTS(?method, "MOFid:"))
+      ?t m:aboutFramework ?m ; m:topology "rna" ; m:method ?netMethod .
+      FILTER(?netMethod = CONCAT(?method, ":single-node"))
+      ?c2 m:aboutFramework ?m ; m:method ?method ; m:identifiesBuildingUnit ?nodeUnit .
+      ?nodeUnit a m:Node .
+  } }
+  ?m m:experimentalEvidence ?experimental .
+  ?nodeUnit m:smiles ?node .
+  FILTER(REGEX(?node, "\\[(Li|Be|Na|Mg|Al|K|Ca|Sc|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Ga|Rb|Sr|Y|Zr|Nb|Mo|Ru|Rh|Pd|Ag|Cd|In|Sn|Cs|Ba|La|Ce|Pr|Nd|Sm|Eu|Gd|Tb|Dy|Ho|Er|Tm|Yb|Lu|Hf|Ta|W|Re|Os|Ir|Pt|Au|Hg|Tl|Pb|Bi|Th|U)[^a-z]"))
+  BIND("rna" AS ?net)
+  BIND("[O-]C(=O)c1ccc(cc1)C(=O)[O-]" AS ?linker)
+}
+GROUP BY ?net ?linker ?node
+ORDER BY DESC(?with_experimental_evidence) DESC(?frameworks) ?node
+LIMIT 25

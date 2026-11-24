@@ -1,0 +1,25 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E04. Building units (extension part D): per decomposition method, how many distinct linkers (exact SMILES),
+# and how many occur in a framework with experimental evidence or with hypothetical evidence.
+SELECT ?method ?linkers ?in_experimental ?in_hypothetical WHERE {
+  { SELECT ?method (COUNT(DISTINCT ?l) AS ?linkers) WHERE {
+      ?c m:identifiesBuildingUnit ?l ; m:method ?method ; m:aboutFramework ?mat . ?l a m:Linker .
+    } GROUP BY ?method }
+  OPTIONAL { SELECT ?method (COUNT(DISTINCT ?l) AS ?ie) WHERE {
+      ?c m:identifiesBuildingUnit ?l ; m:method ?method ; m:aboutFramework ?mat . ?l a m:Linker .
+      ?mat m:experimentalEvidence true .
+    } GROUP BY ?method }
+  OPTIONAL { SELECT ?method (COUNT(DISTINCT ?l) AS ?ih) WHERE {
+      ?c m:identifiesBuildingUnit ?l ; m:method ?method ; m:aboutFramework ?mat . ?l a m:Linker .
+      ?mat m:hypotheticalEvidence true .
+    } GROUP BY ?method }
+  BIND(COALESCE(?ie, 0) AS ?in_experimental)
+  BIND(COALESCE(?ih, 0) AS ?in_hypothetical)
+}

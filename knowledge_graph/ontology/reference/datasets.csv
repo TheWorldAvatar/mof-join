@@ -1,0 +1,14 @@
+dataset,link,upstream,what,gives
+core2019,structures,csd,CSD entries with all or free solvent removed,
+core2025,structures,csd,CSD entries and files from papers to early 2024; solvent removed,
+core2025,model,mofsimplify,decomposition temperature and activation stability from MOFSimplify's models,thermal_stability_prediction solvent_stability_prediction
+core2025,model,ws24,water stability from a model trained on WS24,water_stability_probability_prediction
+core2025,model,qmof,partial charges from PACMAN (trained on QMOF) used in its adsorption simulations,
+qmof,structures,core2019,CoRE MOF 2019 structures relaxed with DFT,
+qmof,structures,csd,other CSD structures relaxed with DFT,
+arc,structures,core2019,experimental part: CoRE MOF 2019 structures recomputed,
+arc,structures,csd,72 structures from the CSD MOF Collection that CoRE MOF lacks,
+arc,structures,boyd,its own release of 203025 Boyd-Woo structures,
+arc,structures,mofxdb,199 ToBaCCo structures,
+bio,structures,csd,CSD entries; unbound solvent most likely removed (inferred from the data),
+mofsimplify,structures,core2019,structures and model inputs from CoRE MOF 2019; the measurements come from papers,

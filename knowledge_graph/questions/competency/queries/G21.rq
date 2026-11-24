@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?method (COUNT(DISTINCT ?g) AS ?profiles) (SUM(IF(?pld>?lcd+0.001005 || (BOUND(?lfpd) && (?pld>?lfpd+0.001005 || ?lfpd>?lcd+0.001005)),1,0)) AS ?out_of_order) WHERE {?g a m:GeometryProfile;m:source ?source;m:method ?method;m:pld ?pld;m:lcd ?lcd. OPTIONAL {?g m:lfpd ?lfpd} FILTER(?pld>=0 && ?lcd>=0 && (!BOUND(?lfpd) || ?lfpd>=0))} GROUP BY ?source ?method

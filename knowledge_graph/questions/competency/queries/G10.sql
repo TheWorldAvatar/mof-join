@@ -1,0 +1,1 @@
+SELECT g.framework_id id,g.source,g.method,avg(g.pld) mean,count(*) profiles FROM mofs_qa.geometry g WHERE g.source IN ('csd','core2025') AND g.pld>=0 AND EXISTS(SELECT 1 FROM mofs_qa.geometry h WHERE h.framework_id=g.framework_id AND h.source IN ('csd','core2025') AND h.source<>g.source AND h.pld>=0) GROUP BY g.framework_id,g.source,g.method

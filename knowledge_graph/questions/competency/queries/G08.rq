@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?method (COUNT(DISTINCT ?m) AS ?frameworks) (COUNT(DISTINCT ?o) AS ?observations) WHERE {?o a m:Observation;m:aboutFramework ?m;m:source ?source;m:method ?method;m:property "water_stability_ordinal";m:unitSymbol "ordinal_class";m:value ?v. FILTER(?v IN (3,4))} GROUP BY ?source ?method

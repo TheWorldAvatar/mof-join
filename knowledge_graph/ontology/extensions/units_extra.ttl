@@ -1,0 +1,53 @@
+@prefix om:   <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Units that release 20261029 uses (stored, or given by a source) and OM 2.0 does not define yet (13 November 2026).
+# Each is written in OM's own pattern and under the name OM would give it (compare om:joulePerMole,
+# om:kilojoulePerHectogram and om:joulePerKelvinKilogram), so it can be dropped once OM adds it.
+# om:kilojoulePerMole is also the IRI that TWA's own tools already use.
+# They are typed only as unit divisions and multiplications, not added to OM's closed lists of unit kinds
+# (om:MolarEnergyUnit is defined as exactly om:joulePerMole), which would confuse a reasoner.
+# serve_ext.py hands this file to Ontop as facts, together with datasets.ttl.
+
+om:kilojoulePerMole a om:UnitDivision ;
+  rdfs:label "kilojoule per mole"@en ;
+  om:symbol "kJ/mol" ;
+  om:hasNumerator om:kilojoule ;
+  om:hasDenominator om:mole ;
+  om:hasDimension om:molarEnergy-Dimension ;
+  rdfs:comment "Not yet in OM 2.0. Declared by OntoMOFs in OM's pattern: 1 kJ/mol = 1000 J/mol (om:joulePerMole). Used for heats of adsorption."@en .
+
+om:kelvinGram a om:UnitMultiplication ;
+  rdfs:label "kelvin gram"@en ;
+  om:symbol "K g" ;
+  om:hasTerm1 om:kelvin ;
+  om:hasTerm2 om:gram ;
+  rdfs:comment "Not yet in OM 2.0. Declared by OntoMOFs in OM's pattern (compare om:kelvinKilogram), as the denominator of om:joulePerKelvinGram."@en .
+
+om:joulePerKelvinGram a om:UnitDivision ;
+  rdfs:label "joule per kelvin gram"@en ;
+  om:symbol "J/(K g)" ;
+  om:hasNumerator om:joule ;
+  om:hasDenominator om:kelvinGram ;
+  om:hasDimension om:specificEntropyOrSpecificHeatCapacity-Dimension ;
+  rdfs:comment "Not yet in OM 2.0. Declared by OntoMOFs in OM's pattern: 1 J/(K g) = 1000 J/(K kg) (om:joulePerKelvinKilogram). Used for heat capacities."@en .
+
+# Source units (13 November 2026): ARC-MOF gives its heats of adsorption in kcal/mol, and the release stores them
+# in kJ/mol at exactly 4.184 kJ per kcal, the thermochemical calorie. OM has om:calorie-Thermochemical and
+# om:kilocalorie-Mean, but no kilocalorie of the thermochemical kind and no per-mole form of either.
+
+om:kilocalorie-Thermochemical a om:PrefixedUnit ;
+  rdfs:label "kilocalorie (thermochemical)"@en ;
+  om:symbol "kcal_th" ;
+  om:hasPrefix om:kilo ;
+  om:hasUnit om:calorie-Thermochemical ;
+  om:hasDimension om:energy-Dimension ;
+  rdfs:comment "Not yet in OM 2.0. Declared by OntoMOFs in OM's pattern (compare om:kilocalorie-Mean): 1.0e3 calorie (thermochemical), that is 4184 J."@en .
+
+om:kilocalorie-ThermochemicalPerMole a om:UnitDivision ;
+  rdfs:label "kilocalorie (thermochemical) per mole"@en ;
+  om:symbol "kcal_th/mol" ;
+  om:hasNumerator om:kilocalorie-Thermochemical ;
+  om:hasDenominator om:mole ;
+  om:hasDimension om:molarEnergy-Dimension ;
+  rdfs:comment "Not yet in OM 2.0. Declared by OntoMOFs in OM's pattern (compare om:kilocalorie-MeanPerHectogram): 1 kcal_th/mol = 4.184 kJ/mol. The unit in which ARC-MOF gives its heats of adsorption."@en .

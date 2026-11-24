@@ -1,0 +1,20 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q21 (question More 1). Which frameworks have both a predicted and a measured stability? Counted per kind of
+# stability and source of the prediction: water (WS24 label; CoRE MOF 2025 probability), decomposition temperature
+# and activation (solvent removal), measured from papers (WS24, MOFSimplify) and predicted (CoRE MOF 2025, and
+# MOFSimplify's own model).
+SELECT ?stability ?prediction_source (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {
+  { ?a m:property "water_stability_ordinal" ; m:aboutFramework ?m .
+    ?b m:property "water_stability_probability_prediction" ; m:aboutFramework ?m ; m:source ?prediction_source .
+    BIND("water" AS ?stability) }
+  UNION
+  { ?a m:property "thermal_stability_observation" ; m:aboutFramework ?m .
+    ?b m:property "thermal_stability_prediction" ; m:aboutFramework ?m ; m:source ?prediction_source .
+    BIND("decomposition temperature" AS ?stability) }
+  UNION
+  { ?a m:property "solvent_stability_observation" ; m:aboutFramework ?m .
+    ?b m:property "solvent_stability_prediction" ; m:aboutFramework ?m ; m:source ?prediction_source .
+    BIND("activation" AS ?stability) }
+}
+GROUP BY ?stability ?prediction_source
+ORDER BY ?stability ?prediction_source

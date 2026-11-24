@@ -1,0 +1,22 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q6. For procedures that use zinc nitrate (named as a formula or in words): its amount in millimoles and the highest temperature of
+# any step. m:stepTemperature collects OntoSyn's per-step temperatures (hasTargetTemperature, hasDryingTemperature
+# and so on) through subproperty links, so this tests the reasoning as well as the data.
+SELECT ?p ?mmol (MAX(?t) - 273.15 AS ?highestStepC) WHERE {
+  ?p syn:hasChemicalInput ?i .
+  ?i syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem ?c .
+  ?c ocp:representsOccurenceOf/rdfs:label ?name ;
+     ocs:hasProperty/om:hasValue ?v .
+  ?v om:hasNumericalValue ?mmol ; ocs:hasUnitOfMeasure om:millimole .
+  FILTER(CONTAINS(LCASE(STR(?name)), "zn(no3)2") || CONTAINS(LCASE(STR(?name)), "zinc nitrate"))
+  ?p syn:hasSynthesisStep/m:stepTemperature/om:hasValue/om:hasNumericalValue ?t .
+}
+GROUP BY ?p ?mmol
+ORDER BY ?p
+LIMIT 20

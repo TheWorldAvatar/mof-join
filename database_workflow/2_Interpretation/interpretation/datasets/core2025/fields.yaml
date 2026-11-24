@@ -1,0 +1,24 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: core2025
+version: 1
+record_type: source_record
+identifiers:
+- field: coreid
+  scheme: source_name
+  normalize: cif_suffix
+- field: refcode
+  scheme: source_name
+  normalize: cif_suffix
+- field: refcode
+  scheme: csd_refcode
+  normalize: refcode_prefix
+- field: name
+  scheme: material_name
+- field: DOI
+  scheme: doi
+  scope: publication
+- field: mofid-v1
+  scheme: mofid
+- field: mofid-v2
+  scheme: mofid

@@ -1,0 +1,20 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E05. Design against derived (extension part D): for generated structures whose name gives the net they were
+# built on, how often does each topology method give that same net? 13 Nov: the design (on the source record) and
+# the topology assignments meet at the framework (m:recordOf, m:aboutFramework), so computed nets (MOFid), which are
+# made per framework and have no source record, are compared too, not only the provider's own label.
+SELECT ?design_source ?method (COUNT(*) AS ?assignments) (SUM(?same) AS ?same_as_design_net) WHERE {
+  { SELECT DISTINCT ?t ?d ?design_source ?method ?top ?net WHERE {
+      ?r m:hasDesign ?d ; m:recordOf ?mat .
+      ?d m:designNet ?net ; m:source ?design_source .
+      ?t a m:TopologyAssignment ; m:aboutFramework ?mat ; m:topology ?top ; m:method ?method . } }
+  BIND(IF(LCASE(STR(?top)) = LCASE(STR(?net)), 1, 0) AS ?same)
+}
+GROUP BY ?design_source ?method

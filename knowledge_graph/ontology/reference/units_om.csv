@@ -1,0 +1,36 @@
+symbol,om_unit,status,note
+angstrom,http://www.ontology-of-units-of-measure.org/resource/om-2/angstrom,seen in curated queries,
+1,http://www.ontology-of-units-of-measure.org/resource/om-2/one,seen in curated queries,dimensionless (void fraction)
+m^2/g,http://www.ontology-of-units-of-measure.org/resource/om-2/squareMetrePerGram,seen in curated queries,
+cm^3/g,http://www.ontology-of-units-of-measure.org/resource/om-2/litrePerKilogram,seen in curated queries,1 cm3/g = 1 L/kg so the number is unchanged
+mmol/g,http://www.ontology-of-units-of-measure.org/resource/om-2/molePerKilogram,seen in curated queries,1 mmol/g = 1 mol/kg so the number is unchanged
+K,http://www.ontology-of-units-of-measure.org/resource/om-2/kelvin,seen in curated queries,
+ordinal_class,,seen in curated queries,a stability class label and not a unit; no OM unit on purpose
+eV,http://www.ontology-of-units-of-measure.org/resource/om-2/electronvolt,guess,check the symbol against the units check
+g/cm^3,http://www.ontology-of-units-of-measure.org/resource/om-2/gramPerCubicCentimetre,guess,check the symbol against the units check
+Pa,http://www.ontology-of-units-of-measure.org/resource/om-2/pascal,guess,check the symbol against the units check
+bar,http://www.ontology-of-units-of-measure.org/resource/om-2/bar,guess,check the symbol against the units check
+h,http://www.ontology-of-units-of-measure.org/resource/om-2/hour,guess,check the symbol against the units check
+%,http://www.ontology-of-units-of-measure.org/resource/om-2/percent,guess,check the symbol against the units check
+angstrom^3,http://www.ontology-of-units-of-measure.org/resource/om-2/cubicAngstrom,guess,check the symbol against the units check
+angstrom^2,http://www.ontology-of-units-of-measure.org/resource/om-2/squareAngstrom,guess,check the symbol against the units check
+m^2/cm^3,http://www.ontology-of-units-of-measure.org/resource/om-2/squareMetrePerCubicCentimetre,seen in the release 10 Nov,258789 observations
+dimensionless,http://www.ontology-of-units-of-measure.org/resource/om-2/one,seen in the release 10 Nov,CCDC pore percolation dimensions (74183)
+kJ/mol,http://www.ontology-of-units-of-measure.org/resource/om-2/kilojoulePerMole,declared in units_extra.ttl (not yet in OM 2.0),4356751 heats of adsorption in the release; the number is unchanged
+J/g/K,http://www.ontology-of-units-of-measure.org/resource/om-2/joulePerKelvinGram,declared in units_extra.ttl (not yet in OM 2.0),35964 heat capacity predictions; the number is unchanged
+eV/atom,http://www.ontology-of-units-of-measure.org/resource/om-2/electronvolt,seen in the release 13 Nov,per atom: the basis belongs to the property (energy_above_hull and formation_energy); 40252 values
+eV/cell,http://www.ontology-of-units-of-measure.org/resource/om-2/electronvolt,seen in the release 13 Nov,"per unit cell: the basis belongs to the property (energy_total, energy_elec, energy_vdw); 175865 values"
+mu_B/cell,,seen in the release 13 Nov,"Bohr magnetons per unit cell (QMOF net magnetic moment, 51913 values); OM has no unit of magnetic moment yet"
+class_or_probability,,seen in the release 13 Nov,a stability class or a probability and not a unit; no OM unit on purpose (18007 values)
+kcal/mol,http://www.ontology-of-units-of-measure.org/resource/om-2/kilocalorie-ThermochemicalPerMole,source unit (raw_unit) seen in the release 13 Nov,"ARC-MOF heats of adsorption (4356751); the release stores them in kJ/mol, exactly 4.184 times the source number (thermochemical calorie); unit declared in units_extra.ttl"
+m2/g,http://www.ontology-of-units-of-measure.org/resource/om-2/squareMetrePerGram,source unit (raw_unit) seen in the release 13 Nov,spelling of m^2/g; number unchanged
+m2/cm3,http://www.ontology-of-units-of-measure.org/resource/om-2/squareMetrePerCubicCentimetre,source unit (raw_unit) seen in the release 13 Nov,spelling of m^2/cm^3; number unchanged
+cm3/g,http://www.ontology-of-units-of-measure.org/resource/om-2/litrePerKilogram,source unit (raw_unit) seen in the release 13 Nov,spelling of cm^3/g; number unchanged
+angstrom3,http://www.ontology-of-units-of-measure.org/resource/om-2/cubicAngstrom,source unit (raw_unit) seen in the release 13 Nov,spelling of angstrom^3; number unchanged
+g/cm3,http://www.ontology-of-units-of-measure.org/resource/om-2/gramPerCubicCentimetre,source unit (raw_unit) seen in the release 13 Nov,"spelling of g/cm^3; number unchanged. MOFSimplify also gives it for cell volumes (4625), which the release stores as angstrom^3 with the number unchanged"
+cm3/g (header implication),http://www.ontology-of-units-of-measure.org/resource/om-2/litrePerKilogram,source unit (raw_unit) seen in the release 13 Nov,"CoRE 2019 header unit for crystal density (30656); the release stores the numbers unchanged as g/cm^3, so the header is taken as a mistake"
+degC,http://www.ontology-of-units-of-measure.org/resource/om-2/degreeCelsius,source unit (raw_unit) seen in the release 13 Nov,CoRE 2025 thermal stability predictions; stored in K
+°C,http://www.ontology-of-units-of-measure.org/resource/om-2/degreeCelsius,source unit (raw_unit) seen in the release 13 Nov,"MOFSimplify thermal stability, SynMOF synthesis temperature; stored in K"
+K1.0,http://www.ontology-of-units-of-measure.org/resource/om-2/kelvin,source unit (raw_unit) seen in the release 13 Nov,Park: the unit with a factor 1.0 after it; number unchanged
+h1.0,http://www.ontology-of-units-of-measure.org/resource/om-2/hour,source unit (raw_unit) seen in the release 13 Nov,Park: the unit with a factor 1.0 after it; number unchanged
+%1.0,http://www.ontology-of-units-of-measure.org/resource/om-2/percent,source unit (raw_unit) seen in the release 13 Nov,Park: the unit with a factor 1.0 after it; number unchanged

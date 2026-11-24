@@ -1,0 +1,37 @@
+{
+  "schema": "framework_release",
+  "retired": [
+    "mofs.build_steps",
+    "mofs.compat_curves",
+    "mofs.compat_entries",
+    "mofs.compat_framework_metals",
+    "mofs.compat_numeric",
+    "mofs.compat_text",
+    "mofs.metadata",
+    "mofs_audit.changed_rows",
+    "mofs_audit.framework_corrections",
+    "mofs_audit.identity_map",
+    "mofs_audit.legacy_registry",
+    "mofs_audit.migration_info",
+    "mofs_audit.previous_identity_rows",
+    "mofs_audit.table_counts"
+  ],
+  "identity": "Framework.framework_id is the single canonical framework identity; source records and coordinate representations retain their own identifiers.",
+  "qa_status": "not_run",
+  "retention": "Reported measurements and procedures remain searchable even without accepted Framework links. Uncertain associations remain qualified claims.",
+  "integrity_status": "pending",
+  "historical_policies": "Retained for provenance only; they are not the active release specification.",
+  "accepted_differences": [
+    "Eight ARC repeat-parent associations from existing reviewed Framework corrections",
+    "Eight corresponding benchmark-scenario flags",
+    "Representation counts use bigint",
+    "Build metadata describes the reconstruction"
+  ],
+  "framework_id_allocation": {
+    "rule": "Append new Framework IDs above this boundary; do not reuse gaps or retired IDs.",
+    "reserved_through": 947930
+  },
+  "coordinates_in_decision_cache": false,
+  "pairwise_comparisons_repeated": false,
+  "source_values_in_decision_cache": false
+}

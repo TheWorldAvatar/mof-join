@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?scenario ?provenance (COUNT(DISTINCT ?m) AS ?frameworks) (MAX(?v) AS ?maximum_mmol_g) (COUNT(DISTINCT ?high) AS ?above_2) WHERE {?o a m:Observation;m:aboutFramework ?m;m:source ?source;m:scenario ?scenario;m:unitSymbol "mmol/g";m:value ?v. ?m m:originCategory ?provenance. FILTER(?scenario IN ("boyd_CO2_N2_provider_mixture","arc_CO2_N2_post_comb_vsa_adsorption")) BIND(IF(?v>=2,?m,1/0) AS ?high)} GROUP BY ?source ?scenario ?provenance

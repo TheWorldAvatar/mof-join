@@ -1,0 +1,6 @@
+gemmi==0.7.5
+numpy==2.5.3
+pymatgen==2026.9.24
+pymatgen-core==2026.9.23
+networkx==3.7
+threadpoolctl==3.6.0

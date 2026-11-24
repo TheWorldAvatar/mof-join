@@ -1,0 +1,18 @@
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q5. The 20 most used metal precursors: how many procedures and papers use each (species by reported name).
+SELECT ?precursor (COUNT(DISTINCT ?p) AS ?procedures) (COUNT(DISTINCT ?doc) AS ?papers) WHERE {
+  ?p syn:hasChemicalInput ?i .
+  ?i m:precursorRole ?role ;
+     syn:referencesMaterial/ocm:thermodynamicBehaviour/ocs:isComposedOfSubsystem/ocp:representsOccurenceOf ?sp .
+  ?sp rdfs:label ?precursor .
+  FILTER(STR(?role) = "metal precursor")
+  OPTIONAL { ?p syn:retrievedFrom ?doc }
+}
+GROUP BY ?precursor
+ORDER BY DESC(?procedures)
+LIMIT 20

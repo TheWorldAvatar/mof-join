@@ -1,0 +1,18 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: park
+version: 1
+record_type: procedure
+identifiers:
+- field: name
+  scheme: reported_product_name
+  scope: product
+- field: symbol
+  scheme: paper_product_label
+  scope: publication
+- field: doi
+  scheme: doi
+  scope: publication
+- field: metadata.doi
+  scheme: doi
+  scope: publication

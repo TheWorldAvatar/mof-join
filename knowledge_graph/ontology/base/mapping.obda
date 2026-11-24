@@ -1,0 +1,163 @@
+[PrefixDeclaration]
+m: https://www.theworldavatar.com/kg/ontomofs/
+rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+xsd: http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+mappingId frameworks
+target <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> a m:Framework ; m:ID "{framework_id}"^^xsd:long ; m:originCategory "{origin_category}"^^xsd:string ; m:experimentalEvidence "{experimental_evidence}"^^xsd:boolean ; m:hypotheticalEvidence "{hypothetical_evidence}"^^xsd:boolean .
+source SELECT * FROM lenses.qa_frameworks
+
+mappingId names
+target <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> m:alias "{alias}"^^xsd:string .
+source SELECT * FROM lenses.qa_names
+
+mappingId original_names
+target <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> m:name "{label}"^^xsd:string .
+source SELECT framework_id,label FROM mofs.names
+
+mappingId identifiers
+target <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> m:identifier "{key}"^^xsd:string .
+source SELECT framework_id,key FROM mofs.identifiers
+
+mappingId elements
+target <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> m:element "{element}"^^xsd:string .
+source SELECT * FROM lenses.qa_elements
+
+mappingId entries
+target <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> a m:SourceRecord ; m:source "{source}"^^xsd:string ; m:nativeKey "{native_key}"^^xsd:string ; m:providerCollectionMember "{arc_provider_collection_member}"^^xsd:boolean ; m:assignmentScope "{assignment_scope}"^^xsd:string ; m:recordOf <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT * FROM lenses.qa_entries
+
+mappingId representations
+target <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> a m:StructuralRepresentation ; m:quality "{quality}"^^xsd:string ; m:hydrogenPolicy "{hydrogen_policy}"^^xsd:string ; m:dimensionStatus "{dimension_status}"^^xsd:string ; m:siteCount "{sites}"^^xsd:long ; m:representationOf <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT * FROM lenses.qa_representations
+
+mappingId observations
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> a m:Observation ; m:observationId "{base_observation_id}"^^xsd:long ; m:observationKey "{observation_id}"^^xsd:string ; m:sourceRow "{record_id}"^^xsd:long ; m:property "{property}"^^xsd:string ; m:value "{value}"^^xsd:double ; m:unitSymbol "{unit}"^^xsd:string ; m:method "{method}"^^xsd:string ; m:source "{source}"^^xsd:string ; m:field "{field}"^^xsd:string ; m:status "{status}"^^xsd:string ; m:assignmentScope "{assignment_scope}"^^xsd:string ; m:evidenceKind "{evidence_kind}"^^xsd:string ; m:context "{context_json}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> ; m:associatedRepresentation <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> ; m:unit <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> .
+source SELECT * FROM lenses.qa_base_observations
+
+mappingId recovered_observations
+target <https://www.theworldavatar.com/kg/ontomofs/recoveredObservation/{observation_id}> a m:Observation ; m:observationId "{base_observation_id}"^^xsd:long ; m:observationKey "{observation_key}"^^xsd:string ; m:sourceRow "{record_id}"^^xsd:long ; m:property "{property}"^^xsd:string ; m:value "{value}"^^xsd:double ; m:unitSymbol "{unit}"^^xsd:string ; m:method "{method}"^^xsd:string ; m:source "{source}"^^xsd:string ; m:field "{field}"^^xsd:string ; m:status "{status}"^^xsd:string ; m:assignmentScope "{assignment_scope}"^^xsd:string ; m:evidenceKind "{evidence_kind}"^^xsd:string ; m:context "{context_json}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:unit <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> ; m:usedMethod <https://www.theworldavatar.com/kg/ontomofs/method/{method_id}> ; m:fromRelease <https://www.theworldavatar.com/kg/ontomofs/release/{release_id}> ; m:ofProperty <https://www.theworldavatar.com/kg/ontomofs/property/{property}> .
+source SELECT r.*,'recovered:'||observation_id AS observation_key,md5(source||':'||method) method_id,'csd-recovery-20261029' AS release_id FROM lenses.qa_recovered_observations r
+
+mappingId units
+target <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> a m:Unit ; m:unitSymbol "{symbol}"^^xsd:string .
+source SELECT * FROM mofs_qa.units
+
+mappingId adsorption
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:gas "{gas}"^^xsd:string ; m:temperatureK "{temperature_k}"^^xsd:double ; m:pressurePa "{pressure_pa}"^^xsd:double ; m:uptakeBasis "{uptake_basis}"^^xsd:string ; m:mixture "{mixture}"^^xsd:boolean ; m:chargeModel "{charge_model}"^^xsd:string ; m:scenario "{benchmark_scenario}"^^xsd:string ; m:calculationKey "{calculation_key}"^^xsd:string ; m:pressureRole "{pressure_role}"^^xsd:string ; m:basisEvidence "{basis_evidence}"^^xsd:string ; m:totalPressurePa "{total_pressure_pa}"^^xsd:double ; m:componentMoleFraction "{component_mole_fraction}"^^xsd:double ; m:interpretedContext "{interpreted_context}"^^xsd:string .
+source SELECT * FROM lenses.qa_adsorption
+
+mappingId topologies
+target <https://www.theworldavatar.com/kg/ontomofs/topology/{claim_id}> a m:TopologyAssignment ; m:source "{source}"^^xsd:string ; m:topology "{topology}"^^xsd:string ; m:method "{method_key}"^^xsd:string ; m:methodComplete "{method_complete}"^^xsd:boolean ; m:assignmentScope "{assignment_scope}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> .
+source SELECT * FROM lenses.qa_topologies
+
+mappingId chemistry
+target <https://www.theworldavatar.com/kg/ontomofs/claim/{claim_id}> a m:ChemicalAssertion ; m:namespace "{namespace}"^^xsd:string ; m:claimValue "{value}"^^xsd:string ; m:source "{source}"^^xsd:string ; m:status "{status}"^^xsd:string ; m:method "{method}"^^xsd:string ; m:assertionOrigin "{origin}"^^xsd:string ; m:smilesParses "{parses}"^^xsd:boolean ; m:rdkitSanitizes "{sanitizes}"^^xsd:boolean ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> ; m:partOfDecomposition <https://www.theworldavatar.com/kg/ontomofs/decomposition/{decomposition_id}> ; m:fragmentOfRepresentation <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> .
+source SELECT * FROM lenses.qa_chemistry
+
+mappingId decompositions
+target <https://www.theworldavatar.com/kg/ontomofs/decomposition/{decomposition_id}> a m:Decomposition ; m:method "{method}"^^xsd:string ; m:source "{source}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:usesRepresentation <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> .
+source SELECT * FROM lenses.qa_decompositions
+
+mappingId spacegroups
+target <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> m:spaceGroupNumber "{value}"^^xsd:string .
+source SELECT DISTINCT c.entity_id,c.value FROM mofs_source_data.spacegroup_numbers c JOIN mofs.accepted_entries a USING(entity_id)
+
+mappingId geometry
+target <https://www.theworldavatar.com/kg/ontomofs/geometry/{profile_id}> a m:GeometryProfile ; m:profileId "{profile_id}"^^xsd:string ; m:sourceRow "{record_id}"^^xsd:long ; m:source "{source}"^^xsd:string ; m:nativeKey "{native_key}"^^xsd:string ; m:method "{method}"^^xsd:string ; m:pld "{pld}"^^xsd:double ; m:lcd "{lcd}"^^xsd:double ; m:lfpd "{lfpd}"^^xsd:double ; m:voidFraction "{void_fraction}"^^xsd:double ; m:surfaceArea "{surface_area}"^^xsd:double ; m:poreVolume "{pore_volume}"^^xsd:double ; m:ccdcMaximumPoreDiameter "{ccdc_max_pore_diameter}"^^xsd:double ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> .
+source SELECT * FROM mofs_qa.geometry
+
+mappingId curves
+target <https://www.theworldavatar.com/kg/ontomofs/isotherm/{id}> a m:Isotherm ; m:curveId "{id}"^^xsd:long ; m:pressureUnit "{pressure_unit}"^^xsd:string ; m:uptakeUnit "{uptake_unit}"^^xsd:string ; m:externalId "{external_id}"^^xsd:string ; m:source "{source}"^^xsd:string ; m:gas "{gas}"^^xsd:string ; m:temperatureK "{temperature_k}"^^xsd:double ; m:method "{method}"^^xsd:string ; m:uptakeBasis "{basis}"^^xsd:string ; m:doi "{doi}"^^xsd:string ; m:status "{status}"^^xsd:string .
+source SELECT * FROM mofs_qa.curves
+
+mappingId curve_links
+target <https://www.theworldavatar.com/kg/ontomofs/isotherm/{isotherm_id}> m:associatedFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT DISTINCT isotherm_id,framework_id FROM mofs_qa.curve_links
+
+mappingId curve_evidence
+target <https://www.theworldavatar.com/kg/ontomofs/curveLink/{isotherm_id}/{framework_id}/{route}> m:linkKind "{route}"^^xsd:string ; m:linkedCurve <https://www.theworldavatar.com/kg/ontomofs/isotherm/{isotherm_id}> ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT * FROM mofs_qa.curve_links
+
+mappingId points
+target <https://www.theworldavatar.com/kg/ontomofs/point/{point_id}> a m:AdsorptionPoint ; m:pointId "{point_id}"^^xsd:string ; m:rawPressure "{pressure_raw}"^^xsd:double ; m:rawUptake "{uptake_raw}"^^xsd:double ; m:pressurePa "{pressure_pa}"^^xsd:double ; m:uptakeMmolG "{uptake_mmol_g}"^^xsd:double ; m:species "{species_key}"^^xsd:string ; m:composition "{composition}"^^xsd:double ; m:status "{status}"^^xsd:string ; m:pointOf <https://www.theworldavatar.com/kg/ontomofs/isotherm/{isotherm_id}> .
+source SELECT * FROM lenses.qa_points
+
+mappingId procedures
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> a m:SynthesisProcedure ; m:procedureId "{record_id}"^^xsd:long ; m:source "{source}"^^xsd:string ; m:doi "{doi}"^^xsd:string ; m:productName "{product_name}"^^xsd:string ; m:method "{synthesis_method}"^^xsd:string ; m:solvents "{solvents}"^^xsd:string ; m:temperatureK "{temperature_k}"^^xsd:double ; m:durationH "{duration_h}"^^xsd:double ; m:yieldPercent "{yield_percent}"^^xsd:double ; m:context "{context_json}"^^xsd:string .
+source SELECT * FROM mofs_qa.procedures
+
+mappingId procedure_links
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{procedure_id}> m:associatedFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT DISTINCT procedure_id,framework_id FROM mofs_qa.procedure_links
+
+mappingId procedure_evidence
+target <https://www.theworldavatar.com/kg/ontomofs/procedureLink/{procedure_id}/{framework_id}/{scope}> m:assignmentScope "{scope}"^^xsd:string ; m:linkedProcedure <https://www.theworldavatar.com/kg/ontomofs/procedure/{procedure_id}> ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> .
+source SELECT * FROM mofs_qa.procedure_links
+
+mappingId relationships
+target <https://www.theworldavatar.com/kg/ontomofs/relationship/{link_id}> a m:StructureRelationship ; m:linkKind "{relation}"^^xsd:string ; m:context "{evidence_json}"^^xsd:string ; m:linksFrom <https://www.theworldavatar.com/kg/ontomofs/representation/{left_representation}> ; m:linksTo <https://www.theworldavatar.com/kg/ontomofs/representation/{right_representation}> .
+source SELECT * FROM mofs_qa.relationships
+
+mappingId crystal_metadata
+target <https://www.theworldavatar.com/kg/ontomofs/crystalClaim/{claim_id}> a m:CrystalMetadata ; m:source "{source}"^^xsd:string ; m:field "{field}"^^xsd:string ; m:claimValue "{value}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> .
+source SELECT * FROM mofs_qa.crystal_metadata
+
+mappingId methods
+target <https://www.theworldavatar.com/kg/ontomofs/method/{method_id}> a m:Method ; m:source "{source}"^^xsd:string ; m:method "{method}"^^xsd:string .
+source SELECT * FROM mofs_qa.methods
+
+mappingId observation_methods
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:usedMethod <https://www.theworldavatar.com/kg/ontomofs/method/{method_id}> .
+source SELECT * FROM mofs_qa.observation_methods
+
+mappingId property_kinds
+target <https://www.theworldavatar.com/kg/ontomofs/property/{property}> a m:PropertyKind ; m:property "{property}"^^xsd:string ; m:unitSymbol "{canonical_unit}"^^xsd:string ; m:semanticStatus "{semantic_status}"^^xsd:string ; m:contextRequirements "{context_requirements}"^^xsd:string .
+source SELECT * FROM mofs_qa.property_definitions
+
+mappingId observation_kind
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:ofProperty <https://www.theworldavatar.com/kg/ontomofs/property/{property}> .
+source SELECT observation_id,property FROM lenses.qa_base_observations
+
+mappingId releases
+target <https://www.theworldavatar.com/kg/ontomofs/release/{release_id}> a m:SourceRelease ; m:source "{source}"^^xsd:string ; m:snapshot "{snapshot}"^^xsd:string ; m:redistributionStatus "{redistribution_status}"^^xsd:string .
+source SELECT * FROM lenses.qa_source_releases
+
+mappingId observation_releases
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:fromRelease <https://www.theworldavatar.com/kg/ontomofs/release/{release_id}> .
+source SELECT * FROM lenses.qa_observation_releases
+
+mappingId representation_provenance
+target <https://www.theworldavatar.com/kg/ontomofs/provenance/{provenance_id}> a m:RepresentationProvenance ; m:source "{source}"^^xsd:string ; m:nativeKey "{source_key}"^^xsd:string ; m:frameworkOrigin "{material_origin}"^^xsd:string ; m:representationOrigin "{representation_origin}"^^xsd:string ; m:context "{evidence}"^^xsd:string ; m:describesRepresentation <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> .
+source SELECT * FROM mofs_qa.representation_provenance
+
+mappingId reference_claims
+target <https://www.theworldavatar.com/kg/ontomofs/referenceClaim/{claim_id}> a m:ReferenceClaim ; m:source "{source}"^^xsd:string ; m:subjectKey "{subject_id}"^^xsd:string ; m:targetRefcode "{target_refcode}"^^xsd:string ; m:targetScope "{target_scope}"^^xsd:string ; m:linkKind "{relation}"^^xsd:string ; m:confidence "{confidence}"^^xsd:string ; m:method "{method}"^^xsd:string .
+source SELECT * FROM mofs_qa.reference_claims
+
+mappingId curve_labels
+target <https://www.theworldavatar.com/kg/ontomofs/isotherm/{id}> m:adsorbentName "{adsorbent_name}"^^xsd:string ; m:adsorbentKey "{adsorbent_key}"^^xsd:string ; m:reportedCategory "{raw_category}"^^xsd:string .
+source SELECT id,adsorbent_name,adsorbent_key,raw_category FROM mofs_qa.curves WHERE source='nist'
+
+mappingId procedure_flags
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:sourceRecordKey "{row_id}"^^xsd:string ; m:qualityFlags "{flags}"^^xsd:string .
+source SELECT record_id,row_id,flags::text flags FROM mofs_qa.procedures
+
+mappingId point_normalization
+target <https://www.theworldavatar.com/kg/ontomofs/point/{point_id}> m:normalizationRule "{normalization_rule}"^^xsd:string .
+source SELECT point_id,normalization_rule FROM lenses.qa_points
+
+mappingId curve_reference_claims
+target <https://www.theworldavatar.com/kg/ontomofs/isotherm/{id}> m:hasReferenceClaim <https://www.theworldavatar.com/kg/ontomofs/referenceClaim/{claim_id}> .
+source SELECT c.id,r.claim_id FROM mofs_qa.curves c JOIN mofs_qa.reference_claims r ON r.source='nist' AND r.subject_id=c.row_id WHERE c.source='nist'
+
+mappingId procedure_reference_claims
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:hasReferenceClaim <https://www.theworldavatar.com/kg/ontomofs/referenceClaim/{claim_id}> .
+source SELECT p.record_id,r.claim_id FROM mofs_qa.procedures p JOIN mofs_qa.reference_claims r ON r.source=p.source AND r.subject_id=p.subject_id
+
+mappingId procedure_variants
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:sourceVariant "{variant}"^^xsd:string .
+source SELECT * FROM mofs_qa.procedure_variants
+
+]]

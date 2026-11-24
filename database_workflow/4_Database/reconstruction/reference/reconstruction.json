@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "release": "20261103-relationships-v1",
+  "extraction_signatures": {
+    "arc": "073edcb7ed0dfd0c62d6fd41edfa952e5a3c10825725ca1935d6161f83a2d359",
+    "bio": "c3983bf30c20357af3e5ac56c0404f9fada9243069d5a409d021549ea3c73e7e",
+    "boyd": "69dfd83101ed3407ea993c85909f0997b3d2b9c54873f411a876f0acc86b8ec9",
+    "core2019": "ba72fbb1c95ef398973c1fb4c3fad3882fe0e643e2a2b121a06987106faf5dc3",
+    "core2025": "d4f261e8a2f169faf14de4aa691fa66d39746ae34671631f5b8ea12620097acd",
+    "csd": "4327d0a6dfc9a78df573743c99960c8a15f18418ba2340e36a3cb769ad4637e1",
+    "mofsimplify": "9219b49c50c202afab41d9be2c7598b56b24863c566036ba4aec277f227ddef5",
+    "mofxdb": "6d9a419a9fc0318d98c01772666f97833e239d6e5f1a3dd3b4a8a679276c1ca6",
+    "nist": "eac893e53070d65ab93f98c6a60265bfee42e2273af7a39b0d48029a719a6ec8",
+    "park": "437dbb9e51f4866f4a7c0acdbe808e3101c181b6e1ebbe16b28ca675841b2b7c",
+    "qmof": "12dd847147dc9b6c014d90e7b7d0325e88238da295a1b6b7d905e976b51613d1",
+    "synmof": "77fd41c6b583a20681e5648d19fb135e7c65f1aca6c486b2a2c78f4bea0b44cb",
+    "ws24": "c76e62c707fda1d3dde4c59c1a18e0915a965263b6505475df01b4cd567a2cf7"
+  },
+  "cached_record_sources": [
+    "core2025"
+  ],
+  "scope": "Exact source-byte, full table-fingerprint and member-inventory compatibility for saved scientific decisions. CoRE 2025 composite metadata records remain cached."
+}

@@ -1,0 +1,22 @@
+{
+  "policy_id": "structure-backed-materials-v1",
+  "release": "20261020",
+  "new_external_datasets": false,
+  "material_identity": "Inherit the completed census's full-refcode/reference organization and complete-link coordinate/chemical-network grouping. Names and MOFid alone do not merge structures.",
+  "numerical_identifier": "Persistent positive integer mof_id allocated by an append-only registry; distinct from the MOFid chemical descriptor. Retain registry for future releases; splits/merges require an explicit migration.",
+  "structure_requirements": {
+    "coordinate_quality": ["previous_ordered_model", "ordered_observed_sites_H_incomplete", "ordered_heavy_atoms_H_occupancy_uncertain"],
+    "composition": "At least one metal and carbon; positive cell and positioned atoms; missing hydrogen is labelled rather than invented.",
+    "dimensionality": "Exclude established no_periodic_component; retain 1D/2D/3D and explicitly labelled unresolved/cutoff-sensitive dimensionality.",
+    "unmatched_structures": "Accepted as separate operational material records if quality criteria pass."
+  },
+  "observation_requirements": {
+    "assignment": "Exactly one material candidate BEFORE quality filtering; a removed alternative must not turn ambiguity into certainty.",
+    "primary_routes": ["source_structure", "material_reference"],
+    "name_only": "Keep as qualified associations but exclude from primary scalar observations.",
+    "numerical_admission": "Inherited usability=usable, non-null normalized numerical value; preserve unit, method, raw value and context.",
+    "coordinate_attachment": "Only an explicitly linked source structure mapped to a retained representation; otherwise the observation remains at material-reference level."
+  },
+  "curves_and_procedures": "Retain single-material curve/procedure associations with route and source context; never equate a reference structure with a measured sample. Invalid/unconverted points remain flagged and are absent from normalized point views.",
+  "no_automatic_preference": "No source-priority value picking, averaging, protonation repair, disorder resolution or relaxed-geometry merging."
+}

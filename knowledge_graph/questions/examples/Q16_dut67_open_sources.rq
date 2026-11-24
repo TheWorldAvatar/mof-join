@@ -1,0 +1,13 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q16 (question M2 of 27 Oct). Space group and topology of DUT-67 from the open databases alone: G03 without the
+# CSD's own records, with the net each source and method gives.
+SELECT DISTINCT ?what ?source ?method ?value WHERE {
+  ?m m:alias "dut-67" .
+  { ?r a m:CrystalMetadata ; m:aboutFramework ?m ; m:source ?source ; m:field ?method ; m:claimValue ?value .
+    BIND("space group" AS ?what) }
+  UNION
+  { ?t a m:TopologyAssignment ; m:aboutFramework ?m ; m:source ?source ; m:method ?method ; m:topology ?value .
+    BIND("topology" AS ?what) }
+  FILTER(?source != "csd")
+}
+ORDER BY ?what ?source ?method

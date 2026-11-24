@@ -1,0 +1,16 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q25 (question L03). How many functionalised versions of the Boyd-Woo structure str_m3_o2_o8_pcu are there, and
+# with which groups? The versions are the Boyd-Woo records whose design has metal node m3, organic linkers o2 and
+# o8 and net pcu (the names str_m3_o2_o8_pcu_sym.N); the groups are the text of the Boyd-Woo file (extension part D).
+# One row per group text, with the number of versions that carry it; a row with no group text counts the versions
+# the file gives none for.
+SELECT ?functional_groups (COUNT(DISTINCT ?r) AS ?versions) WHERE {
+  ?d m:source "boyd" ; m:designNet "pcu" ; m:designBuildingUnit ?node, ?linker1, ?linker2 .
+  ?node m:generatorCode "m3" .
+  ?linker1 m:generatorCode "o2" .
+  ?linker2 m:generatorCode "o8" .
+  ?r m:hasDesign ?d .
+  OPTIONAL { ?d m:designFunctionalGroups ?functional_groups }
+}
+GROUP BY ?functional_groups
+ORDER BY DESC(?versions) ?functional_groups

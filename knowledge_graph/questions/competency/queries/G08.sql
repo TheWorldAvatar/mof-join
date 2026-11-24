@@ -1,0 +1,1 @@
+SELECT source,method,count(DISTINCT framework_id) frameworks,count(*) observations FROM mofs_qa.observations WHERE property='water_stability_ordinal' AND unit='ordinal_class' AND value IN (3,4) GROUP BY source,method

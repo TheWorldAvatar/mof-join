@@ -1,0 +1,17 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX syn: <https://www.theworldavatar.com/kg/OntoSyn/>
+PREFIX ocm: <http://www.theworldavatar.com/ontology/ontocape/material/material.owl#>
+PREFIX ocp: <http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#>
+PREFIX ocs: <http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# E09. Text-mining fixes and flags (extension part I), read back from the graph: steps and amounts with a note,
+# by kind of note, and flagged procedures.
+SELECT ?what ?kind (COUNT(DISTINCT ?x) AS ?n) WHERE {
+  { ?x m:conditionNote ?note . BIND("step" AS ?what) BIND(STRBEFORE(STRAFTER(STR(?note), "("), ")") AS ?kind) }
+  UNION { ?x m:valueNote ?note . BIND("amount" AS ?what) BIND(STR(?note) AS ?kind) }
+  UNION { ?x m:likelyLigandSynthesis true . BIND("procedure" AS ?what) BIND("likely ligand synthesis" AS ?kind) }
+  UNION { ?x m:productNameUsable false . BIND("procedure" AS ?what) BIND("product name not usable" AS ?kind) }
+}
+GROUP BY ?what ?kind

@@ -1,0 +1,1 @@
+SELECT count(DISTINCT c.id) curves,count(DISTINCT c.doi) papers FROM mofs_qa.curves c JOIN mofs_qa.curve_links l ON l.isotherm_id=c.id WHERE c.source='nist' AND c.gas='CO2' AND l.framework_id IN (SELECT framework_id FROM mofs_qa.names WHERE alias='dut-67')

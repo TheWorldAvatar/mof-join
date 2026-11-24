@@ -1,0 +1,16 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+# Q10 (question N21). Which datasets take their structures from CoRE MOF 2019, and which use a model trained on
+# it? Read from the dataset links (ontology/reference/datasets.ttl, extension part C), with what each took, from its qualified
+# derivation. Direct links only; structuresUpstream and valuesUpstream hold the chains.
+SELECT ?dataset ?link ?what WHERE {
+  ?up dcterms:identifier "core2019" .
+  { ?d m:takesStructuresFrom ?up . BIND("takes its structures from" AS ?link)
+    OPTIONAL { ?d prov:qualifiedDerivation ?q . ?q a m:StructureDerivation ; prov:entity ?up ; dcterms:description ?what } }
+  UNION
+  { ?d m:usesModelTrainedOn ?up . BIND("uses a model trained on" AS ?link)
+    OPTIONAL { ?d prov:qualifiedDerivation ?q . ?q a m:ModelDerivation ; prov:entity ?up ; dcterms:description ?what } }
+  ?d dcterms:title ?dataset .
+}
+ORDER BY ?link ?dataset

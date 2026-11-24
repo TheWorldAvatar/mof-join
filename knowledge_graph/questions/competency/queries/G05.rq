@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?method (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?m m:experimentalEvidence true. ?t a m:TopologyAssignment;m:aboutFramework ?m;m:topology "pcu";m:source ?source;m:method ?method} GROUP BY ?source ?method

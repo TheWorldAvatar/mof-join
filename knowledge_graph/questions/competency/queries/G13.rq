@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?category (COUNT(DISTINCT ?m) AS ?frameworks) (COUNT(DISTINCT ?r) AS ?representations) WHERE {?m a m:Framework;m:originCategory ?category. ?r a m:StructuralRepresentation;m:representationOf ?m} GROUP BY ?category

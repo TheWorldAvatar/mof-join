@@ -1,0 +1,1 @@
+SELECT source,method,count(*) profiles,sum(CASE WHEN pld>lcd+0.001005 OR (lfpd IS NOT NULL AND (pld>lfpd+0.001005 OR lfpd>lcd+0.001005)) THEN 1 ELSE 0 END) out_of_order FROM mofs_qa.geometry WHERE pld>=0 AND lcd>=0 AND (lfpd IS NULL OR lfpd>=0) GROUP BY source,method

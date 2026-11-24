@@ -1,0 +1,10 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q19 (question CQ16). Which frameworks have a largest cavity diameter below 2 nm (20 Å)? Asked as counts per
+# source and method, since the list runs to hundreds of thousands: frameworks with a value, and those below 20 Å.
+# Read from the geometry profiles, which hold the Boyd-Woo diameters under their corrected headers (as G18).
+SELECT ?source ?method (COUNT(DISTINCT ?m) AS ?frameworks_with_a_value) (COUNT(DISTINCT ?below) AS ?below_20_angstrom) WHERE {
+  ?g a m:GeometryProfile ; m:source ?source ; m:method ?method ; m:lcd ?lcd ; m:aboutFramework ?m .
+  BIND(IF(?lcd < 20, ?m, 1/0) AS ?below)
+}
+GROUP BY ?source ?method
+ORDER BY ?source ?method

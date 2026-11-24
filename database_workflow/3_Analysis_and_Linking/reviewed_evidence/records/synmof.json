@@ -1,0 +1,414 @@
+{
+  "AJOTEY_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V12 P16 O48",
+    "representation_id": "cg8:71e014477e93e1bfb5549e0fa09a008d32e4fcedc453fe2076aff684b0da4b5d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "ATOGEV_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:b5ca1a81bff70697a55aa345886177871c5bd14a254c0b206ac4e7178f443c9b",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "BOWRAH_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Fe6 B4 P8 H8 O40",
+    "representation_id": "cg8:f5d3376c4eb490c4d283377036e68602c2d41e176d346522b810a3b452127005",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "BOWSOW_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V4 P12 H4 O24",
+    "representation_id": "cg8:335bcc41293a6d572e3afab55338104bd902a4a4861b81d09cd6fe344d871a3c",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "BOWSUC_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V12 P16 H16 O48 F8",
+    "representation_id": "cg8:37d920e43c179d084337364568bfd5010658b2fe1b28dfc34127cd532de2810b",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "DEKPUF_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn16 P24 H16 O72",
+    "representation_id": "cg8:326b91abdc76476fee5e5453aafe01b30b1100cef6cd1e38dd334507720def2e",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "EBITAL_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be12 P16 H16 O48",
+    "representation_id": "cg8:2324feb890e7a4dcf89fb6d1a7f6ed2d5fabbcda8643f1eb6bbdbb61a905f0bd",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "ECODOQ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Ga12 P16 H16 O48 F16",
+    "representation_id": "cg8:8a1112bb38904d4ec2c40483bc3c6e24f379a950cef0e0f7e63634c63690f5a3",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "EDOYOL_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Co20 P20 O80",
+    "representation_id": "cg8:7273c2da446dde006d035e5c4de7e77e59a06785adc0137106b7472351fe5c17",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "EGOXII_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn16 P24 H28 O72",
+    "representation_id": "cg8:627b8cfbe3ed686ea9ed1826756389a1e7b5c8a3b5bfd17f9a2df88b0ea6cead",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "FEJDEE_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn6 P8 H8 O24",
+    "representation_id": "cg8:043e1ca9ae526249dd8672b6b1dc742ebb46ad3807da0df9021a16fdd2bbfdff",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "FEJDII_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn6 P8 H8 O24",
+    "representation_id": "cg8:3d6d1a762f252089141d8cefb03d86ac920365576a6a161c94f8d5cf3a600b60",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "FIGFOR_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn6 B6 P12 O48",
+    "representation_id": "cg8:48169c2f78f9bdf0cde4f0825c38cba2c26ecb1bf69fd482f61f87c4e0e82f3d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "GARTUR_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn112 Ga16 P160 H160 O480 F16",
+    "representation_id": "cg8:0a6b6088a28d7ae3ffc7b6c76a1c61e88bb6ed3441d24b77cf01753ce9f0f387",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "GUGXOX_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be12 P16 H16 O64",
+    "representation_id": "cg8:e6c0223c4ffbdd02651a9dcae8a716e0570c3a6c71c1c6181a55d833f0217724",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "GULCAS_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Fe12 P16 H16 O48 F8",
+    "representation_id": "cg8:7fa37ed94afa6a28d043aefe71907c33eccb9bd4f76de208263a4ce66df87374",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "GUVBEF_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Ni12 P16 W16 O112",
+    "representation_id": "cg8:a48e4fdeb0fb408f949a249f7bc52870a65ee484bbb9bdb6934464d05282af74",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "HEZNUW_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn8 P10 H8 O40",
+    "representation_id": "cg8:7039dbeb01e6c3cd175c2f41c6d757b50fc11adf68c768e5a36a7b892e1c34f8",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "HIJMEU_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Mn12 Mo16 P16 O112",
+    "representation_id": "cg8:0f0c56b6ae5dbc2cc4d83d87c50f66ec1cc2f9c797710fad546577cf87794ed0",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "HULTEN_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn24 P32 H64 O128",
+    "representation_id": "cg8:68ddd2ffddc6d2a6845a6a3adf750a8729f2b6126a99b667a0b1e5d169fc8eb9",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "ICIVEW_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O72",
+    "representation_id": "cg8:d3f4df76f6bfb60c024693e410f1e6558112c7bf4d467a04b5128de8776d34bc",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "ILENOC_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "In14 P16 H8 O64 F16",
+    "representation_id": "cg8:6e5db13b12b1e11fa399a9cb99b4925f03e23dd657c9ed3763e1714e3ac9b12b",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "INIXOT_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Mg6 B6 P12 O48",
+    "representation_id": "cg8:c572854bf36e605ed1884435b04c9a9f87a2e1fe1200ca7ef3906b505e530fe4",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "IPICOA_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:474b7ead22bddbd5802943f360aca4ce94a2b2a56b1e4781ba316d15be7b06aa",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "IRAYOQ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V28 P32 H8 O144",
+    "representation_id": "cg8:acdbe75e2809af919596f5fadf364abf63c374da0d047572ea9e1270039f8279",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "IWAHIZ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Al12 P14 H2 O56",
+    "representation_id": "cg8:db8aa0a51d43a1b85a8b889cb8f464d188d7689650e3d167afc4cb96ee871880",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "JESDIV_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Ga4 P6 H8 O18 F6",
+    "representation_id": "cg8:6c4e8aa5d56f49320b67ee11915bbb4013df91724b178ea192e01a963ce1108d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "KIRTOW_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Al16 P28 H28 O84",
+    "representation_id": "cg8:dd2eba451e2b10225a2190846cd2b76d031d571e5b1fef10c11bce968683517d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "LEQVIN_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Fe9 P18 H18 O54",
+    "representation_id": "cg8:652e0a83bea61418eb385fe8f055e0afde98e5eb871e4bd909c6774a481757de",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "LEVBAQ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "In18 P28 H36 O112 F6",
+    "representation_id": "cg8:f1490ba3d9f26c4fb5be618834f1bfe299254dbbca50a40cba2dbaa1ea3f407d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "LIXWEV_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Fe16 P28 H24 O84",
+    "representation_id": "cg8:9080fb1b9418dd90b0683fc27f199ca78717f9d13f5dd3abe06646f49af3000f",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "MUVMOG_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Ga15 P20 H24 O80",
+    "representation_id": "cg8:9dd1664dbb186bccadd101dbcaad88f0b6e5d0f6937d6b2494b82c9254d53b9d",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "NAGCAB_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn32 Mo192 P128 O800",
+    "representation_id": "cg8:e36c222c3848e8c19f35e8cfe2599b663576c906ea0f676eb2ce30151f4a8eae",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "OLAGIR_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn16 P32 H32 O128",
+    "representation_id": "cg8:f071ff647766f347e6f2316838478e335675d319252c38f9ba4f47e2bac55882",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "OMAMEU_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn24 P24 H24 O96",
+    "representation_id": "cg8:a64d54cb00186acaaeb4b5bbcb3ad1a65323ee2e17055f6af88cb5901ca48e8f",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "ORERAG_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be24 P32 H32 O128",
+    "representation_id": "cg8:d0157e735e660164ed7bd35ff9e125c31fd0ba6e88cc3a725c7c981458093528",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "PACZOK_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V120 P48 O288",
+    "representation_id": "cg8:061b1f02584e4b5e443cf91e75286e049ef82d7a4115a10481cad1b95fa718aa",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "PENZIS_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:6ad0d83041ceec7374c90c1ac21f8b20d74123f7d289903367614dc960545538",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "PETNOS_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "In8 P20 H28 O60",
+    "representation_id": "cg8:52195fe41ebc32d2b912b01efc43442206bbd7d8da9b1b1069a36899dab6b5b9",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "PIHWOU_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn8 P12 H12 O48",
+    "representation_id": "cg8:fe84640b1699ba2e96dcfe0d83c8573cdb2c78b4c0476765e6239b82dce3ec4c",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "PIJDIX_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:6c4b768dbef06c35828b5304f1d0cf225a1caf2919ec66c54414ecee8bde9df7",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "POBJIB_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be12 P16 H16 O56",
+    "representation_id": "cg8:6e27a1af641d504798450f756d963c39b191f4f77acebb5cab65ff53e11c2016",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "QAJKAO_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V16 P28 H28 O84",
+    "representation_id": "cg8:b2f6389f39e189355d2e05228b0734dd1f35a411b85ea2eb22208c208426a5e3",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "QESRAI_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn20 P20 O80",
+    "representation_id": "cg8:7d95d52b97d16bc3127ec31bc4eacfe7875a236b5bee594a622de8cb3db78399",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "QOBPEE_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be24 P24 H16 O104",
+    "representation_id": "cg8:9b01de83bf377065d40fb29a3c544d9286879dc9f7fd50c2438a128601f12e24",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "QOBWEJ01_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn8 P8 O32",
+    "representation_id": "cg8:77a6e6852147882f1846030dff5609dc87dee70c8c25e1e8711f5c558b818164",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "QOCBUH_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be24 P24 H16 O104",
+    "representation_id": "cg8:3150d3a070c957d9de826041eba495c2c6244fb504285f7f8aadf9be71cf4418",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "REKCUG_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn6 P8 H8 O24",
+    "representation_id": "cg8:f3fcd5a2d463f28df9ec71b3743435cb0550da9cd1ff3dac1eded116593cbe0a",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "RUYZUH_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Mn6 Mo24 P16 H4 O104",
+    "representation_id": "cg8:6f6332bf3a1f292cc5efe3432bf2a8c1ff9778e7e2e2345544bd79013b2de1f8",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "SASKIH_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V12 P16 H16 O56",
+    "representation_id": "cg8:756ceb9e6d24c162cf61b22002f59537543de76120f016750cba59ed84257abe",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "SUXNIJ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V18 B4 P34 H46 O108",
+    "representation_id": "cg8:78c5252eefd52857f43ee17c8f1ee9b6eccc84c52ab7f0f76e36abeb30cecf0a",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "TACFIN01_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn8 Co8 P16 O72",
+    "representation_id": "cg8:63b6083fd3bf0cdc4a547582d77aa696f1349f5cffe7986192c1fca9611ffda0",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "TANFEV_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Co12 Mo16 P16 O112",
+    "representation_id": "cg8:62deb432ed3f7b0ae8d8c295a4c999760ff124a476866874bdd546a191d67178",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VAMQIJ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "V12 P8 H8 O56",
+    "representation_id": "cg8:e767303de6d483550ddad4594cbfddc5c753a280985483139e2dad43e5c86b0a",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VEHLAW_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:699e8a6f371fcd99a71916aaf0e8cd5e251878e9377c3d6fb3fb3bea09bd404f",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VEHLEA_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn12 P16 H16 O48",
+    "representation_id": "cg8:ff516655be26cd0d7818554f2f37218dfd2d4158c0cfa570ac787e2e26af0922",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VEHLIE_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Zn24 P32 H32 O96",
+    "representation_id": "cg8:db6fb007b2ad5fd56d75446bbbb8a73c736c82ab5bc2527bfcbed8bff39c62a9",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VEZQEX_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "In12 P24 H24 O96",
+    "representation_id": "cg8:f6b0f787c988548edce5f81b7fb6ff4d6629642a8442b00718e33ce79fdd19cd",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VOXTUZ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be8 P24 H24 O64",
+    "representation_id": "cg8:39fd3ce14756ab823cde6ba716d792c8d37717385494ad75e3512dc9e4a4b418",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VOXVAH_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be16 P36 H24 O152",
+    "representation_id": "cg8:0826da8de60264f7cac7f90701047b7bcd87e8a655f89c09c5103ace95ec9ab6",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "VOXVEL_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be20 P28 H28 O112",
+    "representation_id": "cg8:da4dba474c0213ba22a7d8b09b6a47b24d6c59213d746b926e1a3d4b4a69aec7",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "WACKOB_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Co12 Mo16 P16 O112",
+    "representation_id": "cg8:ee4d8562d72c5f7eb6e3af7eb66f4385731705dbe3366c7a2509e58e1c5803c3",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "WAVREQ_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Co24 P32 H12 O128",
+    "representation_id": "cg8:0662f721a8e865b0fc12300c113ee83e99919e58e6488fb5a0e9f47cc64e8375",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "WONRUM02_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Co14 P12 O48",
+    "representation_id": "cg8:7954e70f771a616751837ca1085f3a775cc3ce41e08a8c3ccc349ef634537a0f",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "XAJZOY_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Al18 P18 H6 O78",
+    "representation_id": "cg8:d9ca77ab16ae586cbbc44405e664183d9c796d1f69498a6979c0fdf1c506ded6",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "XAWBEE_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "In6 P12 H12 O36",
+    "representation_id": "cg8:54091a058565293cb2eb9706649048b07bac8d509bd990fc7801bb92bcec63fc",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "XIQHIO_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Fe4 P8 O32",
+    "representation_id": "cg8:56b270b5cebe1761db25b56fcf2cac7d816efa9c111fb59bfd895fe4ff3ab1a8",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "YORRII_clean": {
+    "assessment": "excluded_from_mof_count_no_carbon",
+    "formula": "Be48 P72 H64 O192",
+    "representation_id": "cg8:33b5ca7edd3eed71c945405ab8c620e90e2d2e56741ba21133ff9c08b9db04a5",
+    "evidence": "CoRE 2019 supplied CIF has no carbon; retained as a reported synthesis"
+  },
+  "c5ta05481h_c5ta05481h2_clean": {
+    "assessment": "structure_conditions_conflict",
+    "evidence": "Linked CIF is ZJNU-43/SUKKOA; reported 80 C 72 h conditions describe ZJNU-44/SUKKUG. Keep source reference, withhold whole-row structure assignment."
+  }
+}

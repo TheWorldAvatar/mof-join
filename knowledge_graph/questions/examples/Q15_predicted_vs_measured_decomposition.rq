@@ -1,0 +1,17 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q15 (question L28). How well do predicted decomposition temperatures match the ones MOFSimplify assigns from
+# papers? Per source of predictions: frameworks with both, the mean absolute difference and the mean difference
+# (predicted minus measured), in kelvin. Split by MOFSimplify's partition of the measured record: MOFSimplify's model
+# was trained on its training part, and CoRE MOF 2025 uses a model trained on MOFSimplify (datasets.ttl), so only
+# the test part shows how well a model predicts a value it has not seen.
+# The release stores both properties in kelvin only (E02), so the unit is not asked for.
+SELECT ?prediction_source ?partition (COUNT(DISTINCT ?m) AS ?frameworks) (COUNT(*) AS ?pairs)
+       (AVG(ABS(?p - ?v)) AS ?mean_abs_difference_K) (AVG(?p - ?v) AS ?mean_difference_K) WHERE {
+  ?om m:aboutFramework ?m ; m:source "mofsimplify" ; m:property "thermal_stability_observation" ;
+      m:value ?v ; m:context ?ctx .
+  ?op m:aboutFramework ?m ; m:source ?prediction_source ; m:property "thermal_stability_prediction" ; m:value ?p .
+  BIND(IF(REGEX(?ctx, "\"partition\": ?\"test"), "test",
+          IF(REGEX(?ctx, "\"partition\": ?\"train"), "train", "not given")) AS ?partition)
+}
+GROUP BY ?prediction_source ?partition
+ORDER BY ?prediction_source ?partition

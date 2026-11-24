@@ -1,0 +1,39 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: boyd
+version: 1
+record_type: source_record
+identifiers:
+- field: MOFname
+  scheme: source_name
+  normalize: cif_suffix
+properties:
+- field: volume [A^3]
+  property: unit_cell_volume
+  unit: angstrom^3
+  minimum: 0
+- field: surface_area [m^2/g]
+  property: accessible_surface_area_gravimetric
+  unit: m^2/g
+  minimum: 0
+- field: void_fraction
+  property: void_fraction
+  unit: '1'
+  minimum: 0
+  maximum: 1
+- field: void_volume [cm^3/g]
+  property: pore_volume_gravimetric
+  unit: cm^3/g
+  minimum: 0
+- field: largest_free_sphere_diameter [A]
+  property: pore_limiting_diameter
+  unit: angstrom
+  minimum: 0
+- field: largest_included_sphere_diameter [A]
+  property: largest_cavity_diameter
+  unit: angstrom
+  minimum: 0
+- field: largest_included_sphere_along_free_sphere_path_diameter [A]
+  property: free_path_cavity_diameter
+  unit: angstrom
+  minimum: 0

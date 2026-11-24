@@ -1,0 +1,99 @@
+id,group,group_name,databases,n_databases,two_or_more,in_21,status,in_si
+G01,1,The same MOF in several databases,"CSD, CoRE MOF 2025",2,1,1,answered,1
+G03,1,The same MOF in several databases,"CSD, CoRE MOF 2019, our CrystalNets run",3,1,1,answered,1
+G04,1,The same MOF in several databases,"CSD, CoRE MOF 2019, CoRE MOF 2025, QMOF",4,1,1,answered,1
+G19,1,The same MOF in several databases,"CSD, CoRE MOF 2019, QMOF, NIST",4,1,1,answered,1
+G20,1,The same MOF in several databases,"CoRE MOF 2019, ARC-MOF, Boyd–Woo",3,1,1,answered,1
+M07,1,The same MOF in several databases,All,5,1,0,answered,0
+M10,1,The same MOF in several databases,"CoRE MOF 2019, QMOF",2,1,0,answered,0
+M17,1,The same MOF in several databases,"WS24, CoRE MOF 2025",2,1,0,answered,0
+N04,1,The same MOF in several databases,"CoRE MOF 2019, CoRE MOF 2025, QMOF",3,1,0,answered,0
+N08,1,The same MOF in several databases,"CoRE MOF 2025, MOFid databases",2,1,0,answered,0
+N28,1,The same MOF in several databases,All,5,1,0,answered,0
+P09,1,The same MOF in several databases,"CoRE MOF 2025, MOFid databases",2,1,0,answered,0
+G02,2,Counting MOFs across databases,"CSD, CoRE MOF 2019, CoRE MOF 2025, QMOF",4,1,1,answered,1
+G05,2,Counting MOFs across databases,"CoRE MOF 2025's own nets, our CrystalNets run on CoRE MOF 2019 and QMOF",3,1,1,answered,1
+G06,2,Counting MOFs across databases,"CoRE MOF 2019, CoRE MOF 2025, CSD reported separately",3,1,1,answered,1
+G07,2,Counting MOFs across databases,"CSD, CoRE MOF 2019, CoRE MOF 2025, QMOF",4,1,1,answered,1
+G13,2,Counting MOFs across databases,"All experimental sources, hypothetical sets",5,1,1,answered,1
+M13,2,Counting MOFs across databases,All except CSD,5,1,0,answered,0
+P02,2,Counting MOFs across databases,All,5,1,0,answered,0
+P03,2,Counting MOFs across databases,"CoRE MOF 2019, CoRE MOF 2025, All",3,1,0,answered,0
+P08,2,Counting MOFs across databases,"CoRE MOF 2019, CoRE MOF 2025, QMOF",3,1,0,answered,0
+N09,2,Counting MOFs across databases,"CoRE MOF 2025, MOFid databases",2,1,0,answered,0
+N30,2,Counting MOFs across databases,All,5,1,0,answered,0
+G08,3,"Measured, simulated and predicted values on the same MOF",WS24; CoRE MOF 2025,2,1,1,answered,1
+G10,3,"Measured, simulated and predicted values on the same MOF","CSD, CoRE MOF 2025",2,1,1,answered,1
+G16,3,"Measured, simulated and predicted values on the same MOF","ARC-MOF, Boyd–Woo",2,1,1,answered,1
+G17,3,"Measured, simulated and predicted values on the same MOF","NIST, ARC-MOF",2,1,1,answered,1
+M04,3,"Measured, simulated and predicted values on the same MOF","WS24, CoRE MOF 2025",2,1,0,answered,0
+M05,3,"Measured, simulated and predicted values on the same MOF","WS24, MOFSimplify",2,1,0,answered,0
+M06,3,"Measured, simulated and predicted values on the same MOF","Bio-MOF, WS24",2,1,0,answered,0
+M11,3,"Measured, simulated and predicted values on the same MOF","CoRE MOF 2019, CoRE MOF 2025",2,1,0,answered,0
+M03,3,"Measured, simulated and predicted values on the same MOF","MOFSimplify, CoRE MOF 2025",2,1,0,answered,0
+M19,3,"Measured, simulated and predicted values on the same MOF","WS24, CoRE MOF 2025, ARC-MOF",3,1,0,answered,0
+N36,3,"Measured, simulated and predicted values on the same MOF",CoRE MOF 2025,1,0,0,answered,0
+G11,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,1,answered,1
+G18,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,1,answered,1
+M01,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,0,answered,0
+M12,4,Experimental and hypothetical MOFs,ARC-MOF,1,0,0,answered,0
+M18,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,0,answered,0
+M20,4,Experimental and hypothetical MOFs,"ARC-MOF, Boyd–Woo",2,1,0,answered,0
+M21,4,Experimental and hypothetical MOFs,All,5,1,0,answered,0
+M22,4,Experimental and hypothetical MOFs,"ARC-MOF, Boyd–Woo, ToBaCCo",3,1,0,answered,0
+M23,4,Experimental and hypothetical MOFs,ARC-MOF and other hypothetical databases,2,1,0,answered,0
+M26,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,0,answered,0
+P10,4,Experimental and hypothetical MOFs,"ARC-MOF, Boyd–Woo, ToBaCCo",3,1,0,answered,0
+L20,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,0,answered,0
+N10,4,Experimental and hypothetical MOFs,Boyd–Woo,1,0,0,answered,0
+N11,4,Experimental and hypothetical MOFs,ARC-MOF,1,0,0,answered,0
+E04,4,Experimental and hypothetical MOFs,"CoRE MOF 2025, MOFid databases",2,1,0,answered,1
+E05,4,Experimental and hypothetical MOFs,"ARC-MOF, Boyd–Woo, ToBaCCo",3,1,0,answered,1
+G14,5,Synthesis,"Park, SynMOF",2,1,1,answered,1
+G15,5,Synthesis,Park,1,0,1,answered,1
+M09,5,Synthesis,Park et al.,1,0,0,answered,0
+M24,5,Synthesis,"Park et al., SynMOF",2,1,0,answered,0
+N17,5,Synthesis,Park et al.,1,0,0,answered,0
+N18,5,Synthesis,"SynMOF, Park et al.",2,1,0,answered,0
+E06,5,Synthesis,"SynMOF, Park et al.",2,1,0,answered,1
+E07,5,Synthesis,"SynMOF, Park et al.",2,1,0,answered,1
+E08,5,Synthesis,SynMOF,1,0,0,answered,1
+E09,5,Synthesis,"SynMOF, Park et al.",2,1,0,answered,1
+G09,6,One value from one database,MOFSimplify,1,0,1,answered,1
+L10,6,One value from one database,QMOF,1,0,0,answered,0
+L11,6,One value from one database,QMOF,1,0,0,answered,0
+L12,6,One value from one database,MOFSimplify,1,0,0,answered,0
+L13,6,One value from one database,WS24,1,0,0,answered,0
+L14,6,One value from one database,CoRE MOF 2025,1,0,0,answered,0
+L18,6,One value from one database,CoRE MOF 2019,1,0,0,answered,0
+L19,6,One value from one database,CoRE MOF 2025,1,0,0,answered,0
+L21,6,One value from one database,NIST ISODB,1,0,0,answered,0
+M25,6,One value from one database,NIST ISODB,1,0,0,answered,0
+N01,6,One value from one database,NIST ISODB,1,0,0,answered,0
+N02,6,One value from one database,NIST ISODB,1,0,0,answered,0
+N12,6,One value from one database,CoRE MOF 2025,1,0,0,answered,0
+N35,6,One value from one database,NIST ISODB,1,0,0,answered,0
+N03,7,"How the release stores values: provenance, units, licences",NIST ISODB,1,0,0,answered,0
+N07,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,0
+N13,7,"How the release stores values: provenance, units, licences",QMOF,1,0,0,answered,0
+N23,7,"How the release stores values: provenance, units, licences","QMOF, CoRE MOF 2019, others",3,1,0,answered,0
+N24,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,0
+N25,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,0
+N26,7,"How the release stores values: provenance, units, licences",ARC-MOF,1,0,0,answered,0
+N31,7,"How the release stores values: provenance, units, licences",QMOF,1,0,0,answered,0
+E01,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,1
+E02,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,1
+E03,7,"How the release stores values: provenance, units, licences",All,5,1,0,pending,0
+E10,7,"How the release stores values: provenance, units, licences",All,5,1,0,answered,1
+G21,8,Checks on the data,All sources,5,1,1,answered,1
+N05,8,Checks on the data,"CoRE MOF 2019, CoRE MOF 2025",2,1,0,answered,0
+N06,8,Checks on the data,CoRE MOF 2025,1,0,0,answered,0
+N14,8,Checks on the data,All,5,1,0,answered,0
+N15,8,Checks on the data,All,5,1,0,answered,0
+G12,9,Questions with no answer in the data,NIST,1,0,1,answered,1
+M08,9,Questions with no answer in the data,SynMOF,1,0,0,answered,0
+M15,9,Questions with no answer in the data,QMOF,1,0,0,answered,0
+M16,9,Questions with no answer in the data,None,0,0,0,answered,0
+N16,9,Questions with no answer in the data,SynMOF,1,0,0,answered,0
+N34,9,Questions with no answer in the data,None,0,0,0,answered,0
+E11,8,Checks on the data,All databases with nets,5,1,0,answered,1

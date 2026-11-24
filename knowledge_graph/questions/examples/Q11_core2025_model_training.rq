@@ -1,0 +1,12 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+# Q11 (question N22). Which dataset was the model behind CoRE MOF 2025's predicted water-stability values trained on?
+# Read from the model derivations (ontology/reference/datasets.ttl, extension part C). Each names the property its
+# values carry (givesProperty, the property name of the release's values), so the model is picked by that property.
+SELECT ?trained_on ?what ?property WHERE {
+  ?d dcterms:identifier "core2025" ; m:usesModelTrainedOn ?up ; prov:qualifiedDerivation ?q .
+  ?q a m:ModelDerivation ; prov:entity ?up ; m:givesProperty ?property ; dcterms:description ?what .
+  ?up dcterms:title ?trained_on .
+  FILTER(?property = "water_stability_probability_prediction")
+}

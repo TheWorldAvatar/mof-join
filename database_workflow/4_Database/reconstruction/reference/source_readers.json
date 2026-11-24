@@ -1,0 +1,67 @@
+{
+  "bio": {
+    "adapter": "bio",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "csd": {
+    "adapter": "csd",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "park": {
+    "adapter": "park",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "nist": {
+    "adapter": "nist",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "boyd": {
+    "adapter": "boyd",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "ws24": {
+    "adapter": "ws24",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "qmof": {
+    "adapter": "qmof",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "mofsimplify": {
+    "adapter": "mofsimplify",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "core2019": {
+    "adapter": "core2019",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "mofxdb": {
+    "adapter": "mofxdb",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "core2025": {
+    "adapter": "core2025",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "arc": {
+    "adapter": "arc",
+    "adapter_version": "1",
+    "options": {}
+  },
+  "synmof": {
+    "adapter": "synmof",
+    "adapter_version": "1",
+    "options": {}
+  }
+}

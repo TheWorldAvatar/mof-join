@@ -1,0 +1,271 @@
+[PrefixDeclaration]
+m: https://www.theworldavatar.com/kg/ontomofs/
+om: http://www.ontology-of-units-of-measure.org/resource/om-2/
+rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+xsd: http://www.w3.org/2001/XMLSchema#
+syn: https://www.theworldavatar.com/kg/OntoSyn/
+bibo: http://purl.org/ontology/bibo/
+ocm: http://www.theworldavatar.com/ontology/ontocape/material/material.owl#
+ocp: http://www.theworldavatar.com/ontology/ontocape/material/phase_system/phase_system.owl#
+ocs: http://www.theworldavatar.com/ontology/ontocape/upper_level/system.owl#
+os: http://www.theworldavatar.com/ontology/ontospecies/OntoSpecies.owl#
+rdfs: http://www.w3.org/2000/01/rdf-schema#
+
+[MappingDeclaration] @collection [[
+mappingId ext_unit_om
+target <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> m:omUnit <{om_unit}> .
+source SELECT md5(symbol) AS unit_id, om_unit FROM mofs_ext.units_om WHERE om_unit IS NOT NULL
+
+mappingId ext_property_canonical_unit
+target <https://www.theworldavatar.com/kg/ontomofs/property/{property}> m:canonicalUnit <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> .
+source SELECT property, md5(canonical_unit) AS unit_id FROM mofs_qa.property_definitions WHERE property IS NOT NULL AND canonical_unit IS NOT NULL
+
+mappingId ext_source_unit
+target <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> a m:Unit ; m:unitSymbol "{symbol}"^^xsd:string .
+source SELECT unit_id, symbol FROM mofs_ext.source_units
+
+mappingId ext_observation_source_unit
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:sourceUnit <https://www.theworldavatar.com/kg/ontomofs/unit/{unit_id}> .
+source SELECT observation_id, md5(raw_unit) AS unit_id FROM lenses.qa_base_observations WHERE raw_unit IS NOT NULL AND raw_unit <> ''
+
+mappingId ext_observation_om_unit
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> om:hasUnit <{om_unit}> .
+source SELECT o.observation_id, u.om_unit FROM lenses.qa_base_observations o JOIN mofs_ext.units_om u ON u.symbol = o.unit WHERE u.om_unit IS NOT NULL
+
+mappingId ext_recovered_om_unit
+target <https://www.theworldavatar.com/kg/ontomofs/recoveredObservation/{observation_id}> om:hasUnit <{om_unit}> .
+source SELECT r.observation_id, u.om_unit FROM lenses.qa_recovered_observations r JOIN mofs_ext.units_om u ON u.symbol = r.unit WHERE u.om_unit IS NOT NULL
+
+mappingId ext_observation_dataset
+target <https://www.theworldavatar.com/kg/ontomofs/observation/{observation_id}> m:fromDataset <https://www.theworldavatar.com/kg/ontomofs/dataset/{source}> .
+source SELECT observation_id, source FROM lenses.qa_base_observations
+
+mappingId ext_recovered_dataset
+target <https://www.theworldavatar.com/kg/ontomofs/recoveredObservation/{observation_id}> m:fromDataset <https://www.theworldavatar.com/kg/ontomofs/dataset/{source}> .
+source SELECT observation_id, source FROM lenses.qa_recovered_observations
+
+mappingId ext_record_dataset
+target <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> m:fromDataset <https://www.theworldavatar.com/kg/ontomofs/dataset/{source}> .
+source SELECT entity_id, source FROM lenses.qa_entries
+
+mappingId ext_release_dataset
+target <https://www.theworldavatar.com/kg/ontomofs/release/{release_id}> m:releaseOf <https://www.theworldavatar.com/kg/ontomofs/dataset/{source}> .
+source SELECT release_id, source FROM mofs_qa.source_releases
+
+mappingId ext_linkers
+target <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/{unit_key}> a m:Linker ; m:smiles "{smiles}"^^xsd:string .
+source SELECT unit_key, smiles FROM mofs_ext.building_units WHERE role = 'linker'
+
+mappingId ext_nodes
+target <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/{unit_key}> a m:Node ; m:smiles "{smiles}"^^xsd:string .
+source SELECT unit_key, smiles FROM mofs_ext.building_units WHERE role = 'node'
+
+mappingId ext_claim_building_unit
+target <https://www.theworldavatar.com/kg/ontomofs/claim/{claim_id}> m:identifiesBuildingUnit <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/{unit_key}> .
+source SELECT claim_id, unit_key FROM mofs_ext.building_unit_claims
+
+mappingId ext_designs
+target <https://www.theworldavatar.com/kg/ontomofs/design/{entity_id}> a m:DesignSpecification ; m:designNet "{net}"^^xsd:string ; m:source "{source}"^^xsd:string . <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> m:hasDesign <https://www.theworldavatar.com/kg/ontomofs/design/{entity_id}> .
+source SELECT entity_id, source, net FROM mofs_ext.designs
+
+mappingId ext_design_functional_groups
+target <https://www.theworldavatar.com/kg/ontomofs/design/{entity_id}> m:designFunctionalGroups "{functional_groups}"^^xsd:string .
+source SELECT entity_id, functional_groups FROM mofs_ext.designs WHERE functional_groups IS NOT NULL
+
+mappingId ext_design_units
+target <https://www.theworldavatar.com/kg/ontomofs/design/{entity_id}> m:designBuildingUnit <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/boyd-woo/{code}> .
+source SELECT entity_id, code FROM mofs_ext.design_units
+
+mappingId ext_design_nodes
+target <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/boyd-woo/{code}> a m:Node ; m:generatorCode "{code}"^^xsd:string .
+source SELECT DISTINCT code FROM mofs_ext.design_units WHERE role = 'node'
+
+mappingId ext_design_linkers
+target <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/boyd-woo/{code}> a m:Linker ; m:generatorCode "{code}"^^xsd:string .
+source SELECT DISTINCT code FROM mofs_ext.design_units WHERE role = 'linker'
+
+mappingId ext_representation_checksum
+target <https://www.theworldavatar.com/kg/ontomofs/representation/{representation_id}> m:sourceSha256 "{source_sha256}"^^xsd:string .
+source SELECT representation_id, source_sha256 FROM mofs_qa.representations WHERE source_sha256 IS NOT NULL
+
+mappingId syn_step
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> syn:hasSynthesisStep <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> . <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:SynthesisStep ; syn:hasOrder "{step_order}"^^xsd:integer ; m:stepOrigin "{origin}"^^xsd:string .
+source SELECT step_id, record_id, step_order, origin FROM mofs_ext.syn_steps
+
+mappingId syn_step_name
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> rdfs:label "{reported_name}"^^xsd:string .
+source SELECT step_id, reported_name FROM mofs_ext.syn_steps WHERE reported_name IS NOT NULL
+
+mappingId syn_step_heatchill
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:HeatChill .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'HeatChill'
+
+mappingId syn_step_stir
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Stir .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Stir'
+
+mappingId syn_step_filter
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Filter .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Filter'
+
+mappingId syn_step_dry
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Dry .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Dry'
+
+mappingId syn_step_dissolve
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Dissolve .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Dissolve'
+
+mappingId syn_step_evaporate
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Evaporate .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Evaporate'
+
+mappingId syn_step_crystallize
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Crystallize .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Crystallize'
+
+mappingId syn_step_sonicate
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Sonicate .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Sonicate'
+
+mappingId syn_step_separate
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> a syn:Separate .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE step_class = 'Separate'
+
+mappingId syn_step_wait
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:isWait "{is_wait}"^^xsd:boolean .
+source SELECT step_id, is_wait FROM mofs_ext.syn_steps WHERE is_wait IS NOT NULL
+
+mappingId syn_step_duration
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasStepDuration <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/duration> . <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/duration> a om:Duration ; om:hasValue <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/duration/value> . <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/duration/value> a om:Measure ; om:hasNumericalValue "{duration_h}"^^xsd:double ; om:hasUnit <http://www.ontology-of-units-of-measure.org/resource/om-2/hour> .
+source SELECT step_id, duration_h FROM mofs_ext.syn_steps WHERE duration_h IS NOT NULL
+
+mappingId syn_step_temperature_value
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> a om:Temperature ; om:hasValue <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature/value> . <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature/value> a om:Measure ; om:hasNumericalValue "{temperature_k}"^^xsd:double ; om:hasUnit <http://www.ontology-of-units-of-measure.org/resource/om-2/kelvin> .
+source SELECT step_id, temperature_k FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL
+
+mappingId syn_step_temperature_heatchill
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasTargetTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class = 'HeatChill'
+
+mappingId syn_step_temperature_stir
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasStirringTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class = 'Stir'
+
+mappingId syn_step_temperature_dry
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasDryingTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class = 'Dry'
+
+mappingId syn_step_temperature_evaporate
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasEvaporationTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class = 'Evaporate'
+
+mappingId syn_step_temperature_crystallize
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasCrystallizationTargetTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class = 'Crystallize'
+
+mappingId syn_step_temperature_other
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> m:stepTemperature <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/temperature> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE temperature_k IS NOT NULL AND step_class NOT IN ('HeatChill', 'Stir', 'Dry', 'Evaporate', 'Crystallize')
+
+mappingId syn_step_pressure_value
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure> a om:Pressure ; om:hasValue <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure/value> . <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure/value> a om:Measure ; om:hasNumericalValue "{pressure_pa}"^^xsd:double ; om:hasUnit <http://www.ontology-of-units-of-measure.org/resource/om-2/pascal> .
+source SELECT step_id, pressure_pa FROM mofs_ext.syn_steps WHERE pressure_pa IS NOT NULL
+
+mappingId syn_step_pressure_dry
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasDryingPressure <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE pressure_pa IS NOT NULL AND step_class = 'Dry'
+
+mappingId syn_step_pressure_evaporate
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> syn:hasEvaporationPressure <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE pressure_pa IS NOT NULL AND step_class = 'Evaporate'
+
+mappingId syn_step_pressure_other
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> m:stepPressure <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}/pressure> .
+source SELECT step_id FROM mofs_ext.syn_steps WHERE pressure_pa IS NOT NULL AND step_class NOT IN ('Dry', 'Evaporate')
+
+mappingId syn_input
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> syn:hasChemicalInput <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}> . <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}> a syn:ChemicalInput ; m:precursorRole "{role}"^^xsd:string ; syn:referencesMaterial <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/material> . <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/material> a ocm:Material ; ocm:thermodynamicBehaviour <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/phase> . <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/phase> a ocp:SinglePhase ; ocs:isComposedOfSubsystem <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/component> . <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/component> a ocp:PhaseComponent ; ocp:representsOccurenceOf <https://www.theworldavatar.com/kg/ontomofs/species/{species_key}> .
+source SELECT input_id, record_id, role, species_key FROM mofs_ext.syn_inputs
+
+mappingId syn_input_formula
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}> m:reportedFormula "{formula}"^^xsd:string .
+source SELECT input_id, formula FROM mofs_ext.syn_inputs WHERE formula IS NOT NULL
+
+mappingId syn_input_smiles
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}> m:reportedSmiles "{smiles}"^^xsd:string .
+source SELECT input_id, smiles FROM mofs_ext.syn_inputs WHERE smiles IS NOT NULL
+
+mappingId syn_species
+target <https://www.theworldavatar.com/kg/ontomofs/species/{species_key}> a os:Species ; rdfs:label "{label}"^^xsd:string .
+source SELECT species_key, label FROM mofs_ext.syn_species
+
+mappingId syn_amount
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisInput/{input_id}/component> ocs:hasProperty <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}> . <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}> a ocp:PhaseComponentConcentration ; om:hasValue <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}/value> . <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}/value> a ocs:ScalarValue ; om:hasNumericalValue "{value}"^^xsd:double ; m:reportedUnit "{unit}"^^xsd:string .
+source SELECT amount_id, input_id, value, unit FROM mofs_ext.syn_amounts
+
+mappingId syn_amount_unit
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}/value> ocs:hasUnitOfMeasure <{om_unit}> .
+source SELECT amount_id, om_unit FROM mofs_ext.syn_amounts WHERE om_unit IS NOT NULL
+
+mappingId syn_yield
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> syn:hasYield <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}/yield> . <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}/yield> a om:AmountOfSubstanceFraction ; om:hasValue <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}/yield/value> . <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}/yield/value> a om:Measure ; om:hasNumericalValue "{yield_percent}"^^xsd:double ; om:hasUnit <http://www.ontology-of-units-of-measure.org/resource/om-2/percent> .
+source SELECT record_id, yield_percent FROM mofs_qa.procedures WHERE yield_percent IS NOT NULL
+
+mappingId syn_document
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> syn:retrievedFrom <https://www.theworldavatar.com/kg/ontomofs/document/{document_key}> .
+source SELECT record_id, document_key FROM mofs_ext.syn_documents
+
+mappingId ext_record_paper
+target <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> m:reportedIn <https://www.theworldavatar.com/kg/ontomofs/document/{document_key}> .
+source SELECT entity_id, document_key FROM mofs_ext.record_papers
+
+mappingId ext_curve_paper
+target <https://www.theworldavatar.com/kg/ontomofs/isotherm/{id}> m:reportedIn <https://www.theworldavatar.com/kg/ontomofs/document/{document_key}> .
+source SELECT id, document_key FROM mofs_ext.curve_papers
+
+mappingId ext_paper
+target <https://www.theworldavatar.com/kg/ontomofs/document/{document_key}> a bibo:Document ; bibo:doi "{doi}"^^xsd:string ; m:publicationYear "{year}"^^xsd:integer .
+source SELECT document_key, doi, year FROM mofs_ext.papers
+
+mappingId syn_step_note
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisStep/{step_id}> m:conditionNote "{condition_note}"^^xsd:string .
+source SELECT step_id, condition_note FROM mofs_ext.syn_steps WHERE condition_note IS NOT NULL
+
+mappingId syn_amount_reported
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}/value> m:reportedValue "{reported_value}"^^xsd:string .
+source SELECT amount_id, reported_value FROM mofs_ext.syn_amounts WHERE reported_value IS NOT NULL
+
+mappingId syn_amount_note
+target <https://www.theworldavatar.com/kg/ontomofs/synthesisAmount/{amount_id}/value> m:valueNote "{note}"^^xsd:string .
+source SELECT amount_id, note FROM mofs_ext.syn_amounts WHERE note IS NOT NULL
+
+mappingId syn_flag_ligand
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:likelyLigandSynthesis "{likely_ligand_synthesis}"^^xsd:boolean .
+source SELECT record_id, likely_ligand_synthesis FROM mofs_ext.syn_procedure_flags WHERE likely_ligand_synthesis IS NOT NULL
+
+mappingId syn_flag_name
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:productNameUsable "{product_name_usable}"^^xsd:boolean .
+source SELECT record_id, product_name_usable FROM mofs_ext.syn_procedure_flags WHERE product_name_usable IS NOT NULL
+
+mappingId syn_flag_disorder
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:synmofDisorder "{synmof_disorder}"^^xsd:string .
+source SELECT record_id, synmof_disorder FROM mofs_ext.syn_procedure_flags WHERE synmof_disorder IS NOT NULL
+
+mappingId syn_metal
+target <https://www.theworldavatar.com/kg/ontomofs/procedure/{record_id}> m:hasProductMetal <https://www.theworldavatar.com/kg/ontomofs/productMetal/{metal_id}> . <https://www.theworldavatar.com/kg/ontomofs/productMetal/{metal_id}> a m:ProductMetal ; m:elementSymbol "{element}"^^xsd:string ; m:metalOrder "{metal_order}"^^xsd:integer .
+source SELECT metal_id, record_id, metal_order, element FROM mofs_ext.syn_metals
+
+mappingId syn_metal_oxidation
+target <https://www.theworldavatar.com/kg/ontomofs/productMetal/{metal_id}> m:oxidationState "{oxidation_state}"^^xsd:integer .
+source SELECT metal_id, oxidation_state FROM mofs_ext.syn_metals WHERE oxidation_state IS NOT NULL
+
+mappingId syn_species_pubchem
+target <https://www.theworldavatar.com/kg/ontomofs/species/{species_key}> m:pubchemCID "{pubchem_cid}"^^xsd:integer ; rdfs:seeAlso <https://pubchem.ncbi.nlm.nih.gov/compound/{pubchem_cid}> .
+source SELECT species_key, pubchem_cid FROM mofs_ext.syn_species WHERE pubchem_cid IS NOT NULL
+
+mappingId ext_failed_topology
+target <https://www.theworldavatar.com/kg/ontomofs/topology/{claim_id}> a m:FailedTopologyAssignment ; m:source "{source}"^^xsd:string ; m:method "{method_key}"^^xsd:string ; m:status "{status}"^^xsd:string ; m:reportedTopology "{reported_topology}"^^xsd:string ; m:aboutFramework <https://www.theworldavatar.com/kg/ontomofs/framework/{framework_id}> ; m:reportedBy <https://www.theworldavatar.com/kg/ontomofs/record/{entity_id}> .
+source SELECT claim_id, source, method_key, status, reported_topology, framework_id, entity_id FROM mofs_ext.failed_topologies
+
+]]

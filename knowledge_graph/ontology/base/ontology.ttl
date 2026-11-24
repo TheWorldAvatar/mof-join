@@ -1,0 +1,164 @@
+@prefix : <https://www.theworldavatar.com/kg/ontomofs/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://www.theworldavatar.com/kg/ontomofs/curated> a owl:Ontology ; owl:versionInfo "framework-1" ; rdfs:comment "PostgreSQL release interface. No owl:sameAs, name keys, refcode-family identity, or mutually exclusive provenance classes are inferred." .
+:Decomposition a owl:Class ; rdfs:label "Decomposition" ; rdfs:comment "One provider or computed assignment of node/linker roles, scoped to its input and method. Not a synthesis recipe or an identity proof." .
+:RepresentationProvenance a owl:Class ; rdfs:label "RepresentationProvenance" ; rdfs:comment "A source assertion about the framework origin and coordinate origin of a representation. Experimental ancestry and optimized coordinates are different facts." .
+:SourceRelease a owl:Class ; rdfs:label "SourceRelease" ; rdfs:comment "A specific dataset snapshot with its recorded redistribution status." .
+:Method a owl:Class ; rdfs:label "Method" ; rdfs:comment "A source-scoped method label. Settings may be incomplete; a shared label alone is not protocol equivalence." .
+:PropertyKind a owl:Class ; rdfs:label "PropertyKind" ; rdfs:comment "A normalized property definition with its unit and semantic review status." .
+:CrystalMetadata a owl:Class ; rdfs:label "CrystalMetadata" ; rdfs:comment "One crystal metadata assertion preserved from a source record." .
+:Framework a owl:Class ; rdfs:label "Framework" ; rdfs:comment "An accepted framework grouping identified by one persistent numerical ID. Distinct source records, coordinate models and observations retain their own identities and context." .
+:SourceRecord a owl:Class ; rdfs:label "SourceRecord" ; rdfs:comment "An accepted entry in a particular source. Several records may describe one framework; some records have no coordinates of their own." .
+:StructuralRepresentation a owl:Class ; rdfs:label "StructuralRepresentation" ; rdfs:comment "A retained coordinate representation. May have experimental, calculated or mixed provenance. Distinct from a source record or a sample." .
+:Observation a owl:Class ; rdfs:label "Observation" ; rdfs:comment "One numerical assertion with source, property, method, units and assignment scope. A framework reference is not an exact sample or coordinate assignment." .
+:Unit a owl:Class ; rdfs:label "Unit" ; rdfs:comment "A unit symbol preserved from the normalized database. The graph does not perform conversions implicitly." .
+:TopologyAssignment a owl:Class ; rdfs:label "TopologyAssignment" ; rdfs:comment "A usable topology claim with its source and method label, reported by the source or computed by MOFid on a retained structure; not necessarily a validated or uniform calculation. A MOFid run gives its single-node net (method ending :single-node) and, only where MOFid reports a different one, its all-node net (method ending :all-node); MOFid reports no all-node net when it equals the single-node net or failed." .
+:ChemicalAssertion a owl:Class ; rdfs:label "ChemicalAssertion" ; rdfs:comment "A provider-reported or computed chemical identifier, SMILES fragment or annotation. Does not imply a complete validated decomposition." .
+:GeometryProfile a owl:Class ; rdfs:label "GeometryProfile" ; rdfs:comment "Pore descriptors from the same source row or explicitly identified reference input and method, with representation when known. Conflicting values are omitted, not averaged." .
+:Isotherm a owl:Class ; rdfs:label "Isotherm" ; rdfs:comment "An adsorption curve, which may be measured, simulated or unresolved. Method records the evidence; source alone does not determine this." .
+:AdsorptionPoint a owl:Class ; rdfs:label "AdsorptionPoint" ; rdfs:comment "One component/total point of an isotherm, with normalized values where conversion was supported." .
+:SynthesisProcedure a owl:Class ; rdfs:label "SynthesisProcedure" ; rdfs:comment "One reported procedure; links may name several candidate products. Procedure count differs from framework count." .
+:StructureRelationship a owl:Class ; rdfs:label "StructureRelationship" ; rdfs:comment "A typed relationship between representations with its original evidence. Similarity does not mean identity." .
+:ReferenceClaim a owl:Class ; rdfs:label "ReferenceClaim" ; rdfs:comment "A source identifier association with an explicit relation, confidence and method. Low-confidence and contains links do not imply framework identity." .
+:ID a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "ID" ; rdfs:comment "Numerical accepted framework grouping ID after reviewed release corrections." .
+:adsorbentKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "adsorbentKey" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:adsorbentName a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "adsorbentName" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:alias a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "alias" ; rdfs:comment "Normalized name for discovery; many frameworks can share one alias." .
+:assertionOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "assertionOrigin" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:assignmentScope a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "assignmentScope" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:basisEvidence a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "basisEvidence" ; rdfs:comment "Whether uptake basis is explicitly reported or inferred from provider reporting." .
+:calculationKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "calculationKey" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:ccdcMaximumPoreDiameter a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "ccdcMaximumPoreDiameter" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:chargeModel a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "chargeModel" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:claimValue a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "claimValue" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:componentMoleFraction a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "componentMoleFraction" ; rdfs:comment "Reported gas partial pressure divided by total mixture pressure." .
+:composition a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "composition" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:confidence a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "confidence" ; rdfs:comment "Recorded confidence of a reference association; low confidence is not an accepted framework link." .
+:context a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "context" ; rdfs:comment "Preserved JSON evidence. Structured graph properties expose selected fields; JSON is not a substitute for modeling additional questions." .
+:contextRequirements a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "contextRequirements" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:curveId a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "curveId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:dimensionStatus a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "dimensionStatus" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:doi a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "doi" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:durationH a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "durationH" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:element a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "element" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:evidenceKind a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "evidenceKind" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:experimentalEvidence a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "experimentalEvidence" ; rdfs:comment "At least one retained experimental-ancestry assertion. A computed structure of this framework is still computed." .
+:externalId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "externalId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:field a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "field" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:frameworkOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "frameworkOrigin" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:gas a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "gas" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:hydrogenPolicy a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "hydrogenPolicy" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:hypotheticalEvidence a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "hypotheticalEvidence" ; rdfs:comment "At least one hypothetical-ancestry assertion; may coexist with experimental evidence." .
+:identifier a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "identifier" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:interpretedContext a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "interpretedContext" ; rdfs:comment "Verified condition interpretation with evidence; original source context is preserved separately." .
+:lcd a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "lcd" ; rdfs:comment "Largest cavity diameter, angstrom." .
+:lfpd a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "lfpd" ; rdfs:comment "Largest free-path cavity diameter, angstrom." .
+:linkKind a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "linkKind" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:method a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "method" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:methodComplete a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "methodComplete" ; rdfs:comment "False means the method label is not a fully specified reproducible protocol." .
+:mixture a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "mixture" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:name a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "name" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:namespace a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "namespace" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:nativeKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "nativeKey" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:normalizationRule a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "normalizationRule" ; rdfs:comment "Explicit rule used for normalized point values; raw values and units remain available." .
+:observationId a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "observationId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:observationKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "observationKey" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:originCategory a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "originCategory" ; rdfs:comment "Combined provenance evidence for an accepted framework group; not a mutually exclusive experimental classification." .
+:pld a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "pld" ; rdfs:comment "Pore-limiting diameter, angstrom. Geometry profile, not a preferred value for the framework." .
+:pointId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "pointId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:poreVolume a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "poreVolume" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:pressurePa a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "pressurePa" ; rdfs:comment "Pressure in pascals; pressureRole distinguishes partial/total/unspecified where known." .
+:pressureRole a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "pressureRole" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:pressureUnit a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "pressureUnit" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:procedureId a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "procedureId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:productName a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "productName" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:profileId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "profileId" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:property a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "property" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:providerCollectionMember a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "providerCollectionMember" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:quality a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "quality" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:qualityFlags a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "qualityFlags" ; rdfs:comment "Source and interpretation flags retained for inspection; these do not automatically remove a procedure." .
+:rawPressure a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "rawPressure" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:rawUptake a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "rawUptake" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:rdkitSanitizes a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "rdkitSanitizes" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:redistributionStatus a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "redistributionStatus" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:reportedCategory a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "reportedCategory" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:representationOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "representationOrigin" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:scenario a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "scenario" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:semanticStatus a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "semanticStatus" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:siteCount a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "siteCount" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:smilesParses a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "smilesParses" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:snapshot a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "snapshot" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:solvents a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "solvents" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:source a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "source" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:sourceRecordKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "sourceRecordKey" ; rdfs:comment "Stable extracted row key preserved from the source dataset." .
+:sourceRow a owl:DatatypeProperty ; rdfs:range xsd:long ; rdfs:label "sourceRow" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:sourceVariant a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "sourceVariant" ; rdfs:comment "The source table variant, such as SynMOF A, M or Me; variants are not assumed to be independent experiments." .
+:spaceGroupNumber a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "spaceGroupNumber" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:species a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "species" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:status a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "status" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:subjectKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "subjectKey" ; rdfs:comment "Original source key to which this reference claim applies." .
+:surfaceArea a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "surfaceArea" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:targetRefcode a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "targetRefcode" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:targetScope a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "targetScope" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:temperatureK a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "temperatureK" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:topology a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "topology" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:totalPressurePa a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "totalPressurePa" ; rdfs:comment "Total pressure of all reported gas components in pascals." .
+:unitSymbol a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "unitSymbol" ; rdfs:comment "Preserved normalized unit text. Probability, ordinal scale and physical units are not interchangeable." .
+:uptakeBasis a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "uptakeBasis" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:uptakeMmolG a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "uptakeMmolG" ; rdfs:comment "Normalized uptake in mmol/g, numerically mol/kg; basis must be checked separately." .
+:uptakeUnit a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "uptakeUnit" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:value a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "value" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:voidFraction a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "voidFraction" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:yieldPercent a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "yieldPercent" ; rdfs:comment "Explicit database field; see the query contract and mapping for scope." .
+:aboutFramework a owl:ObjectProperty ; rdfs:label "aboutFramework" ; rdfs:comment "The framework associated with this assertion; inspect assignmentScope before treating it as a value for a specific structure or sample." .
+:associatedFramework a owl:ObjectProperty ; rdfs:label "associatedFramework" ; rdfs:comment "Reported or reference-associated framework. Inspect the separate link node for route or scope; not an exact sample identity." .
+:associatedRepresentation a owl:ObjectProperty ; rdfs:label "associatedRepresentation" ; rdfs:comment "Representation linked in the database. Does not independently prove that the calculation used exactly those coordinates." .
+:describesRepresentation a owl:ObjectProperty ; rdfs:label "describesRepresentation" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:fragmentOfRepresentation a owl:ObjectProperty ; rdfs:label "fragmentOfRepresentation" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:fromRelease a owl:ObjectProperty ; rdfs:label "fromRelease" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:hasReferenceClaim a owl:ObjectProperty ; rdfs:label "hasReferenceClaim" ; rdfs:comment "Points to an identifier claim with its confidence and relation; not an assertion of structural identity." .
+:linkedCurve a owl:ObjectProperty ; rdfs:label "linkedCurve" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:linkedProcedure a owl:ObjectProperty ; rdfs:label "linkedProcedure" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:linksFrom a owl:ObjectProperty ; rdfs:label "linksFrom" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:linksTo a owl:ObjectProperty ; rdfs:label "linksTo" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:ofProperty a owl:ObjectProperty ; rdfs:label "ofProperty" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:partOfDecomposition a owl:ObjectProperty ; rdfs:label "partOfDecomposition" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:pointOf a owl:ObjectProperty ; rdfs:label "pointOf" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:recordOf a owl:ObjectProperty ; rdfs:label "recordOf" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:reportedBy a owl:ObjectProperty ; rdfs:label "reportedBy" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:representationOf a owl:ObjectProperty ; rdfs:label "representationOf" ; rdfs:comment "Associates a retained coordinate representation with its corrected framework group." .
+:unit a owl:ObjectProperty ; rdfs:label "unit" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:usedMethod a owl:ObjectProperty ; rdfs:label "usedMethod" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+:usesRepresentation a owl:ObjectProperty ; rdfs:label "usesRepresentation" ; rdfs:comment "Explicit database relationship; no equivalence is inferred." .
+
+:FrameworkAssertion a owl:Class ; rdfs:comment "An assertion associated with a framework; not automatically an exact sample-level fact." .
+:SourceAssertion a owl:Class ; rdfs:subClassOf :FrameworkAssertion .
+:AssociationEvidence a owl:Class .
+:Observation rdfs:subClassOf :SourceAssertion .
+:TopologyAssignment rdfs:subClassOf :SourceAssertion .
+:ChemicalAssertion rdfs:subClassOf :SourceAssertion .
+:GeometryProfile rdfs:subClassOf :SourceAssertion .
+:CrystalMetadata rdfs:subClassOf :SourceAssertion .
+:partOfDecomposition rdfs:domain :ChemicalAssertion ; rdfs:range :Decomposition .
+:fragmentOfRepresentation rdfs:domain :ChemicalAssertion ; rdfs:range :StructuralRepresentation .
+:usesRepresentation rdfs:domain :Decomposition ; rdfs:range :StructuralRepresentation .
+:describesRepresentation rdfs:domain :RepresentationProvenance ; rdfs:range :StructuralRepresentation .
+:recordOf rdfs:domain :SourceRecord ; rdfs:range :Framework .
+:representationOf rdfs:domain :StructuralRepresentation ; rdfs:range :Framework .
+:aboutFramework rdfs:domain :FrameworkAssertion ; rdfs:range :Framework .
+:reportedBy rdfs:domain :SourceAssertion ; rdfs:range :SourceRecord .
+:associatedRepresentation rdfs:domain :Observation ; rdfs:range :StructuralRepresentation .
+:usedMethod rdfs:domain :Observation ; rdfs:range :Method .
+:ofProperty rdfs:domain :Observation ; rdfs:range :PropertyKind .
+:fromRelease rdfs:domain :Observation ; rdfs:range :SourceRelease .
+:unit rdfs:domain :Observation ; rdfs:range :Unit .
+:pointOf rdfs:domain :AdsorptionPoint ; rdfs:range :Isotherm .
+:linksFrom rdfs:domain :StructureRelationship ; rdfs:range :StructuralRepresentation .
+:linksTo rdfs:domain :StructureRelationship ; rdfs:range :StructuralRepresentation .
+:linkedCurve rdfs:domain :AssociationEvidence ; rdfs:range :Isotherm .
+:linkedProcedure rdfs:domain :AssociationEvidence ; rdfs:range :SynthesisProcedure .
+:associatedFramework rdfs:range :Framework .
+:ID rdfs:domain :Framework .
+:alias rdfs:domain :Framework .

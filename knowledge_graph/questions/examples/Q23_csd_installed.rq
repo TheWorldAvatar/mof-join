@@ -1,0 +1,5 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q23 (question M14). Can this install answer a question that only the CSD can answer? Only if the CSD is installed:
+# the number of CSD records here. On an install without the CSD this is 0, and the answer to such a question is that
+# the CSD is not installed, not an empty result.
+SELECT (COUNT(?r) AS ?csd_records) WHERE { ?r a m:SourceRecord ; m:source "csd" }

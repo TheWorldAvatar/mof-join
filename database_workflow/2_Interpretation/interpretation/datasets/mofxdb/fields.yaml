@@ -1,0 +1,50 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: mofxdb
+version: 1
+record_type: source_record
+identifiers:
+- field: id
+  scheme: mofxdb_id
+- field: name
+  scheme: source_name
+  normalize: cif_suffix
+- field: name
+  scheme: csd_refcode
+  normalize: refcode_prefix
+properties:
+- field: pld
+  property: pore_limiting_diameter
+  unit: angstrom
+  minimum: 0
+  context:
+    method: MOFX-DB provider
+  include_table: true
+- field: lcd
+  property: largest_cavity_diameter
+  unit: angstrom
+  minimum: 0
+  context:
+    method: MOFX-DB provider
+  include_table: true
+- field: surface_area_m2g
+  property: accessible_surface_area_gravimetric
+  unit: m^2/g
+  minimum: 0
+  context:
+    method: MOFX-DB provider
+  include_table: true
+- field: surface_area_m2cm3
+  property: accessible_surface_area_volumetric
+  unit: m^2/cm^3
+  minimum: 0
+  context:
+    method: MOFX-DB provider
+  include_table: true
+- field: void_fraction
+  property: void_fraction
+  unit: '1'
+  minimum: 0
+  context:
+    method: MOFX-DB provider
+  include_table: true

@@ -1,0 +1,27 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q26. The isoreticular series of MOF-5: frameworks with MOF-5's net and node, counted per linker. MOF-5's MOFid is
+# [O-]C(=O)c1ccc(cc1)C(=O)[O-].[Zn][O]([Zn])([Zn])[Zn] MOFid-v1.pcu.cat0 (Bucior et al., Cryst. Growth Des. 2019),
+# so the node is [Zn][O]([Zn])([Zn])[Zn] and the net pcu (single-node). Net, node and linker come from the MOFid run
+# on the structure, so the comparison holds across datasets. "Isoreticular" is asked here, not stored: a framework
+# with a further linker also counts, and a linker written two ways counts twice (exact SMILES text). Rows with
+# experimental evidence come first; the rest of the series is mostly hypothetical structures. Net and node are
+# named rather than read from MOF-5's records so that the database can size this large family (about 95,000
+# frameworks) and read each table once. The SQL form is beside it.
+SELECT ?net ?node ?linker (COUNT(?m) AS ?frameworks) (SUM(IF(?experimental, 1, 0)) AS ?with_experimental_evidence) WHERE {
+  { SELECT DISTINCT ?linkerUnit ?m WHERE {
+      ?c1 m:identifiesBuildingUnit <https://www.theworldavatar.com/kg/ontomofs/buildingUnit/d883b4e17af413f4f73d795d771e28ac> ;
+          m:method ?method ; m:aboutFramework ?m .
+      FILTER(STRSTARTS(?method, "MOFid:"))
+      ?t m:aboutFramework ?m ; m:topology "pcu" ; m:method ?netMethod .
+      FILTER(?netMethod = CONCAT(?method, ":single-node"))
+      ?c2 m:aboutFramework ?m ; m:method ?method ; m:identifiesBuildingUnit ?linkerUnit .
+      ?linkerUnit a m:Linker .
+  } }
+  ?m m:experimentalEvidence ?experimental .
+  ?linkerUnit m:smiles ?linker .
+  BIND("pcu" AS ?net)
+  BIND("[Zn][O]([Zn])([Zn])[Zn]" AS ?node)
+}
+GROUP BY ?net ?node ?linker
+ORDER BY DESC(?with_experimental_evidence) DESC(?frameworks) ?linker
+LIMIT 25

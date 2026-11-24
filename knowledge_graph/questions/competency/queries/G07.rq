@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?m m:experimentalEvidence true. ?n a m:ChemicalAssertion;m:aboutFramework ?m;m:partOfDecomposition ?d;m:namespace "smiles:nodes";m:claimValue ?node. ?l a m:ChemicalAssertion;m:partOfDecomposition ?d;m:namespace "smiles:linkers";m:claimValue ?linker. FILTER(CONTAINS(?node,"[Zr") && (CONTAINS(?linker,"C(=O)O") || CONTAINS(?linker,"C(=O)[O-]")))}

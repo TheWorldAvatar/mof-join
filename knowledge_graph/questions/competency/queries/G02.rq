@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?m a m:Framework;m:experimentalEvidence true;m:element "Cu"}

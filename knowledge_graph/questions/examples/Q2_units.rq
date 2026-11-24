@@ -1,0 +1,12 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
+# Q2. Which unit does each dataset use for each property, as stored and as a standard OM unit?
+# A row with no omUnit is a stored unit text that has no OM unit yet (add it to units_om.csv, or leave it
+# empty on purpose, as for stability classes). A property that shows two different OM units needs a
+# conversion before its values are compared across datasets.
+SELECT ?property ?dataset ?symbol ?omUnit (COUNT(?o) AS ?values) WHERE {
+  ?o m:property ?property ; m:source ?dataset ; m:unitSymbol ?symbol .
+  OPTIONAL { ?o om:hasUnit ?omUnit }
+}
+GROUP BY ?property ?dataset ?symbol ?omUnit
+ORDER BY ?property ?dataset

@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT DISTINCT ?source ?field ?spacegroup WHERE {?m m:alias "dut-67". ?r a m:CrystalMetadata;m:aboutFramework ?m;m:source ?source;m:field ?field;m:claimValue ?spacegroup}

@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT (COUNT(DISTINCT ?c) AS ?eligible_curves) (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?c a m:Isotherm;m:associatedFramework ?m;m:source "nist";m:gas ?gas;m:method "source_reported_experiment";m:temperatureK ?t;m:uptakeBasis ?basis. FILTER(?gas="CO2" && ?t>=293 && ?t<=303 && ?basis IN ("absolute","excess")) FILTER EXISTS {?o a m:Observation;m:aboutFramework ?m;m:source "arc";m:gas "CO2";m:temperatureK ?st;m:pressurePa ?sp;m:mixture false;m:uptakeBasis ?basis. FILTER(?st>=293 && ?st<=303 && ?sp=15000)}}

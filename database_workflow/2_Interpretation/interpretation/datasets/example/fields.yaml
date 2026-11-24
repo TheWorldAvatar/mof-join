@@ -1,0 +1,18 @@
+# Change the dataset ID and field names to match your extraction.
+schema_version: 1
+dataset: example
+version: 1
+record_type: structure_property_record
+identifiers:
+- field: REFCODE
+  scheme: csd_refcode
+structures:
+- field: cif_file
+properties:
+- field: density
+  property: crystal_density
+  unit: g/cm^3
+  minimum: 0
+  context:
+    subject: source_structure_record
+    method: provider_reported

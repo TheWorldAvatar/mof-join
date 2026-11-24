@@ -1,0 +1,1 @@
+SELECT source,method,count(*) n,avg(pld) mean,avg(pld*pld)-avg(pld)*avg(pld) variance FROM mofs_qa.geometry WHERE framework_id IN (SELECT framework_id FROM mofs_qa.names WHERE alias='uio-66') AND pld>=0 GROUP BY source,method

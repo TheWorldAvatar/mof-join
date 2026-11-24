@@ -1,0 +1,76 @@
+cid,title,formula,smiles
+174,Ethylene Glycol,C2H6O2,C(CO)O
+176,Acetic Acid,C2H4O2,CC(=O)O
+180,Acetone,C3H6O,CC(=O)C
+222,Ammonia,H3N,N
+241,Benzene,C6H6,C1=CC=CC=C1
+243,Benzoic Acid,C7H6O2,C1=CC=C(C=C1)C(=O)O
+263,1-Butanol,C4H10O,CCCCO
+284,Formic Acid,CH2O2,C(=O)O
+311,Citric Acid,C6H8O7,C(C(=O)O)C(CC(=O)O)(C(=O)O)O
+313,Hydrochloric Acid,ClH,Cl
+428,"1,3-Propanediamine",C3H10N2,C(CN)CN
+679,Dimethyl Sulfoxide,C2H6OS,CS(=O)C
+700,Ethanolamine,C2H7NO,C(CO)N
+702,Ethanol,C2H6O,CCO
+784,Hydrogen Peroxide,H2O2,OO
+887,Methanol,CH4O,CO
+944,Nitric Acid,HNO3,[N+](=O)(O)[O-]
+949,"N,N-Dimethylaniline",C8H11N,CN(C)C1=CC=CC=C1
+962,Water,H2O,O
+971,Oxalic Acid,C2H2O4,C(=O)(C(=O)O)O
+1004,Phosphoric Acid,H3O4P,OP(=O)(O)O
+1049,Pyridine,C5H5N,C1=CC=NC=C1
+1118,Sulfuric Acid,H2O4S,OS(=O)(=O)O
+1140,Toluene,C7H8,CC1=CC=CC=C1
+1176,Urea,CH4N2O,C(=O)(N)N
+1318,"1,10-Phenanthroline",C12H8N2,C1=CC2=C(C3=C(C=CC=N3)C=C2)N=C1
+3301,Ethylenediamine,C2H8N2,C(CN)N
+3776,Isopropanol,C3H8O,CC(C)O
+3939,Lithium Hydroxide,HLiO,[Li+].[OH-]
+4837,Piperazine,C4H10N2,C1CNCCN1
+4875,Potassium Iodide,IK,[K+].[I-]
+6212,Chloroform,CHCl3,C(Cl)(Cl)Cl
+6228,Dimethylformamide,C3H7NO,CN(C)C=O
+6342,Acetonitrile,C2H3N,CC#N
+6344,Dichloromethane,CH2Cl2,C(Cl)Cl
+6417,Pivalic acid,C5H10O2,CC(C)(C)C(=O)O
+6560,Isobutanol,C4H10O,CC(C)CO
+7237,O-Xylene,C8H10,CC1=CC=CC=C1C
+7293,"N,N'-Dimethylurea",C3H8N2O,CNC(=O)NC
+7896,"1,3-Butanediol",C4H10O2,CC(CCO)O
+7912,Diisopropylamine,C6H15N,CC(C)NC(C)C
+7964,Chlorobenzene,C6H5Cl,C1=CC=C(C=C1)Cl
+7966,Cyclohexanol,C6H12O,C1CCC(CC1)O
+8028,Tetrahydrofuran,C4H8O,C1CCOC1
+8076,Glycol monoethyl ether,C4H10O2,CCOCCO
+8113,Diethanolamine,C4H11NO2,C(CO)NCCO
+8148,Dibutylamine,C8H19N,CCCCNCCCC
+8302,Hexafluoropropylene,C3F6,C(=C(F)F)(C(F)(F)F)F
+8471,Triethylamine,C6H15N,CCN(CC)CC
+9261,Pyrazine,C4H4N2,C1=CN=CC=N1
+10340,Sodium Carbonate,CNa2O3,C(=O)([O-])[O-].[Na+].[Na+]
+12051,Diethylformamide,C5H11NO,CCN(CC)C=O
+13387,N-methyl-2-pyrrolidone,C5H9NO,CN1CCCC1=O
+14797,Potassium Hydroxide,HKO,[OH-].[K+]
+14798,Sodium Hydroxide,HNaO,[OH-].[Na+]
+14917,Hydrofluoric Acid,FH,F
+14923,Ammonium Hydroxide,H5NO,[NH4+].[OH-]
+22129,2-Amino-1-butanol,C4H11NO,CCC(CO)N
+24247,Perchloric Acid,ClHO4,OCl(=O)(=O)=O
+25516,Ammonium fluoride,FH4N,[NH4+].[F-]
+28118,Tetrafluoroboric acid,BF4H,[H+].[B-](F)(F)(F)F
+31254,N-Methylformamide,C2H5NO,CNC=O
+31275,"1,4-Dioxane",C4H8O2,C1COCCO1
+31374,Dimethylacetamide,C4H9NO,CC(=O)N(C)C
+60966,Tetramethylammonium hydroxide,C4H13NO,C[N+](C)(C)C.[OH-]
+73706,Hexafluoroacetylacetone,C5H2F6O2,C(C(=O)C(F)(F)F)C(=O)C(F)(F)F
+81646,"2(1H)-Pyrimidinone, tetrahydro-1,3-dimethyl-",C6H12N2O,CN1CCCN(C1=O)C
+114931,Perboric acid,BHO3,B(=O)OO
+168937,"Lithium hydroxide, monohydrate",H3LiO2,[Li+].O.[OH-]
+516892,Sodium Bicarbonate,CHNaO3,C(=O)(O)[O-].[Na+]
+517045,Sodium Acetate,C2H3NaO2,CC(=O)[O-].[Na+]
+2723922,Sodium ethoxide,C2H5NaO,CC[O-].[Na+]
+3084169,"Cyclohexaneacetic acid, 4-[4-[6-(aminocarbonyl)-3,5-dimethyl-2-pyrazinyl]phenyl]-, trans-",H2O3P+,O[P+](=O)O
+10942334,Sodium Methoxide,CH3NaO,C[O-].[Na+]
+23665404,Sodium Acetate Trihydrate,C2H9NaO5,CC(=O)[O-].O.O.O.[Na+]

@@ -1,0 +1,158 @@
+{
+  "release": "20261021",
+  "scope": "Frozen base plus automatic acceptance rules, recovered properties, source context and typed relationship evidence; no fresh source parsing or identity recomputation.",
+  "artifacts": [
+    {
+      "path": "4_Database/inputs/registry/material_ids.jsonl.gz",
+      "bytes": 17990760,
+      "sha256": "e8ba3c6d0548ea88456d750e95f24b48cb8656be9ea0380af5b655b6719accdf",
+      "role": "Complete persistent numerical ID registry, including reservations unused in the release",
+      "rows": 947930,
+      "source_query": "select mof_id,material_key,first_release from identifiers order by mof_id"
+    },
+    {
+      "path": "4_Database/inputs/evidence/entries.jsonl.gz",
+      "bytes": 41355306,
+      "sha256": "cb2803a6ac654c030bebb1316f1097a879053c381698a6f8e3bc82c6cd03b1d1",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1471546,
+      "source_query": "select * from entries"
+    },
+    {
+      "path": "4_Database/inputs/evidence/accepted_entries.jsonl.gz",
+      "bytes": 30828304,
+      "sha256": "25ea48a980ebafb0e363a5212491fcac253fcf29b62b7f3d1d201beb119bf200",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1471418,
+      "source_query": "select * from accepted_entries"
+    },
+    {
+      "path": "4_Database/inputs/evidence/entry_links.jsonl.gz",
+      "bytes": 36410193,
+      "sha256": "9065a306218e7f385c1b29d4082576e9c22f6a721a4a985a3b23bf2b8e04df34",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1682864,
+      "source_query": "select * from entry_links"
+    },
+    {
+      "path": "4_Database/inputs/evidence/identifiers.jsonl.gz",
+      "bytes": 22305298,
+      "sha256": "037da56bf7a4d251b5bb6691b3e1c3a2ea327b8e9be14e58d3c78ac840868fc9",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1048924,
+      "source_query": "select * from identifiers"
+    },
+    {
+      "path": "4_Database/inputs/evidence/names.jsonl.gz",
+      "bytes": 148083,
+      "sha256": "42532863ea073805cfb641b1947d86d4071d8228126c6e8de0eec4e9a719cbb9",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 3482,
+      "source_query": "select * from names"
+    },
+    {
+      "path": "4_Database/inputs/evidence/representation_links.jsonl.gz",
+      "bytes": 130835689,
+      "sha256": "d5e6d676a6e5175d3c6d1c8b08a3fac305669d0d42a7800b3352a966c48b776d",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1030214,
+      "source_query": "select representation_id,material_key,mof_id,chemical_group,quality,hydrogen_policy,dimension_status,source_sha256,raw_locator from representations"
+    },
+    {
+      "path": "4_Database/inputs/evidence/representation_provenance.jsonl.gz",
+      "bytes": 84247742,
+      "sha256": "4c29fdcb87d76f24504275db9643d3ddba6d0b3c86a4c384d738dfed6dad299f",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1388491,
+      "source_query": "select * from representation_provenance"
+    },
+    {
+      "path": "4_Database/inputs/evidence/observation_links.jsonl.gz",
+      "bytes": 239284260,
+      "sha256": "386a7a6f834a4a73864b1d61f6f8300f0e7902296a6e269a45a99c3410aa9c1b",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 19665094,
+      "source_query": "select observation_id,entity_id,record_id,mof_id,representation_id,assignment_scope,origin,field,rule_id from observations"
+    },
+    {
+      "path": "4_Database/inputs/evidence/curve_links.jsonl.gz",
+      "bytes": 4473360,
+      "sha256": "4963f873af8b6c21d2516144a57ab40a58491bd5acbc10c8ba73692c5780350d",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 988466,
+      "source_query": "select * from curve_links"
+    },
+    {
+      "path": "4_Database/inputs/evidence/procedure_links.jsonl.gz",
+      "bytes": 31758,
+      "sha256": "fa4e00bd3a9fa6b1554f5d22a1e556583bf8de55d3bf7d0a5d02f579726387b3",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 3584,
+      "source_query": "select * from procedure_links"
+    },
+    {
+      "path": "4_Database/inputs/evidence/record_links.jsonl.gz",
+      "bytes": 94507520,
+      "sha256": "0b2a8dbbb5dae0c69dad9ce12e900f44f53cc82ee31bf06d200a2bdfbf060af1",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 6140012,
+      "source_query": "select * from record_links"
+    },
+    {
+      "path": "4_Database/inputs/evidence/structural_relationships.jsonl.gz",
+      "bytes": 198473,
+      "sha256": "1acc5d47d61460b3a74a3fe304e58f29343cc618f565e8fa06bdc558979bd543",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 1256,
+      "source_query": "select * from structural_relationships"
+    },
+    {
+      "path": "4_Database/inputs/evidence/prior_structural_relationships.jsonl.gz",
+      "bytes": 11121999,
+      "sha256": "8952c74daa4c35089955e58bc97a4a3595c0482c6eda40555b4e4e0dd358c603",
+      "role": "Frozen release links/assignments; not a fresh identity calculation",
+      "rows": 193203,
+      "source_query": "select * from prior_structural_relationships"
+    },
+    {
+      "path": "4_Database/inputs/release/mofs.postgresql.sql.gz",
+      "bytes": 7055365864,
+      "sha256": "aefff457a6792e9804e01df66619c339bc5e46c762963ec7a10b4d3900e74fb7",
+      "role": "Complete current PostgreSQL schema/data, independent of earlier working folders"
+    },
+    {
+      "path": "4_Database/inputs/evidence/query_expected.json.gz",
+      "bytes": 8900,
+      "sha256": "96f67cc4e7a71dc919d71a9a17d97a2909c8c6514f580ab68ab8ea69bbb38690",
+      "role": "Frozen reference query answers; source data, excluded from Git"
+    },
+    {
+      "path": "4_Database/inputs/release/source_data.postgresql.sql.gz",
+      "bytes": 111979,
+      "sha256": "73317e1b2fdf67f7a51770a6cb73acd220a347e5e520e1b06bcec168de119085",
+      "role": "Repaired CoRE 2019 topology source table and ingestion provenance",
+      "rows": 10024
+    },
+    {
+      "path": "4_Database/inputs/release/recovered.postgresql.sql.gz",
+      "bytes": 515939564,
+      "sha256": "9a5df6eb65dc8a162757d2fa971da58c279d9389d0ab7c4b52d57e0b974e8cb7",
+      "role": "Recovered stored CSD pore properties, saved MOFid fragments, provenance and combined query views"
+    },
+    {
+      "path": "4_Database/inputs/release/arc_auxiliary.postgresql.sql.gz",
+      "bytes": 1236894023,
+      "sha256": "40821ce524ef842fa1e24c1b744a76d7985617499c92c98f260631c807b11b43",
+      "role": "Omitted linked ARC process records and exact-filename supporting rows for accepted entries",
+      "rows": 3930970
+    },
+    {
+      "path": "4_Database/inputs/evidence/source_relationships.jsonl.gz",
+      "bytes": 9187300,
+      "sha256": "0ed847a790ff546f198bb17ff263e8756dac92e5b9fb12178a4d18360fb97bdf",
+      "role": "Typed source relationships, retained candidates/conflicts, exact structure bindings and campaign provenance",
+      "rows": 16114
+    }
+  ],
+  "revision": "20261103-relationships-v1"
+}

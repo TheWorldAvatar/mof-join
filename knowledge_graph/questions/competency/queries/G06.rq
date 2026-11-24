@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?source ?method (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {?m m:experimentalEvidence true. ?o a m:Observation;m:aboutFramework ?m;m:source ?source;m:method ?method;m:property "accessible_surface_area_gravimetric";m:unitSymbol "m^2/g";m:value ?v. FILTER(?source IN ("core2019","core2025") && ?v>=2500)} GROUP BY ?source ?method

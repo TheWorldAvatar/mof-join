@@ -1,0 +1,21 @@
+# Existing local runtime and private connection files.
+/output/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.pgpass
+pg_service.conf
+
+# twa-mof-join: outputs, dumps and connection files stay local
+results/
+**/results/
+*.dump
+**/ontop.properties
+**/csd/out/
+**/crystalnets_pilot/work*/
+**/crystalnets_pilot/nets_*.csv
+__pycache__/

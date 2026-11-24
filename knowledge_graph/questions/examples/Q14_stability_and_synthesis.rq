@@ -1,0 +1,13 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q14 (question L26). How many frameworks have a measured water-stability label (WS24), a measured decomposition
+# temperature (MOFSimplify, from papers) and a SynMOF synthesis procedure? Counts after each condition.
+SELECT ?step (COUNT(DISTINCT ?m) AS ?frameworks) WHERE {
+  ?w a m:Observation ; m:aboutFramework ?m ; m:property "water_stability_ordinal" .
+  ?t a m:Observation ; m:aboutFramework ?m ; m:property "thermal_stability_observation" .
+  { BIND("1. a measured water label and a measured decomposition temperature" AS ?step) }
+  UNION
+  { ?p a m:SynthesisProcedure ; m:source "synmof" ; m:associatedFramework ?m .
+    BIND("2. and a SynMOF procedure" AS ?step) }
+}
+GROUP BY ?step
+ORDER BY ?step

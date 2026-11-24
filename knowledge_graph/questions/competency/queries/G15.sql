@@ -1,0 +1,1 @@
+SELECT count(DISTINCT record_id) procedures,count(DISTINCT doi) papers FROM mofs_qa.procedures WHERE source='park' AND temperature_k BETWEEN 293.15 AND 373.15 AND lower(solvents) ~ '(^|[^a-z0-9])(water|h2o)([^a-z0-9]|$)' AND NOT lower(solvents) ~ '(^|[^a-z])(dmf|def|dma|dmac|nmp)([^a-z]|$)|formamide|acetamide|pyrrolidone'

@@ -1,0 +1,18 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+# Q13 (question A5). Which hypothetical frameworks have the highest simulated CO2 uptake from a CO2/N2
+# post-combustion mixture (the scenarios of G16), among structures with pores open to CO2? Open: every pore limiting
+# diameter (largest free sphere) that the same record gives is at least 3.3 Å, the kinetic diameter of CO2. A grand
+# canonical simulation also fills pockets that CO2 cannot reach unless they are blocked, so a closed structure can
+# show a high uptake. Top 20.
+SELECT ?source ?structure (MAX(?v) AS ?uptake_mmol_g) (MIN(?pld) AS ?pld_angstrom) WHERE {
+  ?o a m:Observation ; m:scenario ?s ; m:unitSymbol "mmol/g" ; m:value ?v ; m:source ?source ;
+     m:aboutFramework ?m ; m:reportedBy ?r .
+  FILTER(?s IN ("boyd_CO2_N2_provider_mixture", "arc_CO2_N2_post_comb_vsa_adsorption"))
+  ?m m:originCategory "hypothetical_evidence" .
+  ?g a m:GeometryProfile ; m:reportedBy ?r ; m:pld ?pld .
+  ?r m:nativeKey ?structure .
+}
+GROUP BY ?source ?structure
+HAVING (MIN(?pld) >= 3.3)
+ORDER BY DESC(?uptake_mmol_g)
+LIMIT 20

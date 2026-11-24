@@ -1,0 +1,26 @@
+# Basic field meanings. Complex value checks are in the accompanying rules.py.
+schema_version: 1
+dataset: arc
+version: 1
+record_type: source_record
+identifiers:
+- field: filename
+  scheme: source_name
+  normalize: cif_suffix
+  when:
+    not_locator: all_topology_lists.csv
+- field: Filename
+  scheme: source_name
+  normalize: cif_suffix
+  when:
+    not_locator: all_topology_lists.csv
+- field: Structure_Name
+  scheme: source_name
+  normalize: cif_suffix
+  when:
+    not_locator: all_topology_lists.csv
+- field: Name
+  scheme: source_name
+  normalize: cif_suffix
+  when:
+    locator: all_topology_lists.csv

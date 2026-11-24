@@ -1,0 +1,1 @@
+SELECT o.source,o.method,count(DISTINCT o.framework_id) frameworks FROM mofs_qa.observations o JOIN mofs_qa.frameworks m USING(framework_id) WHERE m.experimental_evidence AND o.source IN ('core2019','core2025') AND o.property='accessible_surface_area_gravimetric' AND o.unit='m^2/g' AND o.value>=2500 GROUP BY o.source,o.method

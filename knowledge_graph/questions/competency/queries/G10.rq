@@ -1,0 +1,2 @@
+PREFIX m: <https://www.theworldavatar.com/kg/ontomofs/>
+SELECT ?id ?source ?method (AVG(?v) AS ?mean) (COUNT(?g) AS ?profiles) WHERE {{SELECT DISTINCT ?g ?m ?source ?method ?v WHERE {?g a m:GeometryProfile;m:aboutFramework ?m;m:source ?source;m:method ?method;m:pld ?v. ?h a m:GeometryProfile;m:aboutFramework ?m;m:source ?other;m:pld ?w. FILTER(?source IN ("csd","core2025") && ?other IN ("csd","core2025") && ?other!=?source && ?v>=0 && ?w>=0)}} ?m m:ID ?id} GROUP BY ?id ?source ?method

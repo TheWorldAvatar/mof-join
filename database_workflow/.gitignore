@@ -1,0 +1,14 @@
+/4_Database/inputs/**
+!/4_Database/inputs/README.md
+/starting_datasets/**
+!/starting_datasets/README.md
+/output/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.partial
+.env
+.env.*
+.pgpass
+pg_service.conf

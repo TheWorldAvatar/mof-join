@@ -1,0 +1,28 @@
+{
+  "revision": "context-20261029-v1",
+  "core": {
+    "decision": "LCD and PLD headers are correct; README prose is reversed; no value swap",
+    "provider_code": {
+      "url": "https://raw.githubusercontent.com/Chung-Research-Group/CoRE-MOF-Tools/64ecfc616ada9b76371b4424be84757b9638dae9/CoREMOF/calculation/Zeopp.py",
+      "commit": "64ecfc616ada9b76371b4424be84757b9638dae9"
+    },
+    "full_order_checks": {
+      "csd": 9835,
+      "si": 2737
+    },
+    "exact_recalculations": 24,
+    "admitted_structures": 12565,
+    "added_observations": 25130
+  },
+  "arc": {
+    "paper_doi": "10.1021/acs.chemmater.2c02485",
+    "si_url": "https://acs.figshare.com/articles/journal_contribution/21936160",
+    "si_sha256": "20e67e4f60a7a66dc0117fbdbf6c9b6998fa5877bad4d4e1523bf594d93ba604",
+    "retained_rows": 4359672,
+    "condition_groups": 18,
+    "pressure": "p/bar is component partial pressure for mixture files; p(g0)+p(g1) is total",
+    "basis": "absolute inferred from particle loading molc/uc and equilibrium GCMC description; inference retained explicitly",
+    "post_combustion": "298 K, CO2 0.15 bar + N2 0.75 bar; 0.9 bar total; paper 17:83 rounded, stored ratio 1:5"
+  },
+  "base_data_unchanged": true
+}
