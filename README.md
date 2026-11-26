@@ -1,4 +1,4 @@
-# twa-mof-join
+# mof-join
 
 Code that joins published metal-organic framework (MOF) databases into one PostgreSQL database, exposes it through an
 ontology and SQL/SPARQL questions, and draws the figures and numbers of the paper "Metal-Organic Framework Databases
