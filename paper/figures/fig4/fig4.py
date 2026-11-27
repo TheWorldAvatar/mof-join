@@ -185,8 +185,10 @@ def read_agreement(path):
     except StopIteration:
         sys.exit(f"{path} has no per-source table: rerun figures/fig4/agreement.py")
     missing = [s for s in SOURCES if not any(s in p for p in pairs) or s not in own]
-    if missing:
-        sys.exit(f"sources not found in {path}: {missing}")
+    if missing:   # e.g. the open copy has no CSD or CoRE MOF 2025 pore values: their cells are drawn grey
+        print(f"no pore-limiting diameters for {missing} in {path}: drawn as 'fewer than' cells")
+        for s in missing:
+            own.setdefault(s, 0)
     return pairs, own
 
 

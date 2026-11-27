@@ -139,6 +139,10 @@ def load(csv_dir, nets_exp=None, identity=None):
 
     # hypothetical: one row per source + entry
     h = df[~df.exp].drop_duplicates(["source", "mof"]).copy()
+    need = [STACK / "crystalnets_pilot/nets_arcmof.csv", STACK / "crystalnets_pilot/nets_boydwoo.csv"]
+    if not all(p.exists() for p in need):
+        sys.exit(f"{' and '.join(str(p) for p in need if not p.exists())} not found: the nets of the hypothetical "
+                 "structures come from our CrystalNets run (crystalnets_pilot/README.md)")
     arc = pd.read_csv(STACK / "crystalnets_pilot/nets_arcmof.csv", dtype=str, keep_default_na=False)
     bw = pd.read_csv(STACK / "crystalnets_pilot/nets_boydwoo.csv", dtype=str, keep_default_na=False)
     nets = {"ARC_MOF 2025": arc.set_index("entry").crystalnets_net.map(net),

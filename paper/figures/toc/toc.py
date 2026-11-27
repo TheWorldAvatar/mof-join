@@ -16,7 +16,7 @@ Run from the top folder: python3 figures/toc/toc.py   (needs pypdf for the vecto
 The defaults read the MIL-47(V) picture (png and pdf) from results/structures/ and write graphicalabstract_figure.pdf,
 .png and .tiff next to this script (the paper source uses that name). The picture comes from the CSD structure; the
 picture can be shared, the CIF stays on this machine."""
-import argparse, csv, os, re, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+import argparse, csv, os, re, sys, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from pathlib import Path
 from matplotlib import font_manager
 from matplotlib.patches import Polygon, FancyBboxPatch, FancyArrowPatch
@@ -40,6 +40,9 @@ ap.add_argument("--core-csv", type=Path, help="core2019final2.csv to read the LC
 ap.add_argument("--picture-pdf", default=None, help="vector hofmann PDF of the same view (default: next to the png); placed into the PDF output so the structure stays sharp")
 a = ap.parse_args(); M = MOFS[a.mof]
 a.picture = a.picture or f"{M['pic']}.png"
+if not Path(a.picture).exists():
+    sys.exit(f"{a.picture} not found: draw it first with structures/render_mof.py from a CIF of {M['refcode']} "
+             "(the CoRE MOF 2019 file is open; the CSD file needs a CSD licence), or pass --picture")
 a.picture_pdf = a.picture_pdf or (str(Path(a.picture).with_suffix(".pdf")) if Path(a.picture).with_suffix(".pdf").exists() else None)
 font = "Liberation Sans"
 for d in ["/mnt/c/Windows/Fonts", "C:/Windows/Fonts"]:
