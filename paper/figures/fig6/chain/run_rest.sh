@@ -5,7 +5,7 @@ L=${L:-$(git rev-parse --show-toplevel)}
 F=$L/results/final_figures_20261122/_inputs_check/fig6_release
 X=$F/stack; C=$F/tables; O=$F/out; G=$F/fig
 MOFID=$L/results/inputs_release_20261118/_extra/records_export.csv
-PYD=$HOME/.venvs/mof-descriptors/bin/python; PY=$HOME/.venvs/mof/bin/python
+PYD=${PYD:-python3}; PY=${PY:-python3}
 step(){ local n=$1; shift; local t0=$(date +%s); echo "== $n $(date +%T)"; "$@"; echo "== $n exit $? in $(( $(date +%s) - t0 )) s"; }
 cd $L/../mof-descriptors
 step recommend2 $PYD $F/scripts/recommend.py --stack $X --csv-dir $C --out $O --mofid $MOFID --mofid-extra -

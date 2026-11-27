@@ -6,8 +6,9 @@ L=${L:-$(git rev-parse --show-toplevel)}
 F=$L/results/final_figures_20261122/_inputs_check/fig6_release
 X=$F/stack; C=$F/tables; O=$F/out; G=$F/fig
 MOFID=$L/results/inputs_release_20261118/_extra/records_export.csv
-PYD=$HOME/.venvs/mof-descriptors/bin/python; PY=$HOME/.venvs/mof/bin/python
-CCDC=/mnt/d/CCDC/ccdc-software/csd-python-api/miniconda/python.exe
+PYD=${PYD:-python3}; PY=${PY:-python3}
+CCDC=${CCDC_PYTHON:?set CCDC_PYTHON to the CSD Python API interpreter}
+winpath(){ if command -v wslpath >/dev/null; then wslpath -w "$1"; else echo "$1"; fi; }   # Windows path only under WSL
 mkdir -p $F/scripts $O $G
 cp $L/realised_hyp/realised_hyp.py $L/realised_hyp/recommend.py $L/realised_hyp/csd_not_made.py $L/realised_hyp/functionalisation.py $F/scripts/
 cp $L/results/realised_hyp_release_mofid/csd_check.csv $L/results/realised_hyp_release_mofid/csd_hits_local.csv $O/   # earlier search cache
@@ -16,7 +17,7 @@ cd $L/../mof-descriptors
 step realised_hyp $PYD $F/scripts/realised_hyp.py --stack $X --csv-dir $C --out $O --mofid $MOFID
 step recommend1 $PYD $F/scripts/recommend.py --stack $X --csv-dir $C --out $O --mofid $MOFID --mofid-extra -
 cd $L
-step csd_not_made $CCDC "$(wslpath -w $F/scripts/csd_not_made.py)" --set c3 --out "$(wslpath -w $O)"
+step csd_not_made $CCDC "$(winpath $F/scripts/csd_not_made.py)" --set c3 --out "$(winpath $O)"
 cd $L/../mof-descriptors
 step recommend2 $PYD $F/scripts/recommend.py --stack $X --csv-dir $C --out $O --mofid $MOFID --mofid-extra -
 step functionalisation $PYD $F/scripts/functionalisation.py --stack $X --out $O

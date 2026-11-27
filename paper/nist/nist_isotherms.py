@@ -3,7 +3,7 @@
 
 Run from the top folder:
     CSV_DIR=results/inputs_release_20261118_by_framework
-    ~/.venvs/mof/bin/python nist/nist_isotherms.py --csv-dir "$CSV_DIR"
+    python3 nist/nist_isotherms.py --csv-dir "$CSV_DIR"
 
 Today nist_exp.csv has one row per isotherm POINT, and the graph turns every row into its own "MOF".
 The `doi` column is really NIST's isotherm file name (paper DOI without the slash + ".isothermN"),

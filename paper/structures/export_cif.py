@@ -2,7 +2,7 @@
 
 Run with the CCDC python.exe (CSD licence: the CIFs stay on this machine, in structures/cif/):
   cd paper
-  /mnt/d/CCDC/ccdc-software/csd-python-api/miniconda/python.exe "$(wslpath -w structures/export_cif.py)" QONQEQ IDIWIB MINVUA WIDQEG
+  "$CCDC_PYTHON" structures/export_cif.py QONQEQ IDIWIB MINVUA WIDQEG
 
 For each refcode: keeps only the components that contain a metal (drops free solvent and other guests, as
 csd/csd_pores.py does) and atoms with occupancy below 0.5 (the minor disorder part). Prints one line per refcode.

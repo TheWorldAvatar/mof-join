@@ -14,8 +14,8 @@ the C2 step. Hypothetical and CoRE structures are public; nothing from the CSD p
 already in the output file are skipped.
 
     cd paper
-    ~/.venvs/mof-descriptors/bin/python realised_hyp/mofid_window.py                 # JUMCOL + WIDQEG windows
-    ~/.venvs/mof-descriptors/bin/python realised_hyp/mofid_window.py --all           # every anchor's window (659 CIFs)
+    python3 realised_hyp/mofid_window.py                 # JUMCOL + WIDQEG windows
+    python3 realised_hyp/mofid_window.py --all           # every anchor's window (659 CIFs)
 """
 import argparse, csv, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path

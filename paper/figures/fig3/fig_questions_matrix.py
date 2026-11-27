@@ -16,7 +16,7 @@ Where the table comes from
 
 Run (final files where Arial is installed):
     cd paper
-    ~/.venvs/mof/bin/python figures/fig3/fig_questions_matrix.py
+    python3 figures/fig3/fig_questions_matrix.py
 Writes fig_questions_matrix.pdf / .tiff / .png next to this script.
 """
 import sys

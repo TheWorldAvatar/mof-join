@@ -1,7 +1,7 @@
 """Pictures of a framework looking down its channels, with hofmann (metal polyhedra) and xyzrender (tubes).
 
   cd paper
-  ~/.venvs/xyzrender/bin/python structures/render_mof.py structures/cif/*.cif
+  python3 structures/render_mof.py structures/cif/*.cif
 
 For each CIF: the view runs down the shortest cell axis (the rod / channel axis for MIL-53 and MIL-47; pass
 --axis a|b|c to choose), with the cell repeated so the picture is at least --width A across. Writes

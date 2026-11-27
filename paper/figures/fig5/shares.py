@@ -2,7 +2,7 @@
 
 Run from the top folder:
     CSV_DIR=results/inputs_release_20261118_by_framework
-    ~/.venvs/mof/bin/python figures/fig5/shares.py --csv-dir "$CSV_DIR"
+    python3 figures/fig5/shares.py --csv-dir "$CSV_DIR"
 
 The metal and topology panels of experimental against hypothetical frameworks, with three rules:
   1. The paper's identity rule: an experimental MOF counts once per exact CSD refcode, a hypothetical

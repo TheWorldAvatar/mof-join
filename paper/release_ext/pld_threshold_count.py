@@ -3,7 +3,7 @@
 pairs of figures/si_numbers/pld_gap.py (its load() and its pairing, unchanged). Counts only.
 
 Run (from the top folder), on the framework-join tables as figures/si_numbers/run.sh uses them:
-    ~/.venvs/mof/bin/python release_ext/pld_threshold_count.py --csv-dir results/inputs_release_20261118_by_framework \
+    python3 release_ext/pld_threshold_count.py --csv-dir results/inputs_release_20261118_by_framework \
         --out results/figures_check_20261118/release_by_framework_extras
 """
 import argparse, sys

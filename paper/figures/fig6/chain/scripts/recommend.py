@@ -36,7 +36,7 @@ installed, and the summary says which.
 
 Run:
   cd ../mof-descriptors   # the folder that holds data/full (ARC-MOF descriptors)
-  ~/.venvs/mof-descriptors/bin/python ../local-stack/realised_hyp/recommend.py --stack ../local-stack
+  python3 ../local-stack/realised_hyp/recommend.py --stack ../local-stack
 
 Writes <stack>/results/realised_hyp/: criteria.md (summary), nearest_k.csv (the k nearest ARC-MOF structures of
 every anchor in the block-weighted space, with uptake, pores and whether they are linker variants; for the use-case

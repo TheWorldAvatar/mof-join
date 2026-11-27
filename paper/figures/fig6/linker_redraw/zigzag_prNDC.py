@@ -1,8 +1,8 @@
 """Redraw of the hMOF 1002240 linker picture (3-propyl-2,6-NDC) with the propyl chain as a zigzag (C-C-C 120 deg in plane,
 1.50 A bonds) instead of RDKit's straight line. Reads figures/fig6/linker_DB5_..._12.xyz (not changed), writes here."""
-import sys, subprocess, numpy as np
+import os, shutil, sys, subprocess, numpy as np
 from pathlib import Path
-H = Path(__file__).resolve().parent; L = H.parents[5]
+H = Path(__file__).resolve().parent; L = next(p for p in H.parents if (p / "figures/fig6").is_dir())   # the paper folder
 src = L / "figures/fig6/linker_DB5_hypotheticalMOF_1002240_0_0_3_13_9_12.xyz"
 sign = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 ln = src.read_text().splitlines(); n = int(ln[0]); A = [l.split() for l in ln[2:2 + n]]
@@ -28,10 +28,11 @@ for c, p in new.items(): X[c] = p
 for h in [i for i in range(n) if el[i] == "H" and i not in sum(Hs.values(), [])]:
     pass
 assert all(el[h] == "H" for h in sum(Hs.values(), [])) and all(el[c] == "C" for c in (c1, c2, c3, c4))
+XYZRENDER = os.environ.get("XYZRENDER") or shutil.which("xyzrender") or sys.exit("xyzrender not found: pip install xyzrender, or set XYZRENDER")
 nm = H / f"linker_prNDC_zigzag{'' if sign > 0 else '_flip'}"
 nm.with_suffix(".xyz").write_text(f"{n}\nprNDC zigzag\n" + "".join(f"{e} {x:.4f} {y:.4f} {z:.4f}\n" for e, (x, y, z) in zip(el, X)))
 for ext in ("png", "svg"):
-    r = subprocess.run([str(Path.home() / ".venvs/xyzrender/bin/xyzrender"), str(nm.with_suffix(".xyz")), "-S", "1200", "-o", str(nm.with_suffix("." + ext))], capture_output=True, text=True)
+    r = subprocess.run([XYZRENDER, str(nm.with_suffix(".xyz")), "-S", "1200", "-o", str(nm.with_suffix("." + ext))], capture_output=True, text=True)
     print(ext, r.returncode, r.stderr[-300:])
 d = lambda i, j: np.linalg.norm(X[i] - X[j])
 ang = lambda i, j, k: np.degrees(np.arccos(np.dot(X[i]-X[j], X[k]-X[j]) / d(i, j) / d(k, j)))

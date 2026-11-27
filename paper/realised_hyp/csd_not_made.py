@@ -10,7 +10,7 @@ before anything is recommended. Zero hits = not in the CSD as far as this search
 Run with the CCDC python (CSD licence: the hit refcodes stay on this machine, in results/realised_hyp/csd_hits_local.csv;
 csd_check.csv holds counts only and is what recommend.py reads):
   cd paper
-  /mnt/d/CCDC/ccdc-software/csd-python-api/miniconda/python.exe "$(wslpath -w realised_hyp/csd_not_made.py)" --set near_c3
+  "$CCDC_PYTHON" realised_hyp/csd_not_made.py --set near_c3
 
 --set near_c3 (default): candidates passing C2 near and C3 (needs the full recommend.py run with descriptors);
 --set c3: every candidate passing C3; --set all: every C2 candidate (slow: one search per linker and metal set).

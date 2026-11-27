@@ -2,10 +2,10 @@
 
 Run from the top folder, after fig2.py (writes figures/fig2/trace_HEBJAB.csv) and agreement.py (in this
 folder, writes agreement_numbers.md):
-    ~/.venvs/mof/bin/python figures/fig4/fig4.py
-    ~/.venvs/mof/bin/python figures/fig4/fig4.py --with-lcd      # keep the largest cavity diameter rows in (a)
+    python3 figures/fig4/fig4.py
+    python3 figures/fig4/fig4.py --with-lcd      # keep the largest cavity diameter rows in (a)
 This file imports cmweather (for the coverage panel that fig2.py draws): install it once with
-~/.venvs/mof/bin/pip install cmweather
+pip install cmweather
 
 Both panels are drawn from files that hold public values or aggregates only, so this script needs no source tables
 and its outputs can be shared:

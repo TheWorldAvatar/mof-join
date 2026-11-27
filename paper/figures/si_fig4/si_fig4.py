@@ -14,9 +14,9 @@ too narrow for the molecule, unless such pockets are blocked. The use case there
 
 Run from the top folder, after recommend.py (candidates.csv) and the UiO-66 picture:
     cd paper
-    /mnt/d/CCDC/ccdc-software/csd-python-api/miniconda/python.exe "$(wslpath -w structures/export_cif.py)" RUBTAK03
-    ~/.venvs/xyzrender/bin/python structures/render_mof.py structures/cif/RUBTAK03.cif --axis a --width 42 --depth 2
-    ~/.venvs/mof/bin/python figures/si_fig4/si_fig4.py
+    "$CCDC_PYTHON" structures/export_cif.py RUBTAK03
+    python3 structures/render_mof.py structures/cif/RUBTAK03.cif --axis a --width 42 --depth 2
+    python3 figures/si_fig4/si_fig4.py
 Writes si_fig4.{pdf,tiff,png} and si_fig4_numbers.md next to this script.
 """
 import argparse

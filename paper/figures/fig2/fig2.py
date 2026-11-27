@@ -1,8 +1,8 @@
 """Figure 2: the sources in the knowledge graph, and what joining them adds.
 
 Run from the top folder on the exported tables:
-    ~/.venvs/mof/bin/python figures/fig2/fig2.py --csv-dir results/inputs_2026-10-27                  # traces HEBJAB
-    ~/.venvs/mof/bin/python figures/fig2/fig2.py --csv-dir results/inputs_2026-10-27 --family IMIDZB
+    python3 figures/fig2/fig2.py --csv-dir results/inputs_2026-10-27                  # traces HEBJAB
+    python3 figures/fig2/fig2.py --csv-dir results/inputs_2026-10-27 --family IMIDZB
 
 Panel (a): records per source, coloured by whether the source holds measured or computed data, grouped
 into experimental and hypothetical frameworks, with the key each source is linked by.

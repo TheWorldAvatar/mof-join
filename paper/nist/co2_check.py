@@ -1,7 +1,7 @@
 """Is the NIST CO2 data good enough for a CO2 case study? Two checks, numbers only.
 
 Run from the top folder, after nist/nist_isotherms.py:
-    ~/.venvs/mof/bin/python nist/co2_check.py --csv-dir "$CSV_DIR"
+    python3 nist/co2_check.py --csv-dir "$CSV_DIR"
 
 1. Agreement between measurements: for frameworks with several isotherms near room temperature (293-303 K),
    uptake read off each isotherm at 0.15 bar and 1 bar (linear interpolation inside the measured range only,

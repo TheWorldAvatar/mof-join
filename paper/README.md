@@ -23,8 +23,8 @@ stay on the machine that holds the CSD licence. The `*_report.md` and `*_numbers
    python3 release_ext/by_framework.py       # the same tables keyed by framework id -> results/inputs_release_20261118_by_framework/
    ```
 
-3. Figures. `figures/env.sh` sets the shared paths and the Python to use (`PY`, default `~/.venvs/mof/bin/python`;
-   for example `export PY=python3`). The figure code uses numpy, pandas, scipy, scikit-learn, matplotlib, cmweather,
+3. Figures. `figures/env.sh` sets the shared paths and the Python to use (`PY`, default `python3`;
+   for example `export PY=~/venvs/mof/bin/python`). The figure code uses numpy, pandas, scipy, scikit-learn, matplotlib, cmweather,
    RDKit, Pillow and pypdf; the comparison with the final files also uses `pdftoppm` from poppler.
 
    ```bash

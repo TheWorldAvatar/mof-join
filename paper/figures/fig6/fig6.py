@@ -3,7 +3,7 @@
 Run from the top folder after realised_hyp.py, recommend.py (with csd_not_made.py), functionalisation.py,
 linkers.py and the UiO-66 picture (see README order in fig6.md):
     cd paper
-    ~/.venvs/mof/bin/python figures/fig6/fig6.py
+    python3 figures/fig6/fig6.py
 
 (a) Two funnels. Anchors: hypothetical structures, those matched as a structure to a made framework (exact copy or
     version), those with resolved building blocks, those with measured stability and CO2 isotherms (C1). Candidates

@@ -2,7 +2,7 @@
 
 Run from the top folder after coverage.py, which writes results/coverage/coverage_families.csv and
 coverage_sources.csv:
-    ~/.venvs/mof/bin/python figures/fig2/coverage_grid.py
+    python3 figures/fig2/coverage_grid.py
 
 Experimental MOFs are counted as CSD refcode families (first 6 letters of the refcode), as in coverage.py. Each square
 counts the families that have both data types, the row's and the column's; a square on the diagonal counts the

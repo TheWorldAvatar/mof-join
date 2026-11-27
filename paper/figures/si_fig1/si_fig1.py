@@ -15,7 +15,7 @@ How to read it
 
 Run (any machine with matplotlib; make the final files where Arial is installed):
     cd paper
-    ~/.venvs/mof/bin/python figures/si_fig1/si_fig1.py
+    python3 figures/si_fig1/si_fig1.py
 Writes si_fig1.pdf / .tiff / .png next to this script.
 """
 import sys

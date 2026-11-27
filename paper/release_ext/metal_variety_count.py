@@ -7,7 +7,7 @@ whose MOFid holds two or more metals is "two or more metals". Aggregates only.
 
 Run (from the top folder):
     REL=results/inputs_release_20261118
-    ~/.venvs/mof/bin/python release_ext/metal_variety_count.py --csv-dir $REL --identity $REL/_extra/fig2_identity.csv \
+    python3 release_ext/metal_variety_count.py --csv-dir $REL --identity $REL/_extra/fig2_identity.csv \
         --out results/figures_check_20261118/release_mofid/fig5
 """
 import argparse, sys

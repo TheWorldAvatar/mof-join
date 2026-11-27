@@ -23,7 +23,7 @@ The tables hold CSD rows: they stay on this machine, never shared, like results/
 
 Run (run_by_framework.sh calls it):
     cd paper
-    ~/.venvs/mof/bin/python release_ext/by_framework.py
+    python3 release_ext/by_framework.py
 """
 import argparse, collections, csv, re, shutil, sys, time
 from pathlib import Path

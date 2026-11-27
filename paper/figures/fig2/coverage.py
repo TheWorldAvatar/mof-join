@@ -2,7 +2,7 @@
 
 Run from the top folder:
     CSV_DIR=results/inputs_release_20261118_by_framework
-    ~/.venvs/mof/bin/python figures/fig2/coverage.py --csv-dir "$CSV_DIR"
+    python3 figures/fig2/coverage.py --csv-dir "$CSV_DIR"
 
 Experimental MOFs are counted as CSD refcode families (the first 6 letters of the refcode, so all
 redeterminations of one compound count once). Each family gets the data types the sources hold for it:

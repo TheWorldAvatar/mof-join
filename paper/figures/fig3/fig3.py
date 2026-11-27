@@ -15,7 +15,7 @@ REDO ON THE FINAL RELEASE.
 
 Run (where Arial is installed):
     cd paper
-    ~/.venvs/mof/bin/python figures/fig3/fig3.py
+    python3 figures/fig3/fig3.py
 Writes fig3.pdf / .tiff / .png next to this script.
 """
 import os

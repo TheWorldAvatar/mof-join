@@ -2,7 +2,7 @@
 
 Run from the top folder:
     CSV_DIR=results/inputs_release_20261118_by_framework
-    ~/.venvs/mof/bin/python figures/fig4/agreement.py --csv-dir "$CSV_DIR"
+    python3 figures/fig4/agreement.py --csv-dir "$CSV_DIR"
 
 Records are paired by exact CSD refcode (the identity rule for experimental MOFs); where a source has
 several structures for one refcode, their median is used. Each cell of the grid is one pair of sources:

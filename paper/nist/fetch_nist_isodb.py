@@ -1,8 +1,8 @@
 """Check our NIST table against NIST's own database (ISODB, adsorption.nist.gov) through its public API.
 
 Run from the top folder (needs internet):
-    ~/.venvs/mof/bin/python nist/fetch_nist_isodb.py                    # isotherm list + material list (2 downloads)
-    ~/.venvs/mof/bin/python nist/fetch_nist_isodb.py --material-details # also one request per adsorbent (synonyms; ~10 min)
+    python3 nist/fetch_nist_isodb.py                    # isotherm list + material list (2 downloads)
+    python3 nist/fetch_nist_isodb.py --material-details # also one request per adsorbent (synonyms; ~10 min)
 
 Needs results/nist/nist_isotherms.csv (run nist/nist_isotherms.py first). Downloads are cached in
 results/nist/isodb/ and reused; delete that folder to download again.

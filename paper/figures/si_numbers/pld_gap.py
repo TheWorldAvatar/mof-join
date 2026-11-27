@@ -2,7 +2,7 @@
 
 Run from the top folder:
     CSV_DIR=results/inputs_release_20261118_by_framework
-    ~/.venvs/mof/bin/python figures/si/pld_gap.py --csv-dir "$CSV_DIR"
+    python3 figures/si/pld_gap.py --csv-dir "$CSV_DIR"
 
 Pairs records by exact CSD refcode (the identity rule for experimental MOFs). CoRE gives up to two
 structures per refcode (all-solvent-removed and free-solvent-removed); their median PLD is used.

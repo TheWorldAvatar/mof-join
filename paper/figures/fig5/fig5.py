@@ -2,7 +2,7 @@
 
 Run from the top folder, after anchors/full_kernel_map.py (coords.csv.gz), and uptake.py, pores.py and shares.py in
 this folder (uptake.csv.gz, geometry_pores.csv.gz, shares_numbers.md):
-    ~/.venvs/mof/bin/python figures/fig5/fig5.py
+    python3 figures/fig5/fig5.py
 
 (a) The kernel PCovR map of all ARC-MOF structures (public ARC-MOF data), coloured by simulated CO2 working capacity
     for post-combustion capture (median per hexagon). The map was fitted to this and three other simulated uptakes,

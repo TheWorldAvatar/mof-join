@@ -8,7 +8,7 @@
 set -euo pipefail
 RAW="${1:?give the folder with the QMOF and CoRE MOF 2019 downloads}"
 W=crystalnets_pilot/work_exp
-PY=${PY:-$HOME/.venvs/mof/bin/python}
+PY=${PY:-python3}
 mkdir -p "$W"
 if [ ! -f "$W/manifest.csv" ]; then
   "$PY" crystalnets_pilot/exp_cifs.py --qmof "$RAW/qmof_database/relaxed_structures.zip" --core2019 "$RAW/Core_mof_2019.zip" --out "$W"
