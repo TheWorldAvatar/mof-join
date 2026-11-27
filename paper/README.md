@@ -64,15 +64,25 @@ stay on the machine that holds the CSD licence. The `*_report.md` and `*_numbers
 
 ## Known limits
 
+What runs without the CSD: with the open copy of the database (`release_ext/open_copy/`), Figures 1 to 3 and SI
+Figures 1, 2 and 4 redraw; the figures below need more.
+
+- **Figure 4** draws the pairs with a source that has no pore values (the CSD and CoRE MOF 2025 in the open copy) as
+  grey cells, so it differs from the paper there.
+- **Figure 5** needs the ARC-MOF map (`anchors/full_kernel_map.py`, then `figures/fig5/uptake.py` and `pores.py`) and
+  the CrystalNets nets of the hypothetical structures (`crystalnets_pilot/nets_arcmof.csv` and `nets_boydwoo.csv`,
+  from `crystalnets_pilot/README.md`; needs Julia). `shares.py` stops and names the file when one is missing. Our
+  CrystalNets run on the experimental structures (`nets_exp.csv`) is optional; without it the panel uses the nets
+  the databases give and differs from the paper.
+- **Figure 6 and SI Figure 3** redraw from the Figure 6 tables, which the code in `figures/fig6/chain/` made, kept as
+  it ran (see `figures/fig6/chain/README.md`). One of its steps searches the CSD.
+- **The graphical abstract** needs a picture of MIL-47(V) drawn with `structures/render_mof.py`. The paper's picture
+  is drawn from the CSD file; the CoRE MOF 2019 file of the same structure is open and works too (`toc.py --picture`).
 - Two columns of the ARC-MOF table (node and linker SMILES, the provider's MOFid output) are copied from an earlier
   export of the provider's table (`export_tables.py --oct27`). Without that file they stay empty, and the script says so.
-- The Figure 6 tables were made by the code in `figures/fig6/chain/`, kept as it ran; its paths point at the folder
-  where it ran (see `figures/fig6/chain/README.md`). The figures themselves redraw from those tables with `run.sh`.
-- Figure 5 needs three inputs made before `figures/fig5/run.sh`: the ARC-MOF map (`anchors/full_kernel_map.py`, then
-  `figures/fig5/uptake.py` and `pores.py`) and the CrystalNets nets (`crystalnets_pilot/README.md`). Without the nets
-  the net panel falls back to the nets the databases give, and differs from the paper.
 - `anchors/full_kernel_map.py` and `realised_hyp/` read the ARC-MOF descriptors (RACs and Zeo++ geometry from the ARC-MOF
   download) from a folder `data/full`; `realised_hyp/` runs from the folder that holds it (`cd ../mof-descriptors` in
   the usage lines).
 - `si_fig2/` holds the Marie figure as delivered, with no script.
-- Steps on CSD entries (`csd/`, `structures/export_cif.py`, `realised_hyp/csd_not_made.py`) run with the CCDC Python.
+- Steps on CSD entries (`csd/`, `structures/export_cif.py`, `realised_hyp/csd_not_made.py`) need the CSD Python API:
+  set `CCDC_PYTHON` to its interpreter.
