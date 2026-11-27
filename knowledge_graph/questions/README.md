@@ -5,7 +5,7 @@ Each reviewed question has an explicit scope and paired SQL/SPARQL queries.
 - `competency/`: G01–G21, with scope recorded in `contracts.tsv`.
 - `extension/`: E01–E11 for provenance, units and synthesis.
 - `examples/`: 27 example SPARQL queries. From Q10 on, each answers a planned question named in its first comment line. Q26 and Q27 also have their SQL form beside them (`.sql`), which gives the same rows.
-- `planned/`: SQL answers to 84 further planned questions (P, M, L and N series), written by Thitikarn for the release of 29 October 2026 and ported to this one. Each file opens with its question. SQL only; where a question needs a second query it is `<ID>_2.sql`; M09, M18, N02, N36 and P05 were adjusted for this release (see the git log).
+- `planned/`: SQL answers to 84 further planned questions (P, M, L and N series), written by Thitikarn for the release of 29 October 2026 and ported to this one. Each file opens with its question. SQL only; where a question needs a second query it is `<ID>_2.sql`; M09, M18, N02, N36 and P05 were adjusted for this release.
 - `ask.py`: answers a competency question and adds relevant details.
 - `details.py`: supplementary queries and comparison statistics.
 - `client.py`: SPARQL requests, typed answer comparison and rank statistics.

@@ -4,6 +4,9 @@ import json
 import os
 import subprocess
 
+# time limit of one SQL answer (a PostgreSQL interval); raise it on a slow machine
+TIMEOUT = os.environ.get("MOFS_SQL_TIMEOUT", "300s").replace("'", "")
+
 
 class Database:
     def __init__(self, args):
@@ -32,7 +35,9 @@ class Database:
         return [
             json.loads(x)
             for x in self.execute(
-                "BEGIN READ ONLY; SET LOCAL statement_timeout='300s'; SELECT row_to_json(q) FROM ("
+                "BEGIN READ ONLY; SET LOCAL statement_timeout='"
+                + TIMEOUT
+                + "'; SELECT row_to_json(q) FROM ("
                 + sql.rstrip("; \n")
                 + ") q; COMMIT;"
             ).splitlines()
@@ -42,7 +47,7 @@ class Database:
 
 def arguments(p):
     p.add_argument("--psql", default=os.environ.get("PSQL", "psql"))
-    p.add_argument("--dbname", default=os.environ.get("PGDATABASE", "mofs"))
+    p.add_argument("--dbname", default=os.environ.get("PGDATABASE", "mofs_frameworks"))
     p.add_argument("--host", default=os.environ.get("PGHOST"))
     p.add_argument("--port", default=os.environ.get("PGPORT"))
     p.add_argument("--username", default=os.environ.get("PGUSER"))

@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1] / "questions/extension"
-from database.client import (  # Marcello's psql wrapper (read-only transaction, 300 s limit)
+from database.client import (  # the psql wrapper (read-only transaction, time limit)
     Database,
     arguments,
 )
@@ -36,7 +36,7 @@ def table(rows, limit=60):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     arguments(p)
-    p.add_argument("--endpoint", default="http://127.0.0.1:18081/sparql")
+    p.add_argument("--endpoint", default="http://127.0.0.1:18080/sparql")
     p.add_argument("--out", type=Path, default=Path("results/current/extension"))
     p.add_argument("--only")
     a = p.parse_args()

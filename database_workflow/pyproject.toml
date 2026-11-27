@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py312"
 include = ["*.py", "1_Extraction/**/*.py", "2_Interpretation/**/*.py", "3_Analysis_and_Linking/**/*.py", "4_Database/**/*.py"]
 extend-exclude = ["output", "outputs", "starting_datasets", "4_Database/inputs"]
 

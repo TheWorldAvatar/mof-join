@@ -41,7 +41,7 @@ obtained by the user under its own terms and put in the locations listed in the
 
 ## 1. Build or obtain the database
 
-Requirements: Python 3.10+ and PostgreSQL 16. Large data files, dumps, outputs and credentials are not supplied by
+Requirements: Python 3.12+ and PostgreSQL 16. Large data files, dumps, outputs and credentials are not supplied by
 cloning.
 
 ```bash
