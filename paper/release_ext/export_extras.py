@@ -3,7 +3,8 @@
 
 run everything on the release, and show the sources joined both ways, by CSD refcode family and through
 the release's framework id. export_tables.py gives the 13 tables; this gives the rest, from the same database
-(Framework release, mofs_frameworks, port 5433). Reads only (temporary tables only).
+(PostgreSQL settings from PGHOST, PGPORT and PGDATABASE; database default mofs_frameworks). Reads only (temporary
+tables only).
 
   entry_frameworks.csv   every entry of the nine refcode-linked sources: source, native_key, framework_id and its
                          refcode (the entry's csd_refcode claim, else a refcode-shaped entry key). With it the figures
@@ -31,7 +32,6 @@ REPO = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--out", type=Path, default=REPO / "results/inputs_release_20261118/_extra")
 args = ap.parse_args()
-os.environ.setdefault("PGPORT", "5433")
 os.environ.setdefault("PGDATABASE", "mofs_frameworks")
 OUT = args.out if args.out.is_absolute() else REPO / args.out
 REP = OUT / "report"
@@ -228,7 +228,7 @@ for need in ("mofs.entries", "mofs.accepted_entries", "mofs.chemistry_assertions
              "mofs_qa.points"):
     p = subprocess.run(["psql", "-X", "-w", "-Atqc", f"SELECT to_regclass('{need}') IS NOT NULL"], text=True, capture_output=True)
     if p.returncode or p.stdout.strip() != "t":
-        sys.exit(f"{need} not found in {os.environ['PGDATABASE']} (port {os.environ['PGPORT']}). {p.stderr.strip()}")
+        sys.exit(f"{need} not found in {os.environ['PGDATABASE']} (port {os.environ.get('PGPORT', 'default')}). {p.stderr.strip()}")
 script = "\n".join(S) + "\n"
 (REP / "export_extras.sql").write_text(script)
 t0 = time.monotonic()
@@ -258,7 +258,7 @@ def table(path, title, note=""):
     return out + [""]
 
 
-L = [f"# Release extras: counts ({time.strftime('%d %b %Y %H:%M')}, database {os.environ['PGDATABASE']}, port {os.environ['PGPORT']})", "",
+L = [f"# Release extras: counts ({time.strftime('%d %b %Y %H:%M')}, database {os.environ['PGDATABASE']}, port {os.environ.get('PGPORT', 'default')})", "",
      f"Written by release_ext/export_extras.py in {time.monotonic() - t0:.0f} s. Counts only; the per-entry files stay on this machine.", ""]
 L += table(REP / "entries.csv", "Entries of the release: framework id and refcode",
            "refcode = the entry's csd_refcode claim, else a refcode-shaped entry key; family = its first six letters.")

@@ -41,7 +41,7 @@ Reads only; creates nothing in the database (temporary tables only). Writes
 
 Run (about 10 to 20 minutes, most of it one pass over the observations):
     cd paper
-    PGPORT=5433 PGDATABASE=mofs_frameworks python3 release_ext/export_tables.py
+    PGDATABASE=mofs_frameworks python3 release_ext/export_tables.py      # PGHOST and PGPORT as your server needs
 """
 import argparse
 import csv
@@ -52,8 +52,6 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-os.environ.setdefault("PGPORT", "5433")
-os.environ.setdefault("PGHOST", "/var/run/postgresql")
 os.environ.setdefault("PGDATABASE", "mofs_frameworks")
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -632,7 +630,7 @@ def num(x):
 
 how = read_csv(REP / "how.csv")
 L = [f"# The 13 tables rebuilt from {args.label}", "",
-     f"Written {time.strftime('%Y-%m-%d %H:%M')} by release_ext/export_tables.py from {os.environ['PGDATABASE']} (port {os.environ['PGPORT']}). "
+     f"Written {time.strftime('%Y-%m-%d %H:%M')} by release_ext/export_tables.py from {os.environ['PGDATABASE']} (port {os.environ.get('PGPORT', 'default')}). "
      f"Counts only. The tables themselves are in {OUT.relative_to(REPO) if OUT.is_relative_to(REPO) else OUT} and stay on this machine.", "",
      "## Rows and filled values, release against 27 Oct", "",
      "Filled = rows with a value in that column. 'How' lists where the release values came from (first source that had one).", ""]

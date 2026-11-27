@@ -9,12 +9,9 @@ Writes
   results/release_questions/full/Gxx.json   full answers; they may hold CSD values, so they stay on this machine
   results/release_questions/summary.md      safe to share: rows from the csd and core2025 sources are counted,
                                              not shown; G10 and G18 show only their statistics
-Run, release 20261029:
+Run (PostgreSQL settings from PGHOST, PGPORT and PGDATABASE):
     cd paper
-    PGPORT=5433 PGDATABASE=mofs_shared python3 checks/release_questions.py
-Framework release:
-    cd paper
-    MOFS_CURATED=../knowledge_graph PGPORT=5433 PGDATABASE=mofs_frameworks \
+    MOFS_CURATED=../knowledge_graph PGDATABASE=mofs_frameworks \
       python3 checks/release_questions.py --label "Framework release 20261117-framework-v1" --out results/release_questions_20261118
 """
 import argparse

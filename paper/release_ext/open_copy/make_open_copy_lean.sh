@@ -6,7 +6,7 @@
 #
 # Run from the top folder of the paper code (about 2 to 3 hours plus about 4 hours for the rebuild of the query interface):
 #   cd paper
-#   PGHOST=/var/run/postgresql PGPORT=5433 nohup bash release_ext/open_copy/make_open_copy_lean.sh > results/open_copy_lean_run.log 2>&1 &
+#   nohup bash release_ext/open_copy/make_open_copy_lean.sh > results/open_copy_lean_run.log 2>&1 &
 # Steps: 1 empty database with the schema (tables, views, functions; no indexes yet), 2 open rows,
 # 3 keys, indexes and foreign keys, 4 query interface and ontology extension (stack.py install), 5 check, 6 dump.
 # FROM_STEP=N resumes at step N. DROP_AFTER_DUMP=1 drops mofs_open once the dump is written and readable
